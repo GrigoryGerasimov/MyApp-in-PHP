@@ -1,13 +1,21 @@
 <?php
 
+
+declare(strict_types=1);
+
 namespace MyApp\App\app\controllers;
 
-use MyApp\App\app\models\Post;
 
+use MyApp\App\app\models\Post;
+use MyApp\App\app\db\DbQueryBuilder;
+
+
+error_reporting(E_ALL);
 
 class PostController extends AbstractController
 {
     private \PDO $connection;
+    
     private Post $post;
     
     public function __construct(\PDO $connection)
@@ -20,7 +28,7 @@ class PostController extends AbstractController
         
         if (!isset($this->post)) {
             
-            $this->post = new Post();
+            $this->post = new Post(new DbQueryBuilder(dbname: 'posts'));
             
         }
     }

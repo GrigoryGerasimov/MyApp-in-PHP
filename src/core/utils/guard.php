@@ -1,7 +1,12 @@
 <?php
 
+
+declare(strict_types=1);
+
 use MyApp\App\core\exceptions\UnauthorizedAccessException;
 
+
+error_reporting(E_ALL);
 
 function guard(string $constName)
 {

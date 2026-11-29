@@ -1,6 +1,10 @@
 <?php
 
 
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
 use MyApp\App\core\exceptions\ProcessTerminateException;
 
 

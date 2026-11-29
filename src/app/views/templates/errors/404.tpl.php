@@ -1,6 +1,12 @@
 <?php 
 
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
 $pageTitle = '404 - Page Not Found';
+
 
 ?>
 
@@ -9,7 +15,9 @@ $pageTitle = '404 - Page Not Found';
 
 <?php 
 
+
 require VIEWS.'/templates/elements/head.tpl.php';
+
 
 ?>
 
@@ -18,7 +26,9 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
+
 include VIEWS.'/templates/elements/header.tpl.php';
+
 
 ?>
 
@@ -34,7 +44,9 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
+
 include VIEWS.'/templates/elements/footer.tpl.php';
+
 
 ?>
 

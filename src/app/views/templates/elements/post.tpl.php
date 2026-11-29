@@ -1,3 +1,14 @@
+<?php 
+
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
+
+?>
+
+
 <div class="w-full">
   <div class="h-100 bg-cover rounded-t lg:rounded-t-none lg:rounded-l text-center overflow-hidden" style="background-image: url(<?php echo $post['url']?>">
   </div>

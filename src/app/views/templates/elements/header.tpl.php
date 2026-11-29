@@ -1,5 +1,10 @@
 <?php 
 
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
 $navHeader = array(
     [
         "title" => "Acerca de nosotros",
@@ -14,6 +19,7 @@ $navHeader = array(
         "path" => ""
     ]
 );
+
 
 ?>
 
@@ -31,6 +37,7 @@ $navHeader = array(
     
     <?php 
     
+    
     foreach($navHeader as $navHeaderItem){
         
         $navItem = $navHeaderItem;
@@ -38,6 +45,7 @@ $navHeader = array(
         include 'navItem.tpl.php';
     
     }
+    
     
     ?>
       

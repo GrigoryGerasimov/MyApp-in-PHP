@@ -1,5 +1,10 @@
 <?php
 
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
 define('ROOT', __DIR__.'/..');
 define('PUBLIC', ROOT.'/public');
 define('CORE', ROOT.'/core/');

@@ -1,5 +1,10 @@
 <?php 
 
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
 $pageTitle = 'My App - About Us';
 
 $about = array(
@@ -9,6 +14,7 @@ $about = array(
     ]
 );
 
+
 ?>
 
 <!DOCTYPE html>
@@ -16,7 +22,9 @@ $about = array(
 
 <?php 
 
+
 require VIEWS.'/templates/elements/head.tpl.php';
+
 
 ?>
 
@@ -25,7 +33,9 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
+
 include_once VIEWS.'/templates/elements/header.tpl.php';
+
 
 ?>
 
@@ -35,6 +45,7 @@ include_once VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
+
 foreach($about as $aboutItem){
     
     $textItem = $aboutItem;
@@ -42,6 +53,7 @@ foreach($about as $aboutItem){
     include VIEWS.'/templates/elements/text.tpl.php';
     
 }
+
 
 ?>
 
@@ -51,7 +63,9 @@ foreach($about as $aboutItem){
 
 <?php 
 
+
 include VIEWS.'/templates/elements/footer.tpl.php';
+
 
 ?>
 

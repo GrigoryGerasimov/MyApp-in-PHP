@@ -1,3 +1,13 @@
+<?php 
+
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
+
+?>
+
 <head>
 <meta charset='UTF-8'/>
 <meta http-equiv='X-UA-Compatible' content='IE=edge'/>
@@ -5,7 +15,9 @@
 
 <?php 
 
+
 include VIEWS.'/templates/elements/title.tpl.php';
+
 
 ?>
 

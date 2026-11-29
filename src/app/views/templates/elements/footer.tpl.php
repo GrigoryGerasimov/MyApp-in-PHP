@@ -1,5 +1,10 @@
 <?php 
 
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
 $navFooter = array(
     [
         "title" => "Derechos de uso",
@@ -15,6 +20,7 @@ $navFooter = array(
     ]
 );
 
+
 ?>
 
 <nav class="flex items-center justify-between flex-wrap bg-gray-600 p-6">
@@ -26,12 +32,14 @@ $navFooter = array(
     
       <?php
       
+      
       foreach($navFooter as $navFooterItem){
           
           $navItem = $navFooterItem;
           
           include 'navItem.tpl.php';
       }
+      
       
       ?>
       
