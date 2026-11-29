@@ -1,1 +1,14 @@
-<title><?php echo $pageTitle ?></title>
+<?php 
+
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
+
+?>
+
+
+<title>
+	<?php echo $pageTitle ?>
+</title>

@@ -1,7 +1,12 @@
 <?php
 
+
+declare(strict_types=1);
+
 namespace MyApp\App\app\controllers;
 
+
+error_reporting(E_ALL);
 
 final class ErrorController
 {

@@ -1,14 +1,31 @@
 <?php
 
+
+declare(strict_types=1);
+
 namespace MyApp\App\app\models;
 
+
+use MyApp\App\app\db\DbQueryBuilder;
 use MyApp\App\core\exceptions\DataNotFound;
 use MyApp\App\core\exceptions\EmptyDataArrayException;
 use MyApp\App\core\exceptions\GenericServerException;
 
 
+error_reporting(E_ALL);
+
 class Post
 {
+    private DbQueryBuilder $dbquerybuilder;
+    
+    public function __construct(DbQueryBuilder $dbquerybuilder)
+    {
+        if (!isset($this->dbquerybuilder)) {
+            
+            $this->dbquerybuilder = $dbquerybuilder;
+            
+        }
+    }
     public function store(\PDO $connection, array $postsCollection): mixed
     {
         try {
@@ -65,7 +82,7 @@ class Post
     {
         try {
             
-            $stmt = $connection->prepare('SELECT * FROM posts');
+            $stmt = $connection->prepare($this->dbquerybuilder->select('*')->buildQuery());
             
             if ($stmt->execute()) {
                 

@@ -1,3 +1,14 @@
+<?php 
+
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
+
+?>
+
+
 <div class="rounded overflow-hidden shadow-lg">
   <img class="w-full" src="/img/card-top.jpg" alt="Sunset in the mountains">
   <div class="px-6 py-4">

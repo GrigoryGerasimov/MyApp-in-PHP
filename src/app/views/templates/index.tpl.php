@@ -1,9 +1,23 @@
+<?php 
+
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
+$pageTitle = 'My App - Main';
+
+
+?>
+
 <!DOCTYPE html>
 <html lang='es'>
 
 <?php 
 
+
 require VIEWS.'/templates/elements/head.tpl.php';
+
 
 ?>
 
@@ -12,7 +26,9 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
+
 include VIEWS.'/templates/elements/header.tpl.php';
+
 
 ?>
 
@@ -22,11 +38,13 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
+
 foreach($posts as $post) {
     
     include VIEWS.'/templates/elements/post.tpl.php';
     
 }
+
 
 ?>
 
@@ -36,7 +54,9 @@ foreach($posts as $post) {
 
 <?php 
 
+
 include VIEWS.'/templates/elements/footer.tpl.php';
+
 
 ?>
 

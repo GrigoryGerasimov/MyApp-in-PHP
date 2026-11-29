@@ -1,5 +1,6 @@
 <?php
 
+
 declare(strict_types=1);
 
 error_reporting(-1);
@@ -17,13 +18,14 @@ use MyApp\App\core\exceptions\GenericClientException;
 use MyApp\App\app\controllers\PostController;
 use MyApp\App\app\controllers\ErrorController;
 
+
 require_once __DIR__.'/../config/config.php';
 require_once ROOT.'/../vendor/autoload.php';
 require_once HTTP.'/routes.php';
 require_once CONFIG.'/db-config.php';
 require_once CORE.'/utils/logg.php';
 require_once CORE.'/utils/str_normalize.php';
-
+require_once CORE.'/utils/arrToStr.php';
 
 $dsnBuilder = new PdoDsnBuilder();
 

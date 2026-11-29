@@ -1,7 +1,15 @@
 <?php
 
+
+declare(strict_types=1);
+
 namespace MyApp\App\app\controllers;
 
+
+use MyApp\App\app\controllers\interfaces\ControllerInterface;
+
+
+error_reporting(E_ALL);
 
 abstract class AbstractController implements ControllerInterface
 {

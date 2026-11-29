@@ -1,11 +1,17 @@
 <?php
 
+
+declare(strict_types=1);
+
 namespace MyApp\App\app\db;
+
 
 use MyApp\App\core\exceptions\GenericServerException;
 
 
-class DbConnector
+error_reporting(E_ALL);
+
+final class DbConnector
 {
     private static \PDO $connection;
     private static $instance;
@@ -24,7 +30,7 @@ class DbConnector
         
         } catch (\PDOException $err) {
             
-            throw new GenericServerException($err->getMessage(), 500);
+            throw new GenericServerException($err->getMessage());
             
         }
         
@@ -45,5 +51,15 @@ class DbConnector
     final static function getConnection(): \PDO
     {
         return static::$connection;
+    }
+    
+    private function __clone()
+    {
+        
+    }
+    
+    final public function __wakeup()
+    {
+        
     }
 }

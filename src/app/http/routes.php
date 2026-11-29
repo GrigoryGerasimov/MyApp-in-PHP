@@ -1,8 +1,13 @@
 <?php
 
+
+declare(strict_types=1);
+
 use MyApp\App\core\exceptions\PageNotFoundException;
 use MyApp\App\core\exceptions\GenericClientException;
 
+
+error_reporting(E_ALL);
 
 function getRoute(object $controller, string $uri, ?string $uriId = null)
 {
