@@ -26,42 +26,42 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         
     }
     
-    private function combine(array $input, string $combinator): string
+    private function combine(array $input, string $combinator, bool $quotes = false): string
     {
         $combination = '';
             
         foreach($input as $key => $value) {
             
-            $combination .= $key . ' = ' . "'$value'" . " $combinator ";
+            $combination .= $key . ' = ' . ($quotes ? "'$value'" : "$value") . " $combinator ";
             
         }
         
         return trim($combination, " $combinator ");
     }
     
-    public function select(array|string $input): self
+    public function select(array|string $input, bool $quotes = false): self
     {
-        $input = arrToStr($input);
+        $input = arrToStr($input, $quotes);
         
         $this->query .= 'SELECT ' . $input . ' FROM ' . $this->dbname;
 
         return $this;
     }
     
-    public function insert(array|string $input, array|string $data): self
+    public function insert(array|string $input, array|string $data, bool $quotes = false): self
     {
-        $input = arrToStr($input);
+        $input = arrToStr($input, $quotes);
         
-        $data = arrToStr($data);
+        $data = arrToStr($data, $quotes);
         
         $this->query .= 'INSERT INTO ' . $this->dbname . ' (' . $input . ') VALUES (' . $data . ')';
         
         return $this;
     }
     
-    public function update(array $input): self
+    public function update(array $input, bool $quotes = false): self
     {
-        $combinationSet = $this->combine($input);
+        $combinationSet = $this->combine($input, ',', $quotes);
         
         $this->query .= 'UPDATE ' . $this->dbname . ' SET ' . $combinationSet;
         
@@ -75,23 +75,23 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         return $this;
     }
     
-    public function where(array $input): self
+    public function where(array $input, bool $quotes = false): self
     {
-        $this->condition .= ' WHERE ' . $this->combine($input, '');
+        $this->condition .= ' WHERE ' . $this->combine($input, '', $quotes);
         
         return $this;
     }
     
-    public function whereAnd(array $input): self
+    public function whereAnd(array $input, bool $quotes = false): self
     {
-        $this->condition .= ' WHERE ' . $this->combine($input, 'AND');
+        $this->condition .= ' WHERE ' . $this->combine($input, 'AND', $quotes);
         
         return $this;
     }
     
-    public function whereOr(array $input): self
+    public function whereOr(array $input, bool $quotes = false): self
     {
-        $this->condition .= ' WHERE ' . $this->combine($input, 'OR');
+        $this->condition .= ' WHERE ' . $this->combine($input, 'OR', $quotes);
         
         return $this;
     }
