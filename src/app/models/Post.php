@@ -34,8 +34,17 @@ class Post
                 
                 foreach($postsCollection as $post) {
                     
-                    $stmt = $connection->prepare('INSERT INTO posts (slug,title,content,author,date,url,avatar) VALUES (?,?,?,?,?,?,?)');
+                    $stmt = $connection->prepare($this->dbquerybuilder->insert([
+                        
+                        'id', 'slug', 'title', 'content', 'author', 'date', 'url', 'avatar'
+                        
+                    ], [
+                        
+                        '?', '?', '?', '?', '?', '?', '?', '?'
+                        
+                    ])->buildQuery());
                     
+                    $stmt->bindParam(1, (int) $post['id'], \PDO::PARAM_INT);
                     $stmt->bindParam(1, $post['slug'], \PDO::PARAM_STR);
                     $stmt->bindParam(2, $post['title'], \PDO::PARAM_STR);
                     $stmt->bindParam(3, $post['content'], \PDO::PARAM_STR);
@@ -80,8 +89,7 @@ class Post
     
     public function findAll(\PDO $connection): mixed
     {
-        try {
-            
+        try {            
             $stmt = $connection->prepare($this->dbquerybuilder->select('*')->buildQuery());
             
             if ($stmt->execute()) {
@@ -113,7 +121,7 @@ class Post
     {
         try {
             
-            $stmt = $connection->prepare('SELECT * FROM posts WHERE id=?');
+            $stmt = $connection->prepare($this->dbquerybuilder->select('*')->where(['id'=>'?'])->buildQuery());
             
             $stmt->bindParam(1, $postId, \PDO::PARAM_STR);
             
@@ -156,7 +164,17 @@ class Post
                 
                 foreach($postsCollection as $post) {
                     
-                    $stmt = $connection->prepare('UPDATE posts SET slug=?,title=?,content=?,author=?,date=?,url=?,avatar=? WHERE id=?');
+                    $stmt = $connection->prepare($this->dbquerybuilder->update([
+                        
+                        'slug' => '?',
+                        'title' => '?',
+                        'content' => '?',
+                        'author' => '?',
+                        'date' => '?',
+                        'url' => '?',
+                        'avatar' => '?'
+                        
+                    ])->where(['id' => '?'])->buildQuery());
                     
                     $stmt->bindParam(1, $post['slug'], \PDO::PARAM_STR);
                     $stmt->bindParam(2, $post['title'], \PDO::PARAM_STR);
@@ -165,6 +183,7 @@ class Post
                     $stmt->bindParam(5, $post['date'], \PDO::PARAM_STR);
                     $stmt->bindParam(6, $post['url'], \PDO::PARAM_STR);
                     $stmt->bindParam(7, $post['avatar'], \PDO::PARAM_STR);
+                    $stmt->bindParam(8, (int) $post['id'], \PDO::PARAM_INT);
                     
                     if ($stmt->execute()) {
                         
@@ -208,7 +227,7 @@ class Post
                 
             }
             
-            $stmt = $connection->prepare('DELETE FROM posts WHERE id=?');
+            $stmt = $connection->prepare($this->dbquerybuilder->delete()->where(['id' => '?'])->buildQuery());
             
             $stmt->bindParam(1, $postId, \PDO::PARAM_STR);
             
