@@ -26,6 +26,8 @@ require_once CONFIG.'/db-config.php';
 require_once CORE.'/utils/logg.php';
 require_once CORE.'/utils/str_normalize.php';
 require_once CORE.'/utils/arrToStr.php';
+require_once CORE.'/utils/protectData.php';
+require_once CORE.'/utils/getFormValue.php';
 
 $dsnBuilder = new PdoDsnBuilder();
 
@@ -45,14 +47,16 @@ try {
 
     $requestUri = trim(parse_url($_SERVER['REQUEST_URI'])['path'], '/');
     
-    $postId = preg_match('#^post/(\d+)$#', $requestUri, $matches) ? $matches[1] : null;
+    $postId = preg_match('#^post/(\d+)#', $requestUri, $matches) ? $matches[1] : null;
     
     getRoute($postController, $requestUri, $postId);
 
-} catch (GenericServerException|GenericClientException|PageNotFoundException $err) {
+} catch (\Throwable $err) {
     
-    $errorController = new ErrorController();
+    $errorController = new ErrorController($err);
     
-    $errorController->handle($err->getCode());
+    $errorController->handle();
+    
+    $errorController->debug();
 
 }

@@ -1,0 +1,16 @@
+<?php
+
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
+function getFormValue(string|int $key, array $arr, ?string $value = ''): string
+{
+    if (is_null($value)) {
+        
+        $value = '';
+    }
+    
+    return array_key_exists($key, $arr) ? protectData($arr[$key]) : $value;
+}

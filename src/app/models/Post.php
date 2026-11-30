@@ -18,11 +18,16 @@ class Post
 {
     private DbQueryBuilder $dbquerybuilder;
     
+    public array $fillable;
+    
+    
     public function __construct(DbQueryBuilder $dbquerybuilder)
     {
         if (!isset($this->dbquerybuilder)) {
             
             $this->dbquerybuilder = $dbquerybuilder;
+            
+            $this->fillable = ['title', 'author', 'content', 'slug'];
             
         }
     }
@@ -31,50 +36,55 @@ class Post
         try {
             
             if (!empty($postsCollection)) {
+
+                extract($postsCollection, EXTR_PREFIX_ALL, 'post');
                 
-                foreach($postsCollection as $post) {
+                $post_id = !is_integer($post_id) ? intval($post_id) : $post_id;
+                
+                $stmt = $connection->prepare($this->dbquerybuilder->insert([
                     
-                    $stmt = $connection->prepare($this->dbquerybuilder->insert([
-                        
-                        'id', 'slug', 'title', 'content', 'author', 'date', 'url', 'avatar'
-                        
-                    ], [
-                        
-                        '?', '?', '?', '?', '?', '?', '?', '?'
-                        
-                    ])->buildQuery());
+                    'id', 'title', 'author', 'content', 'slug', 'url', 'avatar', 'created_at', 'modified_at'
                     
-                    $stmt->bindParam(1, (int) $post['id'], \PDO::PARAM_INT);
-                    $stmt->bindParam(1, $post['slug'], \PDO::PARAM_STR);
-                    $stmt->bindParam(2, $post['title'], \PDO::PARAM_STR);
-                    $stmt->bindParam(3, $post['content'], \PDO::PARAM_STR);
-                    $stmt->bindParam(4, $post['author'], \PDO::PARAM_STR);
-                    $stmt->bindParam(5, $post['date'], \PDO::PARAM_STR);
-                    $stmt->bindParam(6, $post['url'], \PDO::PARAM_STR);
-                    $stmt->bindParam(7, $post['avatar'], \PDO::PARAM_STR);
+                ], [
                     
-                    if ($stmt->execute()) {
+                    '?', '?', '?', '?', '?', '?', '?', '?', '?'
+                    
+                ])->buildQuery());
+                
+                $stmt->bindParam(1, $post_id, \PDO::PARAM_INT);
+                $stmt->bindParam(2, $post_title, \PDO::PARAM_STR);
+                $stmt->bindParam(3, $post_author, \PDO::PARAM_STR);
+                $stmt->bindParam(4, $post_content, \PDO::PARAM_STR);
+                $stmt->bindParam(5, $post_slug, \PDO::PARAM_STR);
+                $stmt->bindParam(6, $post_url, \PDO::PARAM_STR);
+                $stmt->bindParam(7, $post_avatar, \PDO::PARAM_STR);
+                $stmt->bindParam(8, $post_created_at, \PDO::PARAM_STR);
+                $stmt->bindParam(9, $post_modified_at, \PDO::PARAM_STR);
+
+                if ($stmt->execute()) {
+                    
+                    return json_encode([
                         
-                        http_response_code(201);
+                        'status' => 'success',
+                        'code' => '201',
+                        'result' => 'post created'
                         
-                        return json_encode([
-                            'status' => 'success',
-                            'result' => 'post created'
+                    ]);
+                
+                } else {
+                    
+                    throw new GenericServerException(
+                        
+                        json_encode([
                             
-                        ]);
-                        
-                    } else {
-                        
-                        throw new GenericServerException(
-                            json_encode([
-                                'status' => 'failed',
-                                'result' => 'post not created'
-                                
-                            ])
-                            );
-                    }
+                            'status' => 'failed',
+                            'code' => '500',
+                            'result' => 'post not created'
+                            
+                        ])
+                        );
                 }
-                
+            
             } else {
                 
                 throw new EmptyDataArrayException('Data array empty', 400);
@@ -84,13 +94,18 @@ class Post
         } catch (GenericServerException|EmptyDataArrayException $err) {
             
             $err->informUser();
+            
+        } catch (\Throwable $err){
+            
+            (new GenericServerException($err->getMessage()))->informUser();
+            
         }
     }
     
     public function findAll(\PDO $connection): mixed
     {
         try {            
-            $stmt = $connection->prepare($this->dbquerybuilder->select('*')->buildQuery());
+            $stmt = $connection->prepare($this->dbquerybuilder->select('*')->orderBy('created_at', DbQueryBuilder::ASC)->buildQuery());
             
             if ($stmt->execute()) {
                 
@@ -113,6 +128,10 @@ class Post
         } catch (DataNotFound|GenericServerException $err) {
             
             $err->informUser();
+            
+        } catch (\Throwable $err){
+            
+            (new GenericServerException($err->getMessage()))->informUser();
             
         }
     }
@@ -147,6 +166,10 @@ class Post
             
             $err->informUser();
             
+        } catch (\Throwable $err){
+            
+            (new GenericServerException($err->getMessage()))->informUser();
+            
         }
     }
     
@@ -154,65 +177,71 @@ class Post
     {
         try {
             
-            if (!$this->readById($postId)) {
-                
-                throw new DataNotFound("Post with id $postId could not be found");
-                
-            }
-            
             if (!empty($postsCollection)) {
                 
-                foreach($postsCollection as $post) {
-                    
-                    $stmt = $connection->prepare($this->dbquerybuilder->update([
-                        
-                        'slug' => '?',
-                        'title' => '?',
-                        'content' => '?',
-                        'author' => '?',
-                        'date' => '?',
-                        'url' => '?',
-                        'avatar' => '?'
-                        
-                    ])->where(['id' => '?'])->buildQuery());
-                    
-                    $stmt->bindParam(1, $post['slug'], \PDO::PARAM_STR);
-                    $stmt->bindParam(2, $post['title'], \PDO::PARAM_STR);
-                    $stmt->bindParam(3, $post['content'], \PDO::PARAM_STR);
-                    $stmt->bindParam(4, $post['author'], \PDO::PARAM_STR);
-                    $stmt->bindParam(5, $post['date'], \PDO::PARAM_STR);
-                    $stmt->bindParam(6, $post['url'], \PDO::PARAM_STR);
-                    $stmt->bindParam(7, $post['avatar'], \PDO::PARAM_STR);
-                    $stmt->bindParam(8, (int) $post['id'], \PDO::PARAM_INT);
-                    
-                    if ($stmt->execute()) {
-                        
-                        http_response_status(200);
-                        
-                        return json_encode([
-                            'status' => 'success',
-                            'result' => "post with id $postId updated"
-                        ]);
-                        
-                    } else {
-                        
-                        throw new GenericServerException(json_encode([
-                            'status' => 'failed',
-                            'result' => "post with id $postId could not be updated"
-                        ]));
-                        
-                    }
-                }
+                extract($postsCollection, EXTR_PREFIX_ALL, 'post');
                 
+                $post_id = !is_integer($post_id) ? intval($post_id) : $post_id;
+                
+                $stmt = $connection->prepare($this->dbquerybuilder->update([
+                    
+                    'id' => '?',
+                    'title' => '?',
+                    'author' => '?',
+                    'content' => '?',
+                    'slug' => '?',
+                    'url' => '?',
+                    'avatar' => '?',
+                    'created_at' => '?',
+                    'modified_at' => '?'
+
+                ])->where(['id' => '?'])->buildQuery());
+
+                $stmt->bindParam(1, $post_id, \PDO::PARAM_INT);
+                $stmt->bindParam(2, $post_title, \PDO::PARAM_STR);
+                $stmt->bindParam(3, $post_author, \PDO::PARAM_STR);
+                $stmt->bindParam(4, $post_content, \PDO::PARAM_STR);
+                $stmt->bindParam(5, $post_slug, \PDO::PARAM_STR);
+                $stmt->bindParam(6, $post_url, \PDO::PARAM_STR);
+                $stmt->bindParam(7, $post_avatar, \PDO::PARAM_STR);
+                $stmt->bindParam(8, $post_created_at, \PDO::PARAM_STR);
+                $stmt->bindParam(9, $post_modified_at, \PDO::PARAM_STR);
+                $stmt->bindParam(10, $postId, \PDO::PARAM_STR);
+
+                if ($stmt->execute()) {
+                    
+                    return json_encode([
+                        
+                        'status' => 'success',
+                        'code' => '200',
+                        'result' => "post with id $postId updated"
+                        
+                    ]);
+                
+                } else {
+                    
+                    throw new GenericServerException(json_encode([
+                        
+                        'status' => 'failed',
+                        'code' => '500',
+                        'result' => "post with id $postId could not be updated"
+                        
+                    ]));
+                }
+            
             } else {
                 
                 throw new EmptyDataArrayException('Data array empty', 400);
                 
             }
             
-        } catch (DataNotFound|GenericServerException|EmptyDataArrayException $err) {
+        } catch (GenericServerException|EmptyDataArrayException $err) {
             
             $err->informUser();
+            
+        } catch (\Throwable $err){
+            
+            (new GenericServerException($err->getMessage()))->informUser();
             
         }
     }
@@ -220,29 +249,35 @@ class Post
     public function delete(\PDO $connection, string $postId): mixed
     {
         try {
-            
-            if (!$this->readById($$postId)) {
+
+            if (!$this->findOne($connection, $postId)) {
                 
                 throw new DataNotFound("Post with id $postId could not be found");
                 
             }
             
             $stmt = $connection->prepare($this->dbquerybuilder->delete()->where(['id' => '?'])->buildQuery());
-            
+
             $stmt->bindParam(1, $postId, \PDO::PARAM_STR);
             
             if ($stmt->execute()) {
                 
                 return json_encode([
+                    
                     'status' => 'success',
+                    'code' => '200',
                     'result' => "post with id $postId deleted"
+                    
                 ]);
                 
             } else {
                 
                 throw new GenericServerException(json_encode([
+                    
                     'status' => 'failed',
+                    'code' => '500',
                     'result' => "post with id $postId could not be deleted"
+                    
                 ]));
                 
             }
@@ -250,6 +285,10 @@ class Post
         } catch (DataNotFound|GenericServerException $err) {
             
             $err->informUser();
+            
+        } catch (\Throwable $err){
+            
+            (new GenericServerException($err->getMessage()))->informUser();
             
         }
     }
