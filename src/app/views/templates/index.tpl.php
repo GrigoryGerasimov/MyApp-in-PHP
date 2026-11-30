@@ -21,7 +21,7 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 ?>
 
-<body class="relative pt-15 grid h-screen grid-rows-[auto_1fr_auto]">
+<body class="relative pt-45 lg:pt-17 grid h-screen grid-rows-[auto_1fr_auto]">
 
 <header class="fixed top-0 right-0 left-0">
 
@@ -35,7 +35,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 </header>
 
-<main class="grid grid-cols-5 gap-5 md:grid-cols-3 md:gap-3 bg-gray-200 p-6">
+<main class="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-5 bg-gray-200 p-6">
 
 <?php 
 
