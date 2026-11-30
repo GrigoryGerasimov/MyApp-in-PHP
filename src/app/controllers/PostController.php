@@ -8,6 +8,7 @@ namespace MyApp\App\app\controllers;
 
 use MyApp\App\app\models\Post;
 use MyApp\App\app\db\DbQueryBuilder;
+use MyApp\App\core\exceptions\DataNotFound;
 
 
 error_reporting(E_ALL);
@@ -17,6 +18,7 @@ class PostController extends AbstractController
     private \PDO $connection;
     
     private Post $post;
+    
     
     public function __construct(\PDO $connection)
     {
@@ -33,25 +35,49 @@ class PostController extends AbstractController
         }
     }
     
-    public function create(array $posts)
+    public function create()
     {
-        $result = json_decode($this->store($this->connection, $posts));
-        
-        if (isset($result['status']) && $result['status'] === 'success') {
+        $errors = [];
+
+        if (!empty($_POST)) {
             
-            require_once VIEWS.'/templates/index.tpl.php';
-            
+            foreach($_POST as $key => $value) {
+                
+                if (in_array($key, $this->post->fillable, true) && empty($value)) {
+                    
+                    $errors[$key] = $value;
+                }
+            }
         }
+
+        if (!empty($_POST) && empty($errors)) {
+            
+            $result = json_decode($this->store($_POST));
+            
+            if (isset($result->status) && $result->status === 'success') {
+                
+                header('Location: /');
+                
+                exit();
+                
+            }
+        }
+        
+        if (empty($_POST) || !empty($errors)) {
+            
+            require_once VIEWS.'/templates/createPost.tpl.php';
+        }
+        
     }
     
     public function store(array $posts)
     {
-        return $this->post->create($this->connection, $posts);
+        return $this->post->store($this->connection, $posts);
     }
     
-    public function readAll()
+    public function showAll()
     {
-        $posts = $this->post->findAll($this->connection);
+        $posts = $this->readAll();
         
         if (!empty($posts)) {
             
@@ -60,9 +86,14 @@ class PostController extends AbstractController
         }
     }
     
-    public function readById(string $id)
+    public function readAll()
     {
-        $post = $this->post->findOne($this->connection, $id);
+        return $this->post->findAll($this->connection);
+    }
+    
+    public function showById(string $id)
+    {
+        $post = $this->readById($id);
         
         if (isset($post)) {
             
@@ -71,14 +102,52 @@ class PostController extends AbstractController
         }
     }
     
-    public function edit(string $id, array $posts)
+    public function readById(string $id)
     {
-        $result = json_decode($this->update($this->connection, $id, $posts));
+        return $this->post->findOne($this->connection, $id);
+    }
+    
+    public function edit(string $id)
+    {
+        $errors = [];
         
-        if (isset($result['status']) && $result['status'] === 'success') {
+        $post = $this->readById($id);
+        
+        if (!isset($post)) {
             
-            require_once VIEWS.'/templates/index.tpl.php';
+            throw new DataNotFound("Post with id $id could not be found");
             
+        }
+        
+        parse_str(file_get_contents('php://input'), $updatedata);
+        
+        if (!empty($updatedata)) {
+            
+            foreach($updatedata as $key => $value) {
+                
+                if (in_array($key, $this->post->fillable, true) && empty($value)) {
+                    
+                    $errors[$key] = $value;
+                }
+            }
+        }
+        
+        if (!empty($updatedata) && empty($errors)) {
+            
+            $result = json_decode($this->update($id, $updatedata));
+
+            if (isset($result->status) && $result->status === 'success') {
+                
+                header('Location: /');
+                
+                exit();
+                
+            }
+        }
+        
+        if (empty($updatedata) || !empty($errors)) {
+            
+            require_once VIEWS.'/templates/updatePost.tpl.php';
         }
     }
     
@@ -89,11 +158,13 @@ class PostController extends AbstractController
     
     public function destroy(string $id)
     {
-        $result = json_decode($this->delete($this->connection, $id));
-        
-        if (isset($result['status']) && $result['status'] === 'success') {
+        $result = json_decode($this->post->delete($this->connection, $id));
+
+        if (isset($result->status) && $result->status === 'success') {
             
-            require_once VIEWS.'/templates/index.tpl.php';
+            header('Location: /');
+            
+            exit();
             
         }
     }

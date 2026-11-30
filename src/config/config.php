@@ -6,7 +6,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 
 define('ROOT', __DIR__.'/..');
-define('PUBLIC', ROOT.'/public');
+define('WEB', ROOT.'/public');
 define('CORE', ROOT.'/core/');
 define('APP', ROOT.'/app');
 define('CONFIG', ROOT.'/config');

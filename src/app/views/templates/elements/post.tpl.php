@@ -17,14 +17,15 @@ error_reporting(E_ALL);
       <p class="text-sm text-gray-600 flex items-center">
         <?php echo '#'.$post['slug'] ?>
       </p>
-      <div class="text-gray-900 font-bold text-xl mb-2"><a href=<?php echo '/post/'.$post['id']?>><?php echo ucfirst($post['title'])?></a></div>
+      <div class="text-gray-900 font-bold text-xl mb-2"><a href=<?php echo $_SERVER['REQUEST_URI'] === '/post/'.$post['id'] ? '/post/'.$post['id'].'/edit' : '/post/'.$post['id']?>><?php echo ucfirst($post['title'])?></a></div>
       <p class="text-gray-700 text-base"><?php echo ucfirst($post['content'])?></p>
     </div>
     <div class="flex items-center">
       <img class="w-10 h-10 rounded-full mr-4" src="<?php echo $post['avatar']?>" alt="Avatar <?php echo $post['id']?>">
       <div class="text-sm">
-        <p class="text-gray-900 leading-none"><?php echo ucfirst($post['author'])?></p>
-        <p class="text-gray-600"><?php echo $post['date']?></p>
+        <p class="text-gray-900 leading-none mb-2"><?php echo ucfirst($post['author'])?></p>
+        <p class="text-gray-600">Created at: <?php echo $post['created_at']?></p>
+        <p class="text-gray-600">Modified at: <?php echo $post['modified_at']?></p>
       </div>
     </div>
   </div>

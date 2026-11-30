@@ -1,0 +1,62 @@
+<?php
+
+
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+
+$pageTitle = 'My App - New Post';
+
+
+?>
+
+<!DOCTYPE html>
+<html lang='es'>
+
+<?php 
+
+
+require VIEWS.'/templates/elements/head.tpl.php';
+
+
+?>
+
+<body class="relative pt-15 grid h-screen grid-rows-[auto_1fr_auto]">
+
+<header class="fixed top-0 right-0 left-0">
+
+<?php 
+
+
+include VIEWS.'/templates/elements/header.tpl.php';
+
+
+?>
+
+</header>
+
+<main class="grid justify-items-center bg-gray-200 p-6">
+
+<?php 
+
+
+require_once VIEWS.'/templates/elements/postForm.tpl.php';
+
+
+?>
+
+</main>
+
+<footer>
+
+<?php 
+
+
+include VIEWS.'/templates/elements/footer.tpl.php';
+
+
+?>
+
+</footer>
+</body>
+</html>

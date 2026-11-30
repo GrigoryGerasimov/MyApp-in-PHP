@@ -21,8 +21,9 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 ?>
 
-<body class="grid h-screen grid-rows-[auto_1fr_auto]">
-<header>
+<body class="relative pt-15 grid h-screen grid-rows-[auto_1fr_auto]">
+
+<header class="fixed top-0 right-0 left-0">
 
 <?php 
 

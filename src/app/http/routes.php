@@ -27,14 +27,20 @@ function getRoute(object $controller, string $uri, ?string $uriId = null)
 }
 
 function getRoutesList(object $controller, string $uri, ?string $uriId = null): void
-{    
+{
     match($uri) {
         
-        '' => $controller->readAll(),
+        '' => $controller->showAll(),
         
         'about' => require_once VIEWS.'/templates/about.tpl.php',
         
-        "post/$uriId" => $controller->readById($uriId)
+        'post/create' => $controller->create(),
+        
+        "post/$uriId/edit" => $controller->edit($uriId),
+        
+        "post/$uriId/delete" => $controller->destroy($uriId),
+        
+        "post/$uriId" => $controller->showById($uriId)
         
     };
 }

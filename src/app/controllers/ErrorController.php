@@ -10,8 +10,21 @@ error_reporting(E_ALL);
 
 final class ErrorController
 {
-    public function handle(int $errorCode): void
+    private $error;
+    
+    public function __construct(\Throwable $error)
     {
-        require_once VIEWS."/templates/errors/$errorCode.tpl.php";
+        $this->error = $error;
+    }
+    
+    public function handle(): void
+    {
+        require_once VIEWS."/templates/errors/{$this->error->getCode()}.tpl.php";
+        
+    }
+    
+    public function debug(): void
+    {
+        logg($this->error->getMessage());
     }
 }
