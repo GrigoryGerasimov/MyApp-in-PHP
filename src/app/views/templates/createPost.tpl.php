@@ -21,7 +21,7 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 ?>
 
-<body class="grid h-screen grid-rows-[auto_1fr_auto]">
+<body class="grid h-screen grid-rows-[auto_1fr_auto] bg-gray-200">
 
 <header>
 
@@ -35,7 +35,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 </header>
 
-<main class="grid justify-items-center bg-gray-200 p-6">
+<main class="grid justify-items-center p-6">
 
 <?php 
 
