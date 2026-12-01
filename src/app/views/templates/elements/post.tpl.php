@@ -12,13 +12,13 @@ error_reporting(E_ALL);
 <div class="w-full">
   <div class="h-100 bg-cover rounded-t lg:rounded-t-none lg:rounded-l text-center overflow-hidden" style="background-image: url(<?php echo $post['url']?>">
   </div>
-  <div class="border-r border-b border-l border-gray-400 lg:border-l-0 lg:border-t lg:border-gray-400 bg-white rounded-b lg:rounded-b-none lg:rounded-r p-4 flex flex-col justify-between leading-normal">
+  <div class="border-r border-b border-l border-gray-400 lg:border-l-0 lg:border-t lg:border-gray-400 bg-white rounded-b lg:rounded-b-none lg:rounded-r <?php echo $_SERVER['REQUEST_URI'] === '/post/'.$post['id'] ? 'p-10' : 'p-5'?> flex flex-col justify-between leading-normal">
     <div class="mb-8">
-      <p class="text-sm text-gray-600 flex items-center">
+      <p class="text-sm text-gray-600 flex items-center mb-5">
         <?php echo '#'.$post['slug'] ?>
       </p>
-      <div class="text-gray-900 font-bold text-xl mb-2"><a href=<?php echo $_SERVER['REQUEST_URI'] === '/post/'.$post['id'] ? '/post/'.$post['id'].'/edit' : '/post/'.$post['id']?>><?php echo ucfirst($post['title'])?></a></div>
-      <p class="text-gray-700 text-base"><?php echo ucfirst($post['content'])?></p>
+      <div class="text-gray-900 font-bold text-xl mb-5"><a href=<?php echo $_SERVER['REQUEST_URI'] === '/post/'.$post['id'] ? '/post/'.$post['id'].'/edit' : '/post/'.$post['id']?>><?php echo ucfirst($post['title'])?></a></div>
+      <p class="text-gray-700 text-base"><?php echo $_SERVER['REQUEST_URI'] === '/post/'.$post['id'] ? ucfirst($post['content']) : ucfirst(substr($post['content'], 0, 250)) . '...'?></p>
     </div>
     <div class="flex items-center">
       <img class="w-10 h-10 rounded-full mr-4" src="<?php echo $post['avatar']?>" alt="Avatar <?php echo $post['id']?>">

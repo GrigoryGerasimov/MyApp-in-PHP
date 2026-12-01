@@ -11,6 +11,6 @@ function getFormValue(string|int $key, array $arr, ?string $value = ''): string
         
         $value = '';
     }
-    
+
     return array_key_exists($key, $arr) ? protectData($arr[$key]) : $value;
 }

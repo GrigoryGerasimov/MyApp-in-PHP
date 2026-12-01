@@ -114,7 +114,7 @@ class Post
                 
                 if (!$result) {
                     
-                    throw new DataNotFound('No posts found');
+                    throw new DataNotFound('no hay publicaciones');
                     
                 }
                 

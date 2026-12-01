@@ -13,10 +13,6 @@ $navHeader = array(
     [
         "title" => "Neuvo post",
         "path" => "/post/create"
-    ],
-    [
-        "title" => "Blog",
-        "path" => ""
     ]
 );
 
