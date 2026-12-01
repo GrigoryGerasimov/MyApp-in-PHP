@@ -10,6 +10,7 @@ use MyApp\App\app\db\DbQueryBuilder;
 use MyApp\App\core\exceptions\DataNotFound;
 use MyApp\App\core\exceptions\EmptyDataArrayException;
 use MyApp\App\core\exceptions\GenericServerException;
+use MyApp\App\app\controllers\ErrorController;
 
 
 error_reporting(E_ALL);
@@ -31,7 +32,7 @@ class Post
             
         }
     }
-    public function store(\PDO $connection, array $postsCollection): mixed
+    public function store(\PDO $connection, array $postsCollection)
     {
         try {
             
@@ -93,16 +94,16 @@ class Post
             
         } catch (GenericServerException|EmptyDataArrayException $err) {
             
-            $err->informUser();
+            (new ErrorController($err))->handle();
             
         } catch (\Throwable $err){
             
-            (new GenericServerException($err->getMessage()))->informUser();
+            (new ErrorController($err))->handle();
             
         }
     }
     
-    public function findAll(\PDO $connection): mixed
+    public function findAll(\PDO $connection)
     {
         try {            
             $stmt = $connection->prepare($this->dbquerybuilder->select('*')->orderBy('created_at', DbQueryBuilder::ASC)->buildQuery());
@@ -127,16 +128,16 @@ class Post
             
         } catch (DataNotFound|GenericServerException $err) {
             
-            $err->informUser();
+            (new ErrorController($err))->handle();
             
         } catch (\Throwable $err){
             
-            (new GenericServerException($err->getMessage()))->informUser();
+            (new ErrorController($err))->handle();
             
         }
     }
     
-    public function findOne(\PDO $connection, string $postId): mixed
+    public function findOne(\PDO $connection, string $postId)
     {
         try {
             
@@ -164,16 +165,16 @@ class Post
             
         } catch (DataNotFound|GenericServerException $err) {
             
-            $err->informUser();
+            (new ErrorController($err))->handle();
             
         } catch (\Throwable $err){
             
-            (new GenericServerException($err->getMessage()))->informUser();
+            (new ErrorController($err))->handle();
             
         }
     }
     
-    public function update(\PDO $connection, string $postId, array $postsCollection): mixed
+    public function update(\PDO $connection, string $postId, array $postsCollection)
     {
         try {
             
@@ -237,16 +238,16 @@ class Post
             
         } catch (GenericServerException|EmptyDataArrayException $err) {
             
-            $err->informUser();
+            (new ErrorController($err))->handle();
             
         } catch (\Throwable $err){
             
-            (new GenericServerException($err->getMessage()))->informUser();
+            (new ErrorController($err))->handle();
             
         }
     }
     
-    public function delete(\PDO $connection, string $postId): mixed
+    public function delete(\PDO $connection, string $postId)
     {
         try {
 
@@ -284,11 +285,11 @@ class Post
             
         } catch (DataNotFound|GenericServerException $err) {
             
-            $err->informUser();
+            (new ErrorController($err))->handle();
             
         } catch (\Throwable $err){
             
-            (new GenericServerException($err->getMessage()))->informUser();
+            (new ErrorController($err))->handle();
             
         }
     }

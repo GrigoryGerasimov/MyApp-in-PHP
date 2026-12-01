@@ -19,7 +19,7 @@ final class ErrorController
     
     public function handle(): void
     {
-        require_once VIEWS."/templates/errors/{$this->error->getCode()}.tpl.php";
+        require_once VIEWS."/templates/errors/error.tpl.php";
         
     }
     
