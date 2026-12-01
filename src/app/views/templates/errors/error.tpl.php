@@ -5,7 +5,13 @@ declare(strict_types=1);
 
 error_reporting(E_ALL);
 
-$pageTitle = '400 - Bad Request';
+if (!isset($this->error)) {
+    
+    exit();
+    
+}
+
+$pageTitle = "{$this->error->getCode()} - {$this->error->getMessage()}";
 
 
 ?>
@@ -36,7 +42,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <main class="grid justify-center content-center bg-gray-200 p-6">
 
-<p class="text-7xl">400 - BAD REQUEST</p>
+<p class="text-7xl"><?php echo $this->error->getCode() . ' - ' . strtoupper($this->error->getMessage())?></p>
 
 </main>
 
