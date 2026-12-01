@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 error_reporting(E_ALL);
 
-$pageTitle = 'My App - Post '.$post['id'].' - '.$post['title'];
+$pageTitle = 'My App - Publicación '.$post['id'].' - '.$post['title'];
 
 
 ?>

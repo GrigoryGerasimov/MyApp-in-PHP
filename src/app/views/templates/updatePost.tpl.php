@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 error_reporting(E_ALL);
 
-$pageTitle = "My App - Post $id - Edit";
+$pageTitle = "My App - Editar la publicación $id";
 
 
 ?>
