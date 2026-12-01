@@ -10,7 +10,7 @@ error_reporting(E_ALL);
 
 
 <div class="rounded overflow-hidden shadow-lg">
-  <img class="w-full" src="<?php echo $textItem['url']?>" alt="Sunset in the mountains">
+  <img class="w-full" src="<?php echo $textItem['url']?>" alt="Sunset panorama">
   <div class="px-6 py-4">
     <h1 class="font-bold text-xl my-5"><?php echo ucfirst($textItem['type'])?></h1>
     <p class="text-gray-700 text-base"><?php echo ucfirst($textItem['text'])?></p>
