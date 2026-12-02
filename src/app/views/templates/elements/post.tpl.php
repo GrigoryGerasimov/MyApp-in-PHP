@@ -25,7 +25,19 @@ error_reporting(E_ALL);
       </p>
     </div>
     <div class="flex items-center">
-      <img class="w-10 h-10 rounded-full mr-4" src="<?php echo $post['avatar']?>" alt="Avatar <?php echo $post['id']?>">
+    <?php 
+    
+    if (!empty($post['avatar'])):
+    
+    ?>
+    
+    <img class="w-10 h-10 rounded-full mr-4" src="<?php echo $post['avatar']?>" alt="Avatar <?php echo $post['id']?>">
+    
+    <?php 
+    
+    endif;
+    
+    ?>
       <div class="text-sm">
         <p class="text-gray-900 leading-none mb-2"><?php echo ucfirst(protectData($post['author']))?></p>
         <p class="text-gray-600">Created at: <?php echo protectData($post['created_at'])?></p>

@@ -112,6 +112,12 @@ class PostController extends AbstractController
     {
         $errors = [];
         
+        $validationRules = getValidationRules();
+        
+        parse_str(file_get_contents('php://input'), $updatedata);
+        
+        $validator = new Validator($validationRules, $updatedata, $this->post->fillable);
+        
         $post = $this->readById($id);
         
         if (!isset($post)) {
@@ -120,20 +126,15 @@ class PostController extends AbstractController
             
         }
         
-        parse_str(file_get_contents('php://input'), $updatedata);
-        
         if (!empty($updatedata)) {
             
-            foreach($updatedata as $key => $value) {
-                
-                if (in_array($key, $this->post->fillable, true) && empty($value)) {
-                    
-                    $errors[$key] = $value;
-                }
-            }
+            $validator->handle();
+            
+            $errors = $validator->getErrors();
+            
         }
         
-        if (!empty($updatedata) && empty($errors)) {
+        if (!empty($updatedata) && !$validator->hasErrors()) {
             
             $result = json_decode($this->update($id, $updatedata));
 
@@ -146,7 +147,7 @@ class PostController extends AbstractController
             }
         }
         
-        if (empty($updatedata) || !empty($errors)) {
+        if (empty($updatedata) || $validator->hasErrors()) {
             
             require_once VIEWS.'/templates/updatePost.tpl.php';
         }
