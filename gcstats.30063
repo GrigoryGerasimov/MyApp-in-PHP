@@ -1,0 +1,6 @@
+Garbage Collection Report
+version: 1
+creator: xdebug 3.5.3 (PHP 8.5.12)
+
+Collected | Efficiency% | Duration | Memory Before | Memory After | Reduction% | Function
+----------+-------------+----------+---------------+--------------+------------+---------
