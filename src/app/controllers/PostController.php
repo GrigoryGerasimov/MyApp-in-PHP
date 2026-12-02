@@ -9,6 +9,7 @@ namespace MyApp\App\app\controllers;
 use MyApp\App\app\models\Post;
 use MyApp\App\app\db\DbQueryBuilder;
 use MyApp\App\core\exceptions\DataNotFound;
+use MyApp\App\core\validation\Validator;
 
 
 error_reporting(E_ALL);
@@ -38,19 +39,20 @@ class PostController extends AbstractController
     public function create()
     {
         $errors = [];
-
+        
+        $validationRules = getValidationRules();
+        
+        $validator = new Validator($validationRules, $_POST, $this->post->fillable);
+        
         if (!empty($_POST)) {
             
-            foreach($_POST as $key => $value) {
-                
-                if (in_array($key, $this->post->fillable, true) && empty($value)) {
-                    
-                    $errors[$key] = $value;
-                }
-            }
+            $validator->handle();
+            
+            $errors = $validator->getErrors();
+            
         }
-
-        if (!empty($_POST) && empty($errors)) {
+        
+        if (!empty($_POST) && !$validator->hasErrors()) {
             
             $result = json_decode($this->store($_POST));
             
@@ -63,11 +65,10 @@ class PostController extends AbstractController
             }
         }
         
-        if (empty($_POST) || !empty($errors)) {
+        if (empty($_POST) || $validator->hasErrors()) {
             
             require_once VIEWS.'/templates/createPost.tpl.php';
         }
-        
     }
     
     public function store(array $posts)

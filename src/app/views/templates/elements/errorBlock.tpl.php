@@ -5,11 +5,10 @@ declare(strict_types=1);
 
 error_reporting(E_ALL);
 
-function showErrorBlock(array $errorsarray, string $validationparam): void
+function showErrorBlock(string $errorName): void
 {
-    if (!empty($errorsarray) && array_key_exists($validationparam, $errorsarray)) {
+    $notifications = getErrorNotifications();
+    
+    echo "<p class='text-red-500 text-xs italic'>{$notifications[$errorName]}</p>";
         
-        echo '<p class="text-red-500 text-xs italic">Este campo es obligatorio</p>';
-        
-    }
 }

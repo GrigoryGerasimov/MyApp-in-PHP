@@ -28,6 +28,8 @@ require_once CORE.'/utils/str_normalize.php';
 require_once CORE.'/utils/arrToStr.php';
 require_once CORE.'/utils/protectData.php';
 require_once CORE.'/utils/getFormValue.php';
+require_once CORE.'/validation/getValidationRules.php';
+require_once CORE.'/validation/getErrorNotifications.php';
 
 $dsnBuilder = new PdoDsnBuilder();
 
@@ -58,5 +60,4 @@ try {
     $errorController->handle();
     
     $errorController->debug();
-
 }
