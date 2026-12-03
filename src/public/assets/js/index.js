@@ -1,15 +1,12 @@
-(() => {
+const navBtn = document.querySelector('#nav-btn');
+
+const navMenu = document.querySelector('#nav-menu');
+
+if(navBtn) {
 	
-	window.addEventListener('load', () => {
+	navBtn.addEventListener('click', () => {
 		
-		const navBtn = document.querySelector('#nav-btn');
-		
-		const navMenu = document.querySelector('#nav-menu');
-		
-		navBtn.addEventListener('click', () => {
-			
-			navMenu.classList.toggle('hidden');
-			
-		});
-	})
-})()
+		navMenu.classList.toggle('hidden');
+	
+	});
+}
