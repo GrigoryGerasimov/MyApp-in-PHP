@@ -2,59 +2,52 @@
 
 declare(strict_types=1);
 
+namespace MyApp\Web;
+
 error_reporting(E_ALL);
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-use MyApp\App\app\db\DbQueryBuilder;
-use MyApp\App\app\db\PdoDsnBuilder;
-use MyApp\App\app\db\DbConnector;
-use MyApp\App\app\models\Post;
-use MyApp\App\app\controllers\PostController;
-use MyApp\App\core\exceptions\controllers\ExceptionController;
-use MyApp\App\core\validation\Validator;
+require_once __DIR__ . '/../../vendor/autoload.php';
 
+use MyApp\App\models\Post;
+use function MyApp\Config\getDbConfig;
+use MyApp\Controllers\PostController;
+use MyApp\Core\exceptions\controllers\ExceptionController;
+use MyApp\Core\validation\Validator;
+use function MyApp\Core\validation\getValidationRules;
+use MyApp\Db\DbConnector;
+use MyApp\Db\DbQueryBuilder;
+use MyApp\Db\PdoDsnBuilder;
+use function MyApp\Http\getRoute;
 
-require_once __DIR__ . '/../config/config.php';
-require_once ROOT . '/../vendor/autoload.php';
-require_once HTTP . '/routes.php';
-require_once CONFIG . '/db-config.php';
-require_once CORE . '/utils/logg.php';
-require_once CORE . '/utils/strNormalize.php';
-require_once CORE . '/utils/arrToStr.php';
-require_once CORE . '/utils/protectData.php';
-require_once CORE . '/utils/getFormValue.php';
-require_once CORE . '/validation/getValidationRules.php';
-require_once CORE . '/validation/getErrorNotifications.php';
-require_once CORE . '/utils/showErrorBlock.php';
-require_once CORE . '/utils/isFieldPresent.php';
-require_once CORE . '/utils/renderView.php';
-require_once CORE . '/utils/isValidHttpResponseCode.php';
+define('TPL', __DIR__ . '/../app/views/templates/');
 
-$dsnBuilder = new PdoDsnBuilder();
-$dsn = $dsnBuilder
-->setDriver($dbConfig['driver'])
-->setHost($dbConfig['host'])
-->setPort($dbConfig['port'])
-->setDbName($dbConfig['dbname'])
-->setSslMode($dbConfig['sslmode'])
+$dsnbuilder = new PdoDsnBuilder();
+$dsn = $dsnbuilder
+->setDriver(getDbConfig()['driver'])
+->setHost(getDbConfig()['host'])
+->setPort(getDbConfig()['port'])
+->setDbName(getDbConfig()['dbname'])
+->setSslMode(getDbConfig()['sslmode'])
 ->buildDsn();
 
 try {
-    $connection = DbConnector::init($dsn, $dbConfig['username'], $dbConfig['password'], $dbConfig['options'])::getConnection();
+    $matches = [];
+    $connection = DbConnector::init($dsn, getDbConfig()['username'], getDbConfig()['password'], getDbConfig()['options'])::getConnection();
     $post = new Post(new DbQueryBuilder(dbname: 'posts'));
-    $validationRules = getValidationRules();
-    $validator = new Validator($validationRules, $post->fillable);
-    $postController = new PostController($connection, $post, $validator);
+    $validationrules = getValidationRules();
+    $validator = new Validator($validationrules, $post->fillable);
+    $postcontroller = new PostController($connection, $post, $validator);
     
-    $requestUri = trim(parse_url($_SERVER['REQUEST_URI'])['path'], '/');
-    $postId = preg_match('#^post/(\d+)#', $requestUri, $matches) ? $matches[1] : null;
+    $requesturi = mb_trim(string: parse_url($_SERVER['REQUEST_URI'])['path'], characters: '/', encoding: 'UTF-8');
+    $postid = preg_match('#^post/(\d+)#', $requesturi, $matches) ? $matches[1] : null;
     
-    getRoute($postController, $requestUri, $postId);
+    getRoute($postcontroller, $requesturi, $postid);
 } catch (\Throwable $err) {
-    $errorController = new ExceptionController($err);
-    $errorController->handle();
-    $errorController->debug();
+    $errorcontroller = new ExceptionController($err);
+    $errorcontroller->handle();
+    $errorcontroller->debug();
 }

@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\app\db;
+namespace MyApp\Db;
 
-use MyApp\App\app\db\interfaces\DbQueryBuilderInterface;
-use MyApp\App\app\db\enums\SortOrderEnum;
+use function MyApp\Core\utils\arrToStr;
+use MyApp\Db\enums\SortOrderEnum;
+use MyApp\Db\interfaces\DbQueryBuilderInterface;
 
 class DbQueryBuilder implements DbQueryBuilderInterface
 {    
@@ -25,12 +26,12 @@ class DbQueryBuilder implements DbQueryBuilderInterface
             $combination .= $key . ' = ' . ($quotes ? "'$value'" : "$value") . " $combinator ";
         }
         
-        return mb_trim($combination, " $combinator ");
+        return mb_trim(string: $combination, characters: " $combinator ", encoding: 'UTF-8');
     }
     
     public function select(array|string $input, bool $quotes = false): self
     {
-        if (mb_strlen($this->query) > 0) {
+        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
             $this->query = '';
         }
         $input = arrToStr($input, $quotes);
@@ -42,7 +43,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function insert(array|string $input, array|string $data, bool $quotes = false): self
     {
-        if (mb_strlen($this->query) > 0) {
+        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
             $this->query = '';
         }
         $input = arrToStr($input, $quotes);
@@ -55,7 +56,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function update(array $input, bool $quotes = false): self
     {
-        if (mb_strlen($this->query) > 0) {
+        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
             $this->query = '';
         }
         $combinationset = $this->combine($input, ',', $quotes);
@@ -67,7 +68,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function delete(): self
     {
-        if (mb_strlen($this->query) > 0) {
+        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
             $this->query = '';
         }
         
@@ -78,7 +79,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function where(array $input, bool $quotes = false): self
     {
-        if (mb_strlen($this->condition) > 0) {
+        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
         
@@ -89,7 +90,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereAnd(array $input, bool $quotes = false): self
     {
-        if (mb_strlen($this->condition) > 0) {
+        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
         
@@ -100,7 +101,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereOr(array $input, bool $quotes = false): self
     {
-        if (mb_strlen($this->condition) > 0) {
+        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
         
@@ -111,7 +112,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereIn(string $input, array $range): self
     {
-        if (mb_strlen($this->condition) > 0) {
+        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
         $range = arrToStr($range);
@@ -123,7 +124,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereBetween(string $input, mixed $rangeStart, mixed $rangeEnd): self
     {
-        if (mb_strlen($this->condition) > 0) {
+        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
         
@@ -134,7 +135,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function groupBy(string $input): self
     {
-        if (mb_strlen($this->condition) > 0) {
+        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
         
@@ -145,7 +146,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function orderBy(string $input, SortOrderEnum $flag = SortOrderEnum::DESC): self
     {
-        if (mb_strlen($this->condition) > 0) {
+        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
         

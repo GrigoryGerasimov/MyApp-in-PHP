@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
+namespace MyApp\Views\templates;
+
 if (!isset($error)) {
     exit();
 }
 
-$pageTitle = "{$error->getCode()} - {$error->getMessage()}";
+$pagetitle = "{$error->getCode()} - {$error->getMessage()}";
 
 ?>
 
@@ -15,7 +17,7 @@ $pageTitle = "{$error->getCode()} - {$error->getMessage()}";
 
 <?php 
 
-require VIEWS.'/templates/elements/head.tpl.php';
+require TPL . 'elements/head.tpl.php';
 
 ?>
 
@@ -24,7 +26,7 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
-include VIEWS.'/templates/elements/header.tpl.php';
+include TPL . 'elements/header.tpl.php';
 
 ?>
 
@@ -40,7 +42,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
-include VIEWS.'/templates/elements/footer.tpl.php';
+include TPL . 'elements/footer.tpl.php';
 
 ?>
 

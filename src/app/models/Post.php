@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\app\models;
+namespace MyApp\App\models;
 
-use MyApp\App\app\db\DbQueryBuilder;
-use MyApp\App\core\exceptions\DataNotFound;
-use MyApp\App\core\exceptions\EmptyDataArrayException;
-use MyApp\App\core\exceptions\GenericServerException;
-use MyApp\App\app\db\enums\SortOrderEnum;
-use MyApp\App\core\exceptions\enums\ExceptionResponseEnum;
+use MyApp\Core\exceptions\DataNotFound;
+use MyApp\Core\exceptions\EmptyDataArrayException;
+use MyApp\Core\exceptions\GenericServerException;
+use MyApp\Core\exceptions\enums\ExceptionResponseEnum;
+use MyApp\Db\DbQueryBuilder;
+use MyApp\Db\enums\SortOrderEnum;
 
 class Post
 {
@@ -49,7 +49,7 @@ class Post
     {
         if (!empty($postscollection)) {
             list($queryfields, $formvalues) = $this->prepareQueryParams('store', $postscollection);
-            $queryvalues = mb_rtrim(str_repeat('?,', count($queryfields)), ',');
+            $queryvalues = mb_rtrim(string: str_repeat('?,', count($queryfields)), characters: ',', encoding: 'UTF-8');
             
             $stmt = $connection->prepare($this->dbquerybuilder->insert($queryfields, $queryvalues)->buildQuery());
             

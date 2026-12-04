@@ -1,15 +1,10 @@
 <?php
 
-
 declare(strict_types=1);
 
-namespace MyApp\App\core\exceptions;
+namespace MyApp\Core\exceptions;
 
-
-use MyApp\App\core\exceptions\interfaces\CustomExceptionInterface;
-
-
-error_reporting(E_ALL);
+use MyApp\Core\exceptions\interfaces\CustomExceptionInterface;
 
 abstract class AbstractCustomException extends \Exception implements CustomExceptionInterface
 {

@@ -1,10 +1,8 @@
 <?php 
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
-
+namespace MyApp\Views\templates\elements;
 
 ?>
 
@@ -15,9 +13,7 @@ error_reporting(E_ALL);
 
 <?php 
 
-
-include VIEWS.'/templates/elements/title.tpl.php';
-
+include TPL . 'elements/title.tpl.php';
 
 ?>
 

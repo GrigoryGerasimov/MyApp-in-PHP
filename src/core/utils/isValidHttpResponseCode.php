@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace MyApp\Core\utils;
+
 function isValidHttpResponseCode(int|string $code): bool
 {
     if (is_string($code)) {

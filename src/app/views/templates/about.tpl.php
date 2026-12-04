@@ -1,13 +1,12 @@
 <?php 
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
+namespace MyApp\Views\templates;
 
-$pageTitle = 'My App - Acerca de nosotros';
+$pagetitle = 'My App - Acerca de nosotros';
 
-$pageText = <<<HTML
+$pagetext = <<<HTML
 
 <p>Bienvenidos a este espacio digital creado con dedicación, curiosidad y el deseo genuino de compartir ideas que aporten valor real en el día a día. Este blog nace como un punto de encuentro para quienes disfrutan analizar cómo funcionan las cosas, explorar nuevas perspectivas y construir proyectos con criterio propio. Desde el primer borrador hasta la publicación final de cada artículo, nuestro objetivo ha sido mantener una voz cercana, honesta y clara, sin rodeos innecesarios ni promesas vacías.</p>
 <br/>
@@ -55,12 +54,11 @@ HTML;
 $about = array(
     [
         'type' => 'acerca de nosotros',
-        'text' => $pageText,
+        'text' => $pagetext,
         'url' => 'https://plus.unsplash.com/premium_photo-1697729800872-866107ce82c4?q=80&w=2932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
         'slugs' => ['fotografía', 'viajes', 'blogging']
     ]
 );
-
 
 ?>
 
@@ -69,9 +67,7 @@ $about = array(
 
 <?php 
 
-
-require VIEWS.'/templates/elements/head.tpl.php';
-
+require TPL . 'elements/head.tpl.php';
 
 ?>
 
@@ -81,9 +77,7 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
-
-include_once VIEWS.'/templates/elements/header.tpl.php';
-
+include_once TPL . 'elements/header.tpl.php';
 
 ?>
 
@@ -93,15 +87,11 @@ include_once VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
-
-foreach($about as $aboutItem){
-    
-    $textItem = $aboutItem;
-    
-    include VIEWS.'/templates/elements/text.tpl.php';
-    
+foreach($about as $textitem){
+    if (!empty($textitem)) {
+        include TPL . 'elements/text.tpl.php';
+    }
 }
-
 
 ?>
 
@@ -111,9 +101,7 @@ foreach($about as $aboutItem){
 
 <?php 
 
-
-include VIEWS.'/templates/elements/footer.tpl.php';
-
+include TPL . 'elements/footer.tpl.php';
 
 ?>
 

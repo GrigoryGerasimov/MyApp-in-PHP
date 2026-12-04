@@ -1,7 +1,10 @@
 <?php
 
-
 declare(strict_types=1);
+
+namespace MyApp\Core\utils;
+
+use function MyApp\Core\validation\getErrorNotifications;
 
 function showErrorBlock(array $errordata, string $fieldname): void
 {

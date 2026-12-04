@@ -6,15 +6,71 @@ namespace Composer\Autoload;
 
 class ComposerStaticInit038d175730fb860f3b025e07a1007509
 {
+    public static $files = array (
+        'd58e7d49618b682f3929c18de4268c3e' => __DIR__ . '/../..' . '/src/config/getDbConfig.php',
+        '34d291eeebec5f3d7860f2ce04135ea2' => __DIR__ . '/../..' . '/src/app/http/routes.php',
+        'a0051687252d71fc3cad39f509b66d6e' => __DIR__ . '/../..' . '/src/core/utils/logg.php',
+        '323aa4a4166c4366f0029f445b0c7d0f' => __DIR__ . '/../..' . '/src/core/utils/strNormalize.php',
+        'e37246b5e912a33a78eb3ba491ee0e1d' => __DIR__ . '/../..' . '/src/core/utils/arrToStr.php',
+        'e48cac8ee3ae5e99c124aedccb754f6c' => __DIR__ . '/../..' . '/src/core/utils/protectData.php',
+        '96ff546f84a64c6ed42f151ad973cf9a' => __DIR__ . '/../..' . '/src/core/utils/getFormValue.php',
+        '0655eae04896af9060cd2c60545bd43d' => __DIR__ . '/../..' . '/src/core/utils/showErrorBlock.php',
+        'f9984d7631e2dd42415d07d3fbf1a945' => __DIR__ . '/../..' . '/src/core/utils/isFieldPresent.php',
+        'e2787ada2a2c0e402f17307d52a92025' => __DIR__ . '/../..' . '/src/core/utils/renderView.php',
+        '095cba018b31d5dba5c95c9612b15c13' => __DIR__ . '/../..' . '/src/core/utils/isValidHttpResponseCode.php',
+        '758bef5df85132d9563bfce1ad8b77d7' => __DIR__ . '/../..' . '/src/core/validation/getErrorNotifications.php',
+        '44d835a5de7ea953fa470abff18c9848' => __DIR__ . '/../..' . '/src/core/validation/getValidationRules.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
         'M' =>
         array (
+            'MyApp\\Web\\' => 10,
+            'MyApp\\Views\\' => 12,
+            'MyApp\\Http\\' => 11,
+            'MyApp\\Db\\' => 9,
+            'MyApp\\Core\\' => 11,
+            'MyApp\\Controllers\\' => 18,
+            'MyApp\\Config\\' => 13,
             'MyApp\\App\\' => 10,
+            'MyApp\\' => 6,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
+        'MyApp\\Web\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/public',
+        ),
+        'MyApp\\Views\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/app/views',
+        ),
+        'MyApp\\Http\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/app/http',
+        ),
+        'MyApp\\Db\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/app/db',
+        ),
+        'MyApp\\Core\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/core',
+        ),
+        'MyApp\\Controllers\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/app/controllers',
+        ),
+        'MyApp\\Config\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/config',
+        ),
         'MyApp\\App\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/app',
+        ),
+        'MyApp\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
