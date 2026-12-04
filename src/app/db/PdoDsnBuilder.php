@@ -1,12 +1,8 @@
 <?php
 
-
 declare(strict_types=1);
 
 namespace MyApp\App\app\db;
-
-
-error_reporting(E_ALL);
 
 final class PdoDsnBuilder
 {
@@ -16,7 +12,6 @@ final class PdoDsnBuilder
     private string $dbName = '';
     private string $sslMode = '';
     private string $charset = '';
-    
     
     public function setDriver(string $driver): self
     {
@@ -55,7 +50,6 @@ final class PdoDsnBuilder
     
     public function buildDsn(): string
     {
-        
         return "{$this->driver}:host={$this->host};port={$this->port};dbname={$this->dbName};sslmode={$this->sslMode}";
     }
 }

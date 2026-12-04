@@ -1,14 +1,11 @@
 <?php
 
-
 declare(strict_types=1);
 
 namespace MyApp\App\app\db\interfaces;
 
 use MyApp\App\app\db\DbQueryBuilder;
-
-
-error_reporting(E_ALL);
+use MyApp\App\app\db\enums\SortOrderEnum;
 
 interface DbQueryBuilderInterface
 {
@@ -22,6 +19,6 @@ interface DbQueryBuilderInterface
     public function whereIn(string $input, array $range): DbQueryBuilder;
     public function whereBetween(string $input, mixed $rangeStart, mixed $rangeEnd): DbQueryBuilder;
     public function groupBy(string $input): DbQueryBuilder;
-    public function orderBy(string $input, string $flag = 'DESC'): DbQueryBuilder;
+    public function orderBy(string $input, SortOrderEnum $flag = SortOrderEnum::DESC): DbQueryBuilder;
     public function buildQuery(): string;
 }

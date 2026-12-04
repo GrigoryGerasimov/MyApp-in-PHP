@@ -1,18 +1,12 @@
 <?php 
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
-
-if (!isset($this->error)) {
-    
+if (!isset($error)) {
     exit();
-    
 }
 
-$pageTitle = "{$this->error->getCode()} - {$this->error->getMessage()}";
-
+$pageTitle = "{$error->getCode()} - {$error->getMessage()}";
 
 ?>
 
@@ -21,9 +15,7 @@ $pageTitle = "{$this->error->getCode()} - {$this->error->getMessage()}";
 
 <?php 
 
-
 require VIEWS.'/templates/elements/head.tpl.php';
-
 
 ?>
 
@@ -32,9 +24,7 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
-
 include VIEWS.'/templates/elements/header.tpl.php';
-
 
 ?>
 
@@ -42,7 +32,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <main class="grid justify-center content-center bg-gray-200 p-6">
 
-<p class="text-7xl"><?php echo $this->error->getCode() . ' - ' . strtoupper($this->error->getMessage())?></p>
+<p class="text-7xl"><?php echo $error->getCode() . ' - ' . strtoupper($error->getMessage())?></p>
 
 </main>
 
@@ -50,9 +40,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
-
 include VIEWS.'/templates/elements/footer.tpl.php';
-
 
 ?>
 
