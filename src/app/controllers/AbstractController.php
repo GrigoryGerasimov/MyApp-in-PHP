@@ -13,11 +13,13 @@ error_reporting(E_ALL);
 
 abstract class AbstractController implements ControllerInterface
 {
-    abstract public function create();
-    abstract public function store(array $data);
-    abstract public function readAll();
-    abstract public function readById(string $id);
-    abstract public function edit(string $id);
-    abstract public function update(string $id, array $data);
-    abstract public function destroy(string $id);
+    abstract public function create(): void;
+    abstract public function store(array $data): int;
+    abstract public function showAll(): void;
+    abstract public function readAll(): array;
+    abstract public function showById(string $id): void;
+    abstract public function readById(string $id): ?array;
+    abstract public function edit(string $id): void;
+    abstract public function update(string $id, array $data): int;
+    abstract public function destroy(string $id): void;
 }

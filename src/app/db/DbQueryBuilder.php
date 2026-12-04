@@ -1,29 +1,17 @@
 <?php
 
-
 declare(strict_types=1);
 
 namespace MyApp\App\app\db;
 
-
 use MyApp\App\app\db\interfaces\DbQueryBuilderInterface;
-
-
-error_reporting(E_ALL);
+use MyApp\App\app\db\enums\SortOrderEnum;
 
 class DbQueryBuilder implements DbQueryBuilderInterface
 {    
-    public const DESC = 'DESC';
-    
-    public const ASC = 'ASC';
-    
-    
     public function __construct(
-        
         private string $query = '',
-        
         private string $condition = '',
-        
         private string $dbname = ''
         )
     {
@@ -33,24 +21,18 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     private function combine(array $input, string $combinator, bool $quotes = false): string
     {
         $combination = '';
-            
         foreach($input as $key => $value) {
-            
             $combination .= $key . ' = ' . ($quotes ? "'$value'" : "$value") . " $combinator ";
-            
         }
         
-        return trim($combination, " $combinator ");
+        return mb_trim($combination, " $combinator ");
     }
     
     public function select(array|string $input, bool $quotes = false): self
     {
-        if (strlen($this->query) > 0) {
-            
+        if (mb_strlen($this->query) > 0) {
             $this->query = '';
-            
         }
-
         $input = arrToStr($input, $quotes);
         
         $this->query .= 'SELECT ' . $input . ' FROM ' . $this->dbname;
@@ -60,14 +42,10 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function insert(array|string $input, array|string $data, bool $quotes = false): self
     {
-        if (strlen($this->query) > 0) {
-            
+        if (mb_strlen($this->query) > 0) {
             $this->query = '';
-            
         }
-        
         $input = arrToStr($input, $quotes);
-        
         $data = arrToStr($data, $quotes);
         
         $this->query .= 'INSERT INTO ' . $this->dbname . ' (' . $input . ') VALUES (' . $data . ')';
@@ -77,25 +55,20 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function update(array $input, bool $quotes = false): self
     {
-        if (strlen($this->query) > 0) {
-            
+        if (mb_strlen($this->query) > 0) {
             $this->query = '';
-            
         }
+        $combinationset = $this->combine($input, ',', $quotes);
         
-        $combinationSet = $this->combine($input, ',', $quotes);
-        
-        $this->query .= 'UPDATE ' . $this->dbname . ' SET ' . $combinationSet;
+        $this->query .= 'UPDATE ' . $this->dbname . ' SET ' . $combinationset;
         
         return $this;
     }
     
     public function delete(): self
     {
-        if (strlen($this->query) > 0) {
-            
+        if (mb_strlen($this->query) > 0) {
             $this->query = '';
-            
         }
         
         $this->query .= 'DELETE FROM ' . $this->dbname;
@@ -105,10 +78,8 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function where(array $input, bool $quotes = false): self
     {
-        if (strlen($this->condition) > 0) {
-            
+        if (mb_strlen($this->condition) > 0) {
             $this->condition = '';
-            
         }
         
         $this->condition .= ' WHERE ' . $this->combine($input, '', $quotes);
@@ -118,10 +89,8 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereAnd(array $input, bool $quotes = false): self
     {
-        if (strlen($this->condition) > 0) {
-            
+        if (mb_strlen($this->condition) > 0) {
             $this->condition = '';
-            
         }
         
         $this->condition .= ' WHERE ' . $this->combine($input, 'AND', $quotes);
@@ -131,10 +100,8 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereOr(array $input, bool $quotes = false): self
     {
-        if (strlen($this->condition) > 0) {
-            
+        if (mb_strlen($this->condition) > 0) {
             $this->condition = '';
-            
         }
         
         $this->condition .= ' WHERE ' . $this->combine($input, 'OR', $quotes);
@@ -144,12 +111,9 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereIn(string $input, array $range): self
     {
-        if (strlen($this->condition) > 0) {
-            
+        if (mb_strlen($this->condition) > 0) {
             $this->condition = '';
-            
         }
-        
         $range = arrToStr($range);
         
         $this->condition .= ' WHERE ' . $input . ' IN (' . $range . ')';
@@ -159,10 +123,8 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function whereBetween(string $input, mixed $rangeStart, mixed $rangeEnd): self
     {
-        if (strlen($this->condition) > 0) {
-            
+        if (mb_strlen($this->condition) > 0) {
             $this->condition = '';
-            
         }
         
         $this->condition .= ' WHERE ' . $input . ' BETWEEN ' . $rangeStart . ' AND ' . $rangeEnd;
@@ -172,10 +134,8 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function groupBy(string $input): self
     {
-        if (strlen($this->condition) > 0) {
-            
+        if (mb_strlen($this->condition) > 0) {
             $this->condition = '';
-            
         }
         
         $this->condition .= ' GROUP BY ' . $input;
@@ -183,15 +143,13 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         return $this;
     }
     
-    public function orderBy(string $input, string $flag = self::DESC): self
+    public function orderBy(string $input, SortOrderEnum $flag = SortOrderEnum::DESC): self
     {
-        if (strlen($this->condition) > 0) {
-            
+        if (mb_strlen($this->condition) > 0) {
             $this->condition = '';
-            
         }
         
-        $this->condition .= ' ORDER BY ' . $input . ' ' . $flag;
+        $this->condition .= ' ORDER BY ' . $input . ' ' . $flag->value;
         
         return $this;
     }

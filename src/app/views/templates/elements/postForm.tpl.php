@@ -1,12 +1,6 @@
 <?php
 
-
 declare(strict_types=1);
-
-error_reporting(E_ALL);
-
-include VIEWS.'/templates/elements/errorBlock.tpl.php';
-
 
 ?>
 
@@ -25,14 +19,10 @@ include VIEWS.'/templates/elements/errorBlock.tpl.php';
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="title">
         Título de la publicación
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo !empty($errors) && isset($errors['title']) ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="title" name="title" type="text" placeholder="título de tu post" value="<?php echo isset($id) ? getFormValue('title', $updatedata, $post['title']) : getFormValue('title', $_POST) ?>">
+      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'title') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="title" name="title" type="text" placeholder="título de tu post" value="<?php echo isset($id) ? getFormValue('title', $updatedata, $post['title']) : getFormValue('title', $_POST) ?>">
       <?php 
       
-      foreach($errors['title'] as $error) {
-
-          showErrorBlock($error);
-          
-      }
+      showErrorBlock($errors, 'title');
       
       ?>
     </div>
@@ -40,13 +30,10 @@ include VIEWS.'/templates/elements/errorBlock.tpl.php';
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="author">
         Nombre del Autor
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo !empty($errors) && isset($errors['author']) ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="author" name="author" type="text" placeholder="tu nombre completo" value="<?php echo isset($id) ? getFormValue('author', $updatedata, $post['author']) : getFormValue('author', $_POST) ?>">
+      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'author') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="author" name="author" type="text" placeholder="tu nombre completo" value="<?php echo isset($id) ? getFormValue('author', $updatedata, $post['author']) : getFormValue('author', $_POST) ?>">
       <?php 
       
-      foreach($errors['author'] as $error) {
-          
-          showErrorBlock($error);
-      }
+      showErrorBlock($errors, 'author');
       
       ?>
     </div>
@@ -56,13 +43,10 @@ include VIEWS.'/templates/elements/errorBlock.tpl.php';
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="content">
         Contenido
       </label>
-      <textarea class="appearance-none block w-full h-full min-h-[100px] bg-gray-200 text-gray-700 border <?php echo !empty($errors) && isset($errors['content']) ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="content" name="content" placeholder="tu nueva publicación"><?php echo isset($id) ? getFormValue('content', $updatedata, $post['content']) : getFormValue('content', $_POST) ?></textarea>
+      <textarea class="appearance-none block w-full h-full min-h-[100px] bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'content') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="content" name="content" placeholder="tu nueva publicación"><?php echo isset($id) ? getFormValue('content', $updatedata, $post['content']) : getFormValue('content', $_POST) ?></textarea>
       <?php 
       
-      foreach($errors['content'] as $error) {
-          
-          showErrorBlock($error);
-      }
+      showErrorBlock($errors, 'content');
       
       ?>
     </div>
@@ -72,13 +56,10 @@ include VIEWS.'/templates/elements/errorBlock.tpl.php';
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="slug">
         Slug
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo !empty($errors) && isset($errors['slug']) ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="slug" name="slug" type="text" placeholder="slug" value="<?php echo isset($id) ? getFormValue('slug', $updatedata, $post['slug']) : getFormValue('slug', $_POST) ?>">
+      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'slug') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="slug" name="slug" type="text" placeholder="slug" value="<?php echo isset($id) ? getFormValue('slug', $updatedata, $post['slug']) : getFormValue('slug', $_POST) ?>">
       <?php 
       
-      foreach($errors['slug'] as $error) {
-          
-          showErrorBlock($error);
-      }
+      showErrorBlock($errors, 'slug');
       
       ?>
     </div>
@@ -86,13 +67,10 @@ include VIEWS.'/templates/elements/errorBlock.tpl.php';
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="url">
         URL
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo !empty($errors) && isset($errors['url']) ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="url" name="url" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('url', $updatedata, $post['url']) : getFormValue('url', $_POST) ?>">
+      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'url') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="url" name="url" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('url', $updatedata, $post['url']) : getFormValue('url', $_POST) ?>">
       <?php 
       
-      foreach($errors['url'] as $error) {
-          
-          showErrorBlock($error);
-      }
+      showErrorBlock($errors, 'url');
       
       ?>
     </div>
@@ -100,13 +78,10 @@ include VIEWS.'/templates/elements/errorBlock.tpl.php';
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="avatar">
         Avatar
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo !empty($errors) && isset($errors['avatar']) ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="avatar" name="avatar" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('avatar', $updatedata, $post['avatar']) : getFormValue('avatar', $_POST) ?>">
+      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'avatar') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="avatar" name="avatar" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('avatar', $updatedata, $post['avatar']) : getFormValue('avatar', $_POST) ?>">
       <?php 
       
-      foreach($errors['avatar'] as $error) {
-          
-          showErrorBlock($error);
-      }
+      showErrorBlock($errors, 'avatar');
       
       ?>
     </div>

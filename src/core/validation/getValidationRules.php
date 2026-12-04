@@ -1,9 +1,7 @@
 <?php
 
 
-declare(strict_type=1);
-
-error_reporting(E_ALL);
+declare(strict_types=1);
 
 function getValidationRules()
 {
