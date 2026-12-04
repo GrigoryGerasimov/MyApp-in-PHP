@@ -22,7 +22,7 @@ require_once ROOT . '/../vendor/autoload.php';
 require_once HTTP . '/routes.php';
 require_once CONFIG . '/db-config.php';
 require_once CORE . '/utils/logg.php';
-require_once CORE . '/utils/str_normalize.php';
+require_once CORE . '/utils/strNormalize.php';
 require_once CORE . '/utils/arrToStr.php';
 require_once CORE . '/utils/protectData.php';
 require_once CORE . '/utils/getFormValue.php';

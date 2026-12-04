@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyApp\App\app\controllers;
 
 use MyApp\App\app\models\Post;
+use MyApp\App\core\exceptions\controllers\ExceptionController;
 use MyApp\App\core\validation\Validator;
 
 class PostController extends AbstractController
@@ -42,9 +43,14 @@ class PostController extends AbstractController
         }
     }
     
-    public function store(array $posts): int
+    public function store(array $posts)
     {
-        return $this->post->store($this->connection, $posts);
+        try {
+            return $this->post->store($this->connection, $posts);
+        }
+        catch (\Throwable $err){
+            (new ExceptionController($err))->handle();
+        }
     }
     
     public function showAll(): void
@@ -56,9 +62,13 @@ class PostController extends AbstractController
         }
     }
     
-    public function readAll(): array
+    public function readAll()
     {
-        return $this->post->findAll($this->connection);
+        try {
+            return $this->post->findAll($this->connection);
+        } catch (\Throwable $err){
+            (new ExceptionController($err))->handle();
+        }
     }
     
     public function showById(string $id): void
@@ -70,9 +80,13 @@ class PostController extends AbstractController
         }
     }
     
-    public function readById(string $id): ?array
+    public function readById(string $id)
     {
-        return $this->post->findOne($this->connection, $id);
+        try {
+            return $this->post->findOne($this->connection, $id);
+        } catch (\Throwable $err){
+            (new ExceptionController($err))->handle();
+        }
     }
     
     public function edit(string $id): void
@@ -99,17 +113,25 @@ class PostController extends AbstractController
         }
     }
     
-    public function update(string $id, array $posts): int
+    public function update(string $id, array $posts)
     {
-        return $this->post->update($this->connection, $id, $posts);
+        try {
+            return $this->post->update($this->connection, $id, $posts);
+        } catch (\Throwable $err){
+            (new ExceptionController($err))->handle();
+        }
     }
     
-    public function destroy(string $id): void
+    public function destroy(string $id)
     {
-        $result = $this->post->delete($this->connection, $id);
-        if ($result) {
-            echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
-            exit();
+        try {
+            $result = $this->post->delete($this->connection, $id);
+            if ($result) {
+                echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
+                exit();
+            }
+        } catch (\Throwable $err){
+            (new ExceptionController($err))->handle();
         }
     }
 }

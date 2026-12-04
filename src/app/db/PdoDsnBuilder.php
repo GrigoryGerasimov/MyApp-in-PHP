@@ -15,35 +15,35 @@ final class PdoDsnBuilder
     
     public function setDriver(string $driver): self
     {
-        $this->driver = str_normalize($driver);
+        $this->driver = strNormalize($driver);
         
         return $this;
     }
     
     public function setHost(string $host): self
     {
-        $this->host = str_normalize($host);
+        $this->host = strNormalize($host);
         
         return $this;
     }
     
     public function setPort(string $port): self
     {
-        $this->port = str_normalize($port);
+        $this->port = strNormalize($port);
         
         return $this;
     }
     
     public function setDbName(string $dbName): self
     {
-        $this->dbName = str_normalize($dbName);
+        $this->dbName = strNormalize($dbName);
         
         return $this;
     }
     
     public function setSslMode(string $sslMode): self
     {
-        $this->sslMode = str_normalize($sslMode);
+        $this->sslMode = strNormalize($sslMode);
         
         return $this;
     }
