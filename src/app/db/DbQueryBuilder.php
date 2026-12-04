@@ -156,6 +156,10 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function buildQuery(): string
     {
-        return $this->query . $this->condition;
+        $sqlquery = $this->query . $this->condition;
+        $this->query = '';
+        $this->condition = '';
+        
+        return trim($sqlquery);
     }
 }
