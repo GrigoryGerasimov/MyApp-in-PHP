@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+namespace MyApp\Views\templates\elements;
+
+use function MyApp\Core\utils\isFieldPresent;
+use function MyApp\Core\utils\showErrorBlock;
+use function MyApp\Core\utils\getFormValue;
+
 ?>
 
 <div class="w-full">
@@ -14,7 +20,7 @@ declare(strict_types=1);
     
 <form class="w-full px-6" name='post-creation' action='' method='POST' enctype='x-www-form-urlencoded'>
     <div class="flex flex-wrap -mx-3 mb-6">
-    <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="id" name="id" type="hidden" value="<?php echo isset($id) ? $id : mb_substr(uniqid('id_', true), strpos(uniqid('id_', true), '.') + 1)?>">
+    <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="id" name="id" type="hidden" value="<?php echo isset($id) ? $id : mb_substr(string: uniqid('id_', true), start: strpos(uniqid('id_', true), '.') + 1, encoding: 'UTF-8')?>">
     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="title">
         Título de la publicación

@@ -1,12 +1,10 @@
 <?php 
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
+namespace MyApp\Views\templates;
 
-$pageTitle = 'My App - Publicación '.$post['id'].' - '.$post['title'];
-
+$pagetitle = 'My App - Publicación '.$post['id'].' - '.$post['title'];
 
 ?>
 
@@ -15,9 +13,7 @@ $pageTitle = 'My App - Publicación '.$post['id'].' - '.$post['title'];
 
 <?php 
 
-
-require VIEWS.'/templates/elements/head.tpl.php';
-
+require TPL . 'elements/head.tpl.php';
 
 ?>
 
@@ -27,9 +23,7 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
-
-include VIEWS.'/templates/elements/header.tpl.php';
-
+include TPL . 'elements/header.tpl.php';
 
 ?>
 
@@ -39,9 +33,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
-
-include VIEWS.'/templates/elements/post.tpl.php';
-
+include TPL . 'elements/post.tpl.php';
 
 ?>
 
@@ -51,9 +43,7 @@ include VIEWS.'/templates/elements/post.tpl.php';
 
 <?php 
 
-
-include VIEWS.'/templates/elements/footer.tpl.php';
-
+include TPL . 'elements/footer.tpl.php';
 
 ?>
 

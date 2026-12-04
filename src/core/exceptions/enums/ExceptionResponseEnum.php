@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\core\exceptions\enums;
+namespace MyApp\Core\exceptions\enums;
 
 enum ExceptionResponseEnum: string
 {
@@ -10,20 +10,20 @@ enum ExceptionResponseEnum: string
     case DATA_ARRAY_EMPTY = 'Colección de datos vacía';
     case POSTS_MISSING = 'No hay publicaciones';
     case SERVER_CONNECTION_ERROR = 'Problemas con conexión, inténtelo de nuevo más tarde';
-    case POST_ACTION_FAILED = 'Publicación con ID :postId: no fue :postAction:';
+    case POST_ACTION_FAILED = 'Publicación con ID :postid: no fue :postaction:';
 
-    public static function postNotFound(string $postId): string
+    public static function postNotFound(string $postid): string
     {
-        return str_replace([':postId:', ':postAction:'], [$postId, 'encontrada'], self::POST_ACTION_FAILED->value);
+        return str_replace([':postid:', ':postaction:'], [$postid, 'encontrada'], self::POST_ACTION_FAILED->value);
     }
     
-    public static function postNotUpdated(string $postId): string
+    public static function postNotUpdated(string $postid): string
     {
-        return str_replace([':postId:', ':postAction:'], [$postId, 'actualizada'], self::POST_ACTION_FAILED->value);
+        return str_replace([':postid:', ':postaction:'], [$postid, 'actualizada'], self::POST_ACTION_FAILED->value);
     }
     
-    public static function postNotDeleted(string $postId): string
+    public static function postNotDeleted(string $postid): string
     {
-        return str_replace([':postId:', ':postAction:'], [$postId, 'eliminada'], self::POST_ACTION_FAILED->value);
+        return str_replace([':postid:', ':postaction:'], [$postid, 'eliminada'], self::POST_ACTION_FAILED->value);
     }
 }

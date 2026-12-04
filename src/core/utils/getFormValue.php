@@ -1,14 +1,14 @@
 <?php
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
+namespace MyApp\Core\utils;
+
+use function MyApp\Core\utils\protectData;
 
 function getFormValue(string|int $key, array $arr, ?string $value = ''): string
 {
     if (is_null($value)) {
-        
         $value = '';
     }
 

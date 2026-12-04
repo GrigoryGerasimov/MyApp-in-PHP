@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\app\db\interfaces;
+namespace MyApp\Db\interfaces;
 
-use MyApp\App\app\db\DbQueryBuilder;
-use MyApp\App\app\db\enums\SortOrderEnum;
+use MyApp\Db\DbQueryBuilder;
+use MyApp\Db\enums\SortOrderEnum;
 
 interface DbQueryBuilderInterface
 {

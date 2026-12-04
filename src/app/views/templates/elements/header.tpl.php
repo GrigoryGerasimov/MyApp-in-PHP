@@ -1,11 +1,10 @@
 <?php 
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
+namespace MyApp\Views\templates\elements;
 
-$navHeader = array(
+$navheader = array(
     [
         "title" => "Acerca de nosotros",
         "path" => "/about"
@@ -15,7 +14,6 @@ $navHeader = array(
         "path" => "/post/create"
     ]
 );
-
 
 ?>
 
@@ -38,15 +36,11 @@ $navHeader = array(
     
     <?php 
     
-    
-    foreach($navHeader as $navHeaderItem){
-        
-        $navItem = $navHeaderItem;
-        
-        include 'navItem.tpl.php';
-    
+    foreach($navheader as $navitem){
+        if (!empty($navitem)) {
+            include 'navItem.tpl.php';
+        }
     }
-    
     
     ?>
       

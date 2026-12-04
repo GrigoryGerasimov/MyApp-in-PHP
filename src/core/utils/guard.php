@@ -1,22 +1,17 @@
 <?php
 
-
 declare(strict_types=1);
 
-use MyApp\App\core\exceptions\UnauthorizedAccessException;
+namespace MyApp\Core\utils;
 
+use MyApp\Core\exceptions\UnauthorizedAccessException;
+use MyApp\Core\exceptions\controllers\ExceptionController;
 
-error_reporting(E_ALL);
-
-function guard(string $constName)
+function guard(string $constname)
 {
     try {
-        
-        defined($constName) || throw new UnauthorizedAccessException('Sorry, but access forbidden', 403);
-        
+        defined($constname) || throw new UnauthorizedAccessException('Accesso no autorizado', 403);
     } catch (UnauthorizedAccessException $err) {
-        
-        $err->informUser();
-        
+        (new ExceptionController($err))->debug();
     }
 }

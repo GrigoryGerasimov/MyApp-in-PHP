@@ -1,8 +1,31 @@
 {
 	"autoload" : {
 		"psr-4" : {
-			"MyApp\\App\\" : "src"
-		}
+			"MyApp\\" : "src",
+			"MyApp\\App\\": "src/app",
+			"MyApp\\Web\\": "src/public",
+			"MyApp\\Core\\": "src/core",
+			"MyApp\\Config\\": "src/config",
+			"MyApp\\Controllers\\": "src/app/controllers",
+			"MyApp\\Http\\": "src/app/http",
+			"MyApp\\Db\\": "src/app/db",
+			"MyApp\\Views\\": "src/app/views"
+		},
+		"files": [
+			"src/config/getDbConfig.php",
+			"src/app/http/routes.php",
+			"src/core/utils/logg.php",
+			"src/core/utils/strNormalize.php",
+			"src/core/utils/arrToStr.php",
+			"src/core/utils/protectData.php",
+			"src/core/utils/getFormValue.php",
+			"src/core/utils/showErrorBlock.php",
+			"src/core/utils/isFieldPresent.php",
+			"src/core/utils/renderView.php",
+			"src/core/utils/isValidHttpResponseCode.php",
+			"src/core/validation/getErrorNotifications.php",
+			"src/core/validation/getValidationRules.php"
+		]
 	},
 	"name" : "myapp/app",
 	"require" : {

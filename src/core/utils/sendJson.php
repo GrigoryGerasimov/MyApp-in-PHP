@@ -1,8 +1,10 @@
 <?php
 
-use MyApp\App\app\controllers\ErrorController;
-
 declare(strict_types=1);
+
+namespace MyApp\Core\utils;
+
+use MyApp\Core\exceptions\controllers\ExceptionController;
 
 function sendJson(mixed $data, int|string $code): never
 {
@@ -14,7 +16,7 @@ function sendJson(mixed $data, int|string $code): never
     try {
         return json_encode($data, [JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE]);
     } catch (\Throwable $err) {
-        (new ErrorController($err))->handle();
+        (new ExceptionController($err))->handle();
     } finally {
         exit();
     }

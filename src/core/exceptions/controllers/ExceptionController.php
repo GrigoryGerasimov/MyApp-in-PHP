@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\core\exceptions\controllers;
+namespace MyApp\Core\exceptions\controllers;
+
+use function \MyApp\Core\utils\renderView;
 
 final class ExceptionController
 {

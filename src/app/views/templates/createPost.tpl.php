@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-$pageTitle = 'My App - Neuva publicación';
+namespace MyApp\Views\templates;
+
+$pagetitle = 'My App - Neuva publicación';
 
 ?>
 
@@ -11,9 +13,7 @@ $pageTitle = 'My App - Neuva publicación';
 
 <?php 
 
-
-require VIEWS.'/templates/elements/head.tpl.php';
-
+require TPL . 'elements/head.tpl.php';
 
 ?>
 
@@ -23,9 +23,7 @@ require VIEWS.'/templates/elements/head.tpl.php';
 
 <?php 
 
-
-include VIEWS.'/templates/elements/header.tpl.php';
-
+include TPL . 'elements/header.tpl.php';
 
 ?>
 
@@ -35,9 +33,7 @@ include VIEWS.'/templates/elements/header.tpl.php';
 
 <?php 
 
-
-require_once VIEWS.'/templates/elements/postForm.tpl.php';
-
+require_once TPL . 'elements/postForm.tpl.php';
 
 ?>
 
@@ -47,9 +43,7 @@ require_once VIEWS.'/templates/elements/postForm.tpl.php';
 
 <?php 
 
-
-include VIEWS.'/templates/elements/footer.tpl.php';
-
+include TPL . 'elements/footer.tpl.php';
 
 ?>
 

@@ -1,12 +1,8 @@
 <?php
 
-
 declare(strict_types=1);
 
-namespace MyApp\App\app\controllers\interfaces;
-
-
-error_reporting(E_ALL);
+namespace MyApp\Controllers\interfaces;
 
 interface ControllerInterface
 {

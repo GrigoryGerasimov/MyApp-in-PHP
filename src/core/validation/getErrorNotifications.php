@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-error_reporting(E_ALL);
+namespace MyApp\Core\validation;
 
 function getErrorNotifications(): array
 {

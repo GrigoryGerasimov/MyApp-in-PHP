@@ -1,12 +1,8 @@
 <?php
 
-
 declare(strict_types=1);
 
-namespace MyApp\App\app\db\enums;
-
-
-error_reporting(E_ALL);
+namespace MyApp\Db\enums;
 
 enum SortOrderEnum: string
 {

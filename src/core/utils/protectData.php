@@ -1,11 +1,10 @@
 <?php
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
+namespace MyApp\Core\utils;
 
 function protectData(string $input): string
 {
-    return !empty($input) ? htmlspecialchars(strip_tags(trim($input))) : '';
+    return !empty($input) ? htmlspecialchars(strip_tags(mb_trim(string: $input, encoding: 'UTF-8'))) : '';
 }

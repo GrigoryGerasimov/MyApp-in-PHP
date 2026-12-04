@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\app\controllers;
+namespace MyApp\Controllers;
 
-use MyApp\App\app\models\Post;
-use MyApp\App\core\exceptions\controllers\ExceptionController;
-use MyApp\App\core\validation\Validator;
+use MyApp\App\models\Post;
+use function MyApp\Core\utils\renderView;
+use MyApp\Core\validation\Validator;
 
 class PostController extends AbstractController
 {
@@ -37,20 +37,15 @@ class PostController extends AbstractController
             }
         }
         if (empty($_POST) || $this->validator->hasErrors()) {
-            $responseCode = $this->validator->hasErrors() ? 400 : 200;
-            echo renderView('createPost.tpl.php', $responseCode, ['errors' => $errors]);
+            $responsecode = $this->validator->hasErrors() ? 400 : 200;
+            echo renderView('createPost.tpl.php', $responsecode, ['errors' => $errors]);
             exit();
         }
     }
     
     public function store(array $posts)
     {
-        try {
-            return $this->post->store($this->connection, $posts);
-        }
-        catch (\Throwable $err){
-            (new ExceptionController($err))->handle();
-        }
+        return $this->post->store($this->connection, $posts);
     }
     
     public function showAll(): void
@@ -64,11 +59,7 @@ class PostController extends AbstractController
     
     public function readAll()
     {
-        try {
-            return $this->post->findAll($this->connection);
-        } catch (\Throwable $err){
-            (new ExceptionController($err))->handle();
-        }
+        return $this->post->findAll($this->connection);
     }
     
     public function showById(string $id): void
@@ -82,11 +73,7 @@ class PostController extends AbstractController
     
     public function readById(string $id)
     {
-        try {
-            return $this->post->findOne($this->connection, $id);
-        } catch (\Throwable $err){
-            (new ExceptionController($err))->handle();
-        }
+        return $this->post->findOne($this->connection, $id);
     }
     
     public function edit(string $id): void
@@ -107,31 +94,23 @@ class PostController extends AbstractController
             }
         }
         if (empty($updatedata) || $this->validator->hasErrors()) {
-            $responseCode = $this->validator->hasErrors() ? 400 : 200;
-            echo renderView('updatePost.tpl.php', $responseCode, ['id' => $id, 'post' => $post, 'updatedata' => $updatedata, 'errors' => $errors]);
+            $responsecode = $this->validator->hasErrors() ? 400 : 200;
+            echo renderView('updatePost.tpl.php', $responsecode, ['id' => $id, 'post' => $post, 'updatedata' => $updatedata, 'errors' => $errors]);
             exit();
         }
     }
     
     public function update(string $id, array $posts)
     {
-        try {
-            return $this->post->update($this->connection, $id, $posts);
-        } catch (\Throwable $err){
-            (new ExceptionController($err))->handle();
-        }
+        return $this->post->update($this->connection, $id, $posts);
     }
     
     public function destroy(string $id)
     {
-        try {
-            $result = $this->post->delete($this->connection, $id);
-            if ($result) {
-                echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
-                exit();
-            }
-        } catch (\Throwable $err){
-            (new ExceptionController($err))->handle();
+        $result = $this->post->delete($this->connection, $id);
+        if ($result) {
+            echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
+            exit();
         }
     }
 }

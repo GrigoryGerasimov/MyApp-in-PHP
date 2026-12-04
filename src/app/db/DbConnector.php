@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\app\db;
+namespace MyApp\Db;
 
-use MyApp\App\core\exceptions\GenericServerException;
+use MyApp\Core\exceptions\GenericServerException;
 
 final class DbConnector
 {

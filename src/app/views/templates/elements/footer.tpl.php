@@ -1,11 +1,10 @@
 <?php 
 
-
 declare(strict_types=1);
 
-error_reporting(E_ALL);
+namespace MyApp\Views\templates\elements;
 
-$navFooter = array(
+$navfooter = array(
     [
         "title" => "Derechos de uso",
         "path" => ""
@@ -20,7 +19,6 @@ $navFooter = array(
     ]
 );
 
-
 ?>
 
 <nav class="flex items-center justify-between flex-wrap bg-gray-600 p-6">
@@ -32,14 +30,11 @@ $navFooter = array(
     
       <?php
       
-      
-      foreach($navFooter as $navFooterItem){
-          
-          $navItem = $navFooterItem;
-          
-          include 'navItem.tpl.php';
+      foreach($navfooter as $navitem){
+          if (!empty($navitem)) {
+              include 'navItem.tpl.php';
+          }
       }
-      
       
       ?>
       

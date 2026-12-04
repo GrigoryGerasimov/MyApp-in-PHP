@@ -2,54 +2,54 @@
 
 declare(strict_types=1);
 
-namespace MyApp\App\app\db;
+namespace MyApp\Db;
 
 final class PdoDsnBuilder
 {
     private string $driver = '';
     private string $host = '';
     private string $port = '';
-    private string $dbName = '';
-    private string $sslMode = '';
+    private string $dbname = '';
+    private string $sslmode = '';
     private string $charset = '';
     
     public function setDriver(string $driver): self
     {
-        $this->driver = strNormalize($driver);
+        $this->driver = trim($driver);
         
         return $this;
     }
     
     public function setHost(string $host): self
     {
-        $this->host = strNormalize($host);
+        $this->host = trim($host);
         
         return $this;
     }
     
     public function setPort(string $port): self
     {
-        $this->port = strNormalize($port);
+        $this->port = trim($port);
         
         return $this;
     }
     
-    public function setDbName(string $dbName): self
+    public function setDbName(string $dbname): self
     {
-        $this->dbName = strNormalize($dbName);
+        $this->dbname = mb_trim(string: $dbname, encoding: 'UTF-8');
         
         return $this;
     }
     
-    public function setSslMode(string $sslMode): self
+    public function setSslMode(string $sslmode): self
     {
-        $this->sslMode = strNormalize($sslMode);
+        $this->sslmode = trim($sslmode);
         
         return $this;
     }
     
     public function buildDsn(): string
     {
-        return "{$this->driver}:host={$this->host};port={$this->port};dbname={$this->dbName};sslmode={$this->sslMode}";
+        return "{$this->driver}:host={$this->host};port={$this->port};dbname={$this->dbname};sslmode={$this->sslmode}";
     }
 }
