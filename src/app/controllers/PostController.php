@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace MyApp\Controllers;
 
 use MyApp\App\models\Post;
-use function MyApp\Core\utils\renderView;
 use MyApp\Core\validation\Validator;
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+use function MyApp\Core\utils\renderView;
+use function MyApp\Core\utils\redirect;
 
 class PostController extends AbstractController
 {
@@ -37,7 +35,7 @@ class PostController extends AbstractController
             $result = $this->store($_POST);
             if ($result) {
                 $_SESSION['success'] = $result;
-                echo renderView('index.tpl.php', 201, ['posts' => $this->readAll()]);
+                redirect('/');
                 exit();
             }
         }
@@ -48,7 +46,7 @@ class PostController extends AbstractController
         }
     }
     
-    public function store(array $posts)
+    public function store(array $posts): bool
     {
         return $this->post->store($this->connection, $posts);
     }
@@ -60,7 +58,7 @@ class PostController extends AbstractController
         exit();
     }
     
-    public function readAll()
+    public function readAll(): array
     {
         return $this->post->findAll($this->connection);
     }
@@ -72,7 +70,7 @@ class PostController extends AbstractController
         exit();
     }
     
-    public function readById(string $id)
+    public function readById(string $id): array
     {
         return $this->post->findOne($this->connection, $id);
     }
@@ -91,7 +89,7 @@ class PostController extends AbstractController
             $result = $this->update($id, $updateData);
             if ($result) {
                 $_SESSION['success'] = $result;
-                echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
+                redirect('/');
                 exit();
             }
         }
@@ -102,18 +100,18 @@ class PostController extends AbstractController
         }
     }
     
-    public function update(string $id, array $posts)
+    public function update(string $id, array $posts): int|string
     {
         return $this->post->update($this->connection, $id, $posts);
     }
     
-    public function destroy(string $id)
+    public function destroy(string $id): int|string
     {
         $result = $this->post->delete($this->connection, $id);
         if ($result) {
             $_SESSION['success'] = $result;
         }
-        echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
+        redirect('/');
         exit();
     }
 }

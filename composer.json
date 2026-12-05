@@ -22,6 +22,7 @@
 			"src/core/utils/showErrorBlock.php",
 			"src/core/utils/isFieldPresent.php",
 			"src/core/utils/renderView.php",
+			"src/core/utils/redirect.php",
 			"src/core/utils/isValidHttpResponseCode.php",
 			"src/core/validation/getErrorNotifications.php",
 			"src/core/validation/getValidationRules.php"

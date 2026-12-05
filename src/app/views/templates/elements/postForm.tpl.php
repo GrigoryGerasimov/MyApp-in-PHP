@@ -11,14 +11,15 @@ use function MyApp\Core\utils\getFormValue;
 ?>
 
 <div class="w-full">
-  <div class="shadow-lg lg:border-gray-400 bg-gray-200 rounded p-4 flex flex-col justify-between leading-normal">
+  <div class="shadow-lg lg:border-gray-400 bg-gray-200 rounded py-10 px-8 flex flex-col justify-between leading-normal">
     
-    <div class="flex mb-6 text-gray-700 text-xl font-bold mb-2 px-6 pt-5">
+    
+<form class="w-full" name='post-form' action='' method='POST' enctype='x-www-form-urlencoded'>
+    <div class="flex mb-6 text-gray-700 text-xl font-bold mb-2">
     <h1><?php echo isset($id) ? "Editar publicación $id" : 'Crear nueva publicación' ?></h1>
     </div>
-    
-    
-<form class="w-full px-6" name='post-creation' action='' method='POST' enctype='x-www-form-urlencoded'>
+
+
     <div class="flex flex-wrap -mx-3 mb-6">
     <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="id" name="id" type="hidden" value="<?php echo isset($id) ? $id : mb_substr(string: uniqid('id_', true), start: strpos(uniqid('id_', true), '.') + 1, encoding: 'UTF-8')?>">
     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
@@ -94,31 +95,30 @@ use function MyApp\Core\utils\getFormValue;
   </div>
   <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="created_at" name="created_at" type="hidden" value="<?php echo isset($id) ? getFormValue('created_at', $updateData, $post['created_at']) : date('d.m.Y H:i:s', time())?>">
   <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="modified_at" name="modified_at" type="hidden" value="<?php echo date('d.m.Y H:i:s', time())?>">
-  <div class="w-full flex justify-center -mx-3 mt-15 mb-6">
-    <div class="shadow bg-green-500 hover:bg-green-400 focus:shadow-outline focus:outline-none text-white font-bold py-2 px-4 mr-15 rounded">
-      <button class="hover:cursor-pointer" type="submit">
+  <div class="w-full flex flex-col justify-center mt-15 mb-4">
+      <button class="w-full shadow bg-green-500 hover:bg-green-400 focus:shadow-outline focus:outline-none text-white font-bold py-3 mb-4 rounded hover:cursor-pointer" type="submit">
         Confirmar
       </button>
-    </div>
-    <div class="shadow bg-yellow-500 hover:bg-yellow-400 hover:cursor-pointer focus:shadow-outline focus:outline-none text-white font-bold py-2 px-4 rounded"">
-      <a class="hover:cursor-pointer" href=<?php echo isset($id) ? '/post/'. $id : '/' ?>>
+
+      <a class="w-full shadow bg-yellow-500 hover:bg-yellow-400 hover:cursor-pointer focus:shadow-outline focus:outline-none text-white text-center font-bold py-3 rounded hover:cursor-pointer" href=<?php echo isset($id) ? '/post/'. $id : '/' ?>>
         Regresar
       </a>
-    </div>
+
+    
+  </div>
+</form>
+
     <?php 
     
     if (isset($id)):
     
     ?>
-    <div class="shadow bg-red-500 hover:bg-red-400 hover:cursor-pointer focus:shadow-outline focus:outline-none text-white font-bold py-2 px-4 ml-15 rounded">
-      <a class="hover:cursor-pointer" href=<?php echo '/post/'. $id . '/delete' ?>>
+    <form name="post-delete" action="<?php echo '/post/' . $id . '/delete' ?>" method="POST">
+      <button class="w-full shadow bg-red-500 hover:bg-red-400 hover:cursor-pointer focus:shadow-outline focus:outline-none text-white font-bold py-3 rounded hover:cursor-pointer" type="submit">
         Eliminar
-      </a>
-    </div>
-    
+      </button>
+    </form>
     <?php endif; ?>
-  </div>
-</form>
     
   </div>
 </div>
