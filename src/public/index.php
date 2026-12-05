@@ -22,6 +22,7 @@ use MyApp\Db\DbConnector;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\PdoDsnBuilder;
 use function MyApp\Http\getRoute;
+use function MyApp\Core\utils\logg;
 
 define('TPL', __DIR__ . '/../app/views/templates/');
 
@@ -48,6 +49,7 @@ try {
     
     getRoute($postController, $requestUri, $postId);
 } catch (\Throwable $err) {
+    $_SESSION['failure'] = $err->getMessage();
     $errorController = new ExceptionController($err);
     $errorController->handle();
     $errorController->debug();

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates;
 
+use function MyApp\Core\utils\isFieldPresent;
+use function MyApp\Core\utils\logg;
+
 $pageTitle = 'My App - Publicaciones';
 
 ?>
@@ -17,7 +20,7 @@ require TPL . 'elements/head.tpl.php';
 
 ?>
 
-<body class="relative pt-45 lg:pt-17 grid h-screen grid-rows-[auto_1fr_auto] bg-gray-200">
+<body class="relative pt-30 lg:pt-17 grid h-screen grid-rows-[auto_1fr_auto] bg-white">
 
 <header class="fixed top-0 right-0 left-0">
 
@@ -29,7 +32,18 @@ include TPL . 'elements/header.tpl.php';
 
 </header>
 
-<main class="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-5 p-6">
+<main class="grid content-start p-6">
+
+<?php 
+
+if (session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'success')) {
+    include TPL . 'elements/alerts/successAlert.tpl.php';
+    unset($_SESSION['success']);
+}
+
+?>
+
+<div class="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-5 p-6 lg:py-16">
 
 <?php 
 
@@ -40,6 +54,8 @@ if (isset($posts) && !empty($posts)) {
 }
 
 ?>
+
+</div>
 
 </main>
 

@@ -11,9 +11,9 @@ use function MyApp\Core\utils\getFormValue;
 ?>
 
 <div class="w-full">
-  <div class="border-r border-b border-l border-gray-400 lg:border-l-0 lg:border-t lg:border-gray-400 bg-white rounded-b lg:rounded-b-none lg:rounded-r p-4 flex flex-col justify-between leading-normal">
+  <div class="shadow-lg lg:border-gray-400 bg-gray-200 rounded p-4 flex flex-col justify-between leading-normal">
     
-    <div class="flex mb-6 text-gray-700 text-xl font-bold mb-2 px-6">
+    <div class="flex mb-6 text-gray-700 text-xl font-bold mb-2 px-6 pt-5">
     <h1><?php echo isset($id) ? "Editar publicación $id" : 'Crear nueva publicación' ?></h1>
     </div>
     
@@ -25,7 +25,7 @@ use function MyApp\Core\utils\getFormValue;
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="title">
         Título de la publicación
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'title') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="title" name="title" type="text" placeholder="título de tu post" value="<?php echo isset($id) ? getFormValue('title', $updateData, $post['title']) : getFormValue('title', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'title') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="title" name="title" type="text" placeholder="título de tu post" value="<?php echo isset($id) ? getFormValue('title', $updateData, $post['title']) : getFormValue('title', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'title');
@@ -36,7 +36,7 @@ use function MyApp\Core\utils\getFormValue;
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="author">
         Nombre del Autor
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'author') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="author" name="author" type="text" placeholder="tu nombre completo" value="<?php echo isset($id) ? getFormValue('author', $updateData, $post['author']) : getFormValue('author', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'author') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="author" name="author" type="text" placeholder="tu nombre completo" value="<?php echo isset($id) ? getFormValue('author', $updateData, $post['author']) : getFormValue('author', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'author');
@@ -49,7 +49,7 @@ use function MyApp\Core\utils\getFormValue;
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="content">
         Contenido
       </label>
-      <textarea class="appearance-none block w-full h-full min-h-[100px] bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'content') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="content" name="content" placeholder="tu nueva publicación"><?php echo isset($id) ? getFormValue('content', $updateData, $post['content']) : getFormValue('content', $_POST) ?></textarea>
+      <textarea class="appearance-none block w-full h-full min-h-[100px] bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'content') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="content" name="content" placeholder="tu nueva publicación"><?php echo isset($id) ? getFormValue('content', $updateData, $post['content']) : getFormValue('content', $_POST) ?></textarea>
       <?php 
       
       showErrorBlock($errors, 'content');
@@ -62,7 +62,7 @@ use function MyApp\Core\utils\getFormValue;
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="slug">
         Slug
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'slug') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="slug" name="slug" type="text" placeholder="slug" value="<?php echo isset($id) ? getFormValue('slug', $updateData, $post['slug']) : getFormValue('slug', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'slug') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="slug" name="slug" type="text" placeholder="slug" value="<?php echo isset($id) ? getFormValue('slug', $updateData, $post['slug']) : getFormValue('slug', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'slug');
@@ -73,7 +73,7 @@ use function MyApp\Core\utils\getFormValue;
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="url">
         URL
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'url') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="url" name="url" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('url', $updateData, $post['url']) : getFormValue('url', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'url') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="url" name="url" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('url', $updateData, $post['url']) : getFormValue('url', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'url');
@@ -84,7 +84,7 @@ use function MyApp\Core\utils\getFormValue;
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="avatar">
         Avatar
       </label>
-      <input class="appearance-none block w-full bg-gray-200 text-gray-700 border <?php echo isFieldPresent($errors, 'avatar') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="avatar" name="avatar" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('avatar', $updateData, $post['avatar']) : getFormValue('avatar', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'avatar') ? ' border-red-500' : 'border-gray-200' ?> rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="avatar" name="avatar" type="text" placeholder="https://images..." value="<?php echo isset($id) ? getFormValue('avatar', $updateData, $post['avatar']) : getFormValue('avatar', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'avatar');

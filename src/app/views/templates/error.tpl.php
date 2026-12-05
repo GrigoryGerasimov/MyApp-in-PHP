@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates;
 
+use function MyApp\Core\utils\isFieldPresent;
+
 if (!isset($error)) {
     exit();
 }
@@ -21,7 +23,8 @@ require TPL . 'elements/head.tpl.php';
 
 ?>
 
-<body class="grid h-screen grid-rows-[auto_1fr_auto]">
+<body class="grid h-screen grid-rows-[auto_1fr_auto] bg-white">
+
 <header>
 
 <?php 
@@ -32,9 +35,18 @@ include TPL . 'elements/header.tpl.php';
 
 </header>
 
-<main class="grid justify-center content-center bg-gray-200 p-6">
+<main class="grid content-start p-6">
 
-<p class="text-7xl"><?php echo $error->getCode() . ' - ' . strtoupper($error->getMessage())?></p>
+<?php 
+
+if (session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'failure')) {
+    include TPL . 'elements/alerts/failureAlert.tpl.php';
+    unset($_SESSION['failure']);
+}
+
+?>
+
+<p class="text-7xl p-6 lg:py-16"><?php echo $error->getCode() . ' - ' . strtoupper($error->getMessage())?></p>
 
 </main>
 
