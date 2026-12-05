@@ -15,6 +15,7 @@ use MyApp\Http\enums\HttpMethodsEnum;
 
 use function MyApp\Config\getDbConfig;
 use function MyApp\Core\validation\getValidationRules;
+use MyApp\Controllers\AboutController;
 
 function getRoutes(): void
 {
@@ -29,9 +30,13 @@ function getRoutes(): void
     $matches = [];
     $connection = DbConnector::init($dsn, getDbConfig()['username'], getDbConfig()['password'], getDbConfig()['options'])::getConnection();
     $post = new Post(new DbQueryBuilder(dbName: 'posts'));
+    
     $validationRules = getValidationRules();
     $validator = new Validator($validationRules, $post->fillable);
+    
     $postController = new PostController($connection, $post, $validator);
+    $aboutController = new AboutController($connection);
+    
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     $requestUri = mb_trim(string: $path, characters: '/', encoding: 'UTF-8');
     $postId = preg_match('#^post/(\d+)#', $requestUri, $matches) ? $matches[1] : null;
@@ -48,10 +53,9 @@ function getRoutes(): void
     try {
         match(true) {
             $requestUri === '' && $methods['GET'] => Router::getAll($postController),
-            $requestUri === 'about' && $methods['GET'] => require_once TPL . 'about.tpl.php',
+            $requestUri === 'about' && $methods['GET'] => Router::getAll($aboutController),
             $requestUri === 'post/create' && ($methods['GET'] || $methods['POST']) => Router::post($postController),
-            $requestUri === "post/$postId/edit" && 
-            ($methods['GET'] || $methods['POST'] || $methods['PATCH']) => Router::patch($postController, $postId),
+            $requestUri === "post/$postId/edit" &&  ($methods['GET'] || $methods['POST'] || $methods['PATCH']) => Router::patch($postController, $postId),
             $requestUri === "post/$postId/delete" && ($methods['POST'] || $methods['DELETE']) => Router::delete($postController, $postId),
             $requestUri === "post/$postId" && $methods['GET'] => Router::getOne($postController, $postId)
         };
