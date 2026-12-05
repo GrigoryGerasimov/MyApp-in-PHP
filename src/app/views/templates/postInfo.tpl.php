@@ -19,7 +19,7 @@ require TPL . 'elements/head.tpl.php';
 
 ?>
 
-<body class="relative pt-45 lg:pt-17 grid h-screen grid-rows-[auto_1fr_auto] bg-gray-200">
+<body class="relative pt-30 lg:pt-17 grid h-screen grid-rows-[auto_1fr_auto] bg-white">
 
 <header class="fixed top-0 right-0 left-0">
 

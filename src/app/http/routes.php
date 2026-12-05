@@ -13,8 +13,6 @@ function getRoute(object $controller, string $uri, ?string $uriId = null)
         getRoutesList($controller, $uri, $uriId);
     } catch (\UnhandledMatchError $err) {
         throw new PageNotFoundException('Página no existe');
-    } catch (\Throwable $err) {
-        throw new GenericClientException($err->getMessage());
     }
 }
 

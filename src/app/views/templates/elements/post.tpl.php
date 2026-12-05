@@ -10,9 +10,9 @@ use function MyApp\Core\utils\isFieldPresent;
 ?>
 
 <div class="w-full">
-  <div class="h-100 bg-cover rounded-t lg:rounded-t-none lg:rounded-l text-center overflow-hidden" style="background-image: url(<?php echo isFieldPresent($post, 'url') ? $post['url'] : '' ?>">
+  <div class="h-100 bg-cover shadow-lg rounded-t text-center overflow-hidden" style="background-image: url(<?php echo isFieldPresent($post, 'url') ? $post['url'] : '' ?>">
   </div>
-  <div class="border-r border-b border-l border-gray-400 lg:border-l-0 lg:border-t lg:border-gray-400 bg-white rounded-b lg:rounded-b-none lg:rounded-r <?php echo isFieldPresent($post, 'id') ? $_SERVER['REQUEST_URI'] === '/post/'.$post['id'] ? 'p-10' : 'p-5' : '' ?> flex flex-col justify-between leading-normal">
+  <div class="shadow-lg rounded-b bg-gray-200 <?php echo isFieldPresent($post, 'id') ? $_SERVER['REQUEST_URI'] === '/post/'.$post['id'] ? 'p-10' : 'p-5' : '' ?> flex flex-col justify-between leading-normal">
     <div class="mb-8">
       <p class="text-sm text-gray-600 flex items-center mb-5">
         <?php echo '#' . isFieldPresent($post, 'slug') ? protectData($post['slug']) : '' ?>

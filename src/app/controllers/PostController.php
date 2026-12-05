@@ -8,6 +8,10 @@ use MyApp\App\models\Post;
 use function MyApp\Core\utils\renderView;
 use MyApp\Core\validation\Validator;
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 class PostController extends AbstractController
 {
     private \PDO $connection;
@@ -32,6 +36,7 @@ class PostController extends AbstractController
         if (!empty($_POST) && !$this->validator->hasErrors()) {
             $result = $this->store($_POST);
             if ($result) {
+                $_SESSION['success'] = $result;
                 echo renderView('index.tpl.php', 201, ['posts' => $this->readAll()]);
                 exit();
             }
@@ -85,6 +90,7 @@ class PostController extends AbstractController
         if (!empty($updateData) && !$this->validator->hasErrors()) {
             $result = $this->update($id, $updateData);
             if ($result) {
+                $_SESSION['success'] = $result;
                 echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
                 exit();
             }
@@ -103,7 +109,10 @@ class PostController extends AbstractController
     
     public function destroy(string $id)
     {
-        $this->post->delete($this->connection, $id);
+        $result = $this->post->delete($this->connection, $id);
+        if ($result) {
+            $_SESSION['success'] = $result;
+        }
         echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
         exit();
     }

@@ -69,7 +69,7 @@ class Post
     
     public function findAll(\PDO $connection): array
     {
-        $stmt = $connection->prepare($this->dbQueryBuilder->select('*')->orderBy('created_at', SortOrderEnum::ASC)->buildQuery());
+        $stmt = $connection->prepare($this->dbQueryBuilder->select('*')->orderBy('created_at', SortOrderEnum::DESC)->buildQuery());
         if ($stmt->execute()) {
             $result = $stmt->fetchAll();
             if (!$result) {

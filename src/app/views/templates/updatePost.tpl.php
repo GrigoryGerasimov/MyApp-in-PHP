@@ -17,7 +17,7 @@ require TPL . 'elements/head.tpl.php';
 
 ?>
 
-<body class="grid h-screen grid-rows-[auto_1fr_auto] bg-gray-200">
+<body class="grid h-screen grid-rows-[auto_1fr_auto] bg-white">
 
 <header>
 
