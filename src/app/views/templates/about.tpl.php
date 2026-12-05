@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates;
 
-$pagetitle = 'My App - Acerca de nosotros';
+$pageTitle = 'My App - Acerca de nosotros';
 
-$pagetext = <<<HTML
+$pageText = <<<HTML
 
 <p>Bienvenidos a este espacio digital creado con dedicación, curiosidad y el deseo genuino de compartir ideas que aporten valor real en el día a día. Este blog nace como un punto de encuentro para quienes disfrutan analizar cómo funcionan las cosas, explorar nuevas perspectivas y construir proyectos con criterio propio. Desde el primer borrador hasta la publicación final de cada artículo, nuestro objetivo ha sido mantener una voz cercana, honesta y clara, sin rodeos innecesarios ni promesas vacías.</p>
 <br/>
@@ -54,7 +54,7 @@ HTML;
 $about = array(
     [
         'type' => 'acerca de nosotros',
-        'text' => $pagetext,
+        'text' => $pageText,
         'url' => 'https://plus.unsplash.com/premium_photo-1697729800872-866107ce82c4?q=80&w=2932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
         'slugs' => ['fotografía', 'viajes', 'blogging']
     ]
@@ -87,8 +87,8 @@ include_once TPL . 'elements/header.tpl.php';
 
 <?php 
 
-foreach($about as $textitem){
-    if (!empty($textitem)) {
+foreach($about as $textItem){
+    if (!empty($textItem)) {
         include TPL . 'elements/text.tpl.php';
     }
 }

@@ -7,5 +7,5 @@ namespace MyApp\Views\templates\elements;
 ?>
 
 <title>
-	<?php echo $pagetitle ?? '' ?>
+	<?php echo $pageTitle ?? '' ?>
 </title>

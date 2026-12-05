@@ -6,8 +6,8 @@ namespace MyApp\Core\utils;
 
 function strNormalize(string $input): string
 {
-    $tagsstripped = htmlspecialchars(strip_tags($input), ENT_QUOTES);
-    $normalized = (mb_strlen(string: $tagsstripped, encoding: 'UTF-8') > 0) ? mb_trim(string: $tagsstripped, encoding: 'UTF-8') : $tagsstripped;
+    $tagsStripped = htmlspecialchars(strip_tags($input), ENT_QUOTES);
+    $normalized = (mb_strlen(string: $tagsStripped, encoding: 'UTF-8') > 0) ? mb_trim(string: $tagsStripped, encoding: 'UTF-8') : $tagsStripped;
     
-    return strtolower($normalized);
+    return mb_strtolower(string: $normalized, encoding: 'UTF-8');
 }

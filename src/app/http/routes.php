@@ -7,10 +7,10 @@ namespace MyApp\Http;
 use MyApp\Core\exceptions\GenericClientException;
 use MyApp\Core\exceptions\PageNotFoundException;
 
-function getRoute(object $controller, string $uri, ?string $uriid = null)
+function getRoute(object $controller, string $uri, ?string $uriId = null)
 {
     try {
-        getRoutesList($controller, $uri, $uriid);
+        getRoutesList($controller, $uri, $uriId);
     } catch (\UnhandledMatchError $err) {
         throw new PageNotFoundException('Página no existe');
     } catch (\Throwable $err) {
@@ -18,15 +18,15 @@ function getRoute(object $controller, string $uri, ?string $uriid = null)
     }
 }
 
-function getRoutesList(object $controller, string $uri, ?string $uriid = null): void
+function getRoutesList(object $controller, string $uri, ?string $uriId = null): void
 {
     match($uri) {
         '' => $controller->showAll(),
         'about' => require_once TPL . 'about.tpl.php',
         'post/create' => $controller->create(),
-        "post/$uriid/edit" => $controller->edit($uriid),
-        "post/$uriid/delete" => $controller->destroy($uriid),
-        "post/$uriid" => $controller->showById($uriid)
+        "post/$uriId/edit" => $controller->edit($uriId),
+        "post/$uriId/delete" => $controller->destroy($uriId),
+        "post/$uriId" => $controller->showById($uriId)
     };
 }
 

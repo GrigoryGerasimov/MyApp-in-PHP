@@ -37,8 +37,8 @@ class PostController extends AbstractController
             }
         }
         if (empty($_POST) || $this->validator->hasErrors()) {
-            $responsecode = $this->validator->hasErrors() ? 400 : 200;
-            echo renderView('createPost.tpl.php', $responsecode, ['errors' => $errors]);
+            $responseCode = $this->validator->hasErrors() ? 400 : 200;
+            echo renderView('createPost.tpl.php', $responseCode, ['errors' => $errors]);
             exit();
         }
     }
@@ -51,10 +51,8 @@ class PostController extends AbstractController
     public function showAll(): void
     {
         $posts = $this->readAll();
-        if (!empty($posts)) {
-            echo renderView('index.tpl.php', 200, ['posts' => $posts]);
-            exit();
-        }
+        echo renderView('index.tpl.php', 200, ['posts' => $posts]);
+        exit();
     }
     
     public function readAll()
@@ -65,10 +63,8 @@ class PostController extends AbstractController
     public function showById(string $id): void
     {
         $post = $this->readById($id);
-        if (isset($post)) {
-            echo renderView('postInfo.tpl.php', 200, ['post' => $post]);
-            exit();
-        }
+        echo renderView('postInfo.tpl.php', 200, ['post' => $post]);
+        exit();
     }
     
     public function readById(string $id)
@@ -79,23 +75,23 @@ class PostController extends AbstractController
     public function edit(string $id): void
     {
         $errors = [];
-        $updatedata = [];
+        $updateData = [];
         $post = $this->readById($id);
-        if (empty($updatedata) && $_SERVER['REQUEST_METHOD'] === 'POST') {
-            parse_str(file_get_contents('php://input'), $updatedata);
-            $this->validator->setData($updatedata)->handle();
+        if (empty($updateData) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+            parse_str(file_get_contents('php://input'), $updateData);
+            $this->validator->setData($updateData)->handle();
             $errors = $this->validator->getErrors();
         }
-        if (!empty($updatedata) && !$this->validator->hasErrors()) {
-            $result = $this->update($id, $updatedata);
+        if (!empty($updateData) && !$this->validator->hasErrors()) {
+            $result = $this->update($id, $updateData);
             if ($result) {
                 echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
                 exit();
             }
         }
-        if (empty($updatedata) || $this->validator->hasErrors()) {
-            $responsecode = $this->validator->hasErrors() ? 400 : 200;
-            echo renderView('updatePost.tpl.php', $responsecode, ['id' => $id, 'post' => $post, 'updatedata' => $updatedata, 'errors' => $errors]);
+        if (empty($updateData) || $this->validator->hasErrors()) {
+            $responseCode = $this->validator->hasErrors() ? 400 : 200;
+            echo renderView('updatePost.tpl.php', $responseCode, ['id' => $id, 'post' => $post, 'updateData' => $updateData, 'errors' => $errors]);
             exit();
         }
     }
@@ -107,10 +103,8 @@ class PostController extends AbstractController
     
     public function destroy(string $id)
     {
-        $result = $this->post->delete($this->connection, $id);
-        if ($result) {
-            echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
-            exit();
-        }
+        $this->post->delete($this->connection, $id);
+        echo renderView('index.tpl.php', 200, ['posts' => $this->readAll()]);
+        exit();
     }
 }
