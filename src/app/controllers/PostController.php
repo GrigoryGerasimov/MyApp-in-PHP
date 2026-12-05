@@ -6,11 +6,31 @@ namespace MyApp\Controllers;
 
 use MyApp\App\models\Post;
 use MyApp\Core\validation\Validator;
+use MyApp\Controllers\interfaces\AllReadableInterface;
+use MyApp\Controllers\interfaces\AllShowableInterface;
+use MyApp\Controllers\interfaces\ControllerInterface;
+use MyApp\Controllers\interfaces\CreatableInterface;
+use MyApp\Controllers\interfaces\DestroyableInterface;
+use MyApp\Controllers\interfaces\EditableInterface;
+use MyApp\Controllers\interfaces\OneReadableInterface;
+use MyApp\Controllers\interfaces\OneShowableInterface;
+use MyApp\Controllers\interfaces\StorableInterface;
+use MyApp\Controllers\interfaces\UpdatableInterface;
 
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
 
-class PostController extends AbstractController
+class PostController implements
+    AllReadableInterface,
+    AllShowableInterface,
+    ControllerInterface,
+    CreatableInterface,
+    DestroyableInterface,
+    EditableInterface,
+    OneReadableInterface,
+    OneShowableInterface,
+    StorableInterface,
+    UpdatableInterface
 {
     private \PDO $connection;
     private Post $post;
