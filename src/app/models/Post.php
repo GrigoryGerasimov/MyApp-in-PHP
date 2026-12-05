@@ -10,6 +10,7 @@ use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\ExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
+use function MyApp\Core\utils\logg;
 
 class Post
 {
@@ -24,11 +25,11 @@ class Post
         $this->formFields = ['id', 'title', 'author', 'content', 'slug', 'url', 'avatar', 'created_at', 'modified_at'];
     }
     
-    private function prepareQueryParams(string $actionType, mixed ...$args): array
+    private function prepareQueryParams(string $actionType, array $queryData): array
     {
-        $queryFields = [];
-        $formValues = [];
-        list($postsCollection, $postId) = $args;
+        $queryFields = $formValues = $postsCollection = [];
+        $postId = '';
+        extract($queryData, EXTR_OVERWRITE);
         foreach($this->formFields as $formField) {
             if (array_key_exists($formField, $postsCollection) && !empty($postsCollection[$formField])) {
                 if ($formField === 'id' && filter_var($formField, FILTER_VALIDATE_INT) !== false) {
@@ -48,7 +49,7 @@ class Post
     public function store(\PDO $connection, array $postsCollection): bool
     {
         if (!empty($postsCollection)) {
-            list($queryFields, $formValues) = $this->prepareQueryParams('store', $postsCollection);
+            list($queryFields, $formValues) = $this->prepareQueryParams('store', ['postsCollection' => $postsCollection]);
             $queryValues = mb_rtrim(string: str_repeat('?,', count($queryFields)), characters: ',', encoding: 'UTF-8');
             
             $stmt = $connection->prepare($this->dbQueryBuilder->insert($queryFields, $queryValues)->buildQuery());
@@ -100,7 +101,7 @@ class Post
     public function update(\PDO $connection, string $postId, array $postsCollection): int|string
     {
         if (!empty($postsCollection)) {
-            list($queryFields, $formValues) = $this->prepareQueryParams('update', $postsCollection, $postId);
+            list($queryFields, $formValues) = $this->prepareQueryParams('update', ['postsCollection' => $postsCollection, 'postId' => $postId]);
             $queryValues = array_fill(0, count($queryFields), '?');
             
             $stmt = $connection->prepare($this->dbQueryBuilder->update(array_combine($queryFields, $queryValues))->where(['id' => '?'])->buildQuery());
