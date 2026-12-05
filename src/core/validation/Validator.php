@@ -30,15 +30,15 @@ class Validator
     public function handle()
     {
         if (isset($this->data)) {
-            foreach($this->data as $datakey => $datavalue) {
-                if (($datakey === 'url' || $datakey === 'avatar') && !empty($datavalue)) {
-                    $this->rules[$datakey]['uri'] = true;
+            foreach($this->data as $dataKey => $dataValue) {
+                if (($dataKey === 'url' || $dataKey === 'avatar') && !empty($dataValue)) {
+                    $this->rules[$dataKey]['uri'] = true;
                 }
-                if (!empty($this->rules) && array_key_exists($datakey, $this->rules)) {
-                    if (in_array($datakey, $this->fillable, true) && !array_key_exists('required', $this->rules[$datakey])) {
-                        $this->rules[$datakey]['required'] = true;
+                if (!empty($this->rules) && array_key_exists($dataKey, $this->rules)) {
+                    if (in_array($dataKey, $this->fillable, true) && !array_key_exists('required', $this->rules[$dataKey])) {
+                        $this->rules[$dataKey]['required'] = true;
                     }
-                    $this->checkErrors($datavalue, $datakey, $this->rules[$datakey]);
+                    $this->checkErrors($dataValue, $dataKey, $this->rules[$dataKey]);
                 }
             }
         } else throw new DataNotFound('No hay datos para validar');
@@ -55,29 +55,29 @@ class Validator
         return $this->errors;
     }
     
-    private function checkErrors(mixed $value, string $key, array $ruleset)
+    private function checkErrors(mixed $value, string $key, array $ruleSet)
     {
-        array_walk($ruleset, function ($rulesetvalue, $rulesetkey) use ($key, $value) { 
-            $checked = call_user_func(array($this, $rulesetkey), $value, $rulesetvalue);
+        array_walk($ruleSet, function ($ruleSetValue, $ruleSetKey) use ($key, $value) { 
+            $checked = call_user_func(array($this, $ruleSetKey), $value, $ruleSetValue);
             if (!$checked) {
-                $this->errors[$key] = !isset($this->errors[$key]) ? [$rulesetkey] : [...$this->errors[$key], $rulesetkey];
+                $this->errors[$key] = !isset($this->errors[$key]) ? [$ruleSetKey] : [...$this->errors[$key], $ruleSetKey];
             }
         });
     }
     
-    private function required(string $value, bool $isrequired): bool
+    private function required(string $value, bool $isRequired): bool
     {
-        return ($isrequired && !empty($value));
+        return ($isRequired && !empty($value));
     }
     
-    private function min(string $value, int $valmin): bool
+    private function min(string $value, int $valMin): bool
     {
-        return mb_strlen(string: $value, encoding: 'UTF-8') >= $valmin;
+        return mb_strlen(string: $value, encoding: 'UTF-8') >= $valMin;
     }
     
-    private function max(string $value, int $valmax): bool
+    private function max(string $value, int $valMax): bool
     {
-        return mb_strlen(string: $value, encoding: 'UTF-8') <= $valmax;
+        return mb_strlen(string: $value, encoding: 'UTF-8') <= $valMax;
     }
     
     private function uri(string $value): bool

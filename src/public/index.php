@@ -25,29 +25,30 @@ use function MyApp\Http\getRoute;
 
 define('TPL', __DIR__ . '/../app/views/templates/');
 
-$dsnbuilder = new PdoDsnBuilder();
-$dsn = $dsnbuilder
-->setDriver(getDbConfig()['driver'])
-->setHost(getDbConfig()['host'])
-->setPort(getDbConfig()['port'])
-->setDbName(getDbConfig()['dbname'])
-->setSslMode(getDbConfig()['sslmode'])
-->buildDsn();
+$dsnBuilder = new PdoDsnBuilder();
+$dsn = $dsnBuilder
+    ->setDriver(getDbConfig()['driver'])
+    ->setHost(getDbConfig()['host'])
+    ->setPort(getDbConfig()['port'])
+    ->setDbName(getDbConfig()['dbname'])
+    ->setSslMode(getDbConfig()['sslmode'])
+    ->buildDsn();
 
 try {
     $matches = [];
     $connection = DbConnector::init($dsn, getDbConfig()['username'], getDbConfig()['password'], getDbConfig()['options'])::getConnection();
-    $post = new Post(new DbQueryBuilder(dbname: 'posts'));
-    $validationrules = getValidationRules();
-    $validator = new Validator($validationrules, $post->fillable);
-    $postcontroller = new PostController($connection, $post, $validator);
+    $post = new Post(new DbQueryBuilder(dbName: 'posts'));
+    $validationRules = getValidationRules();
+    $validator = new Validator($validationRules, $post->fillable);
+    $postController = new PostController($connection, $post, $validator);
     
-    $requesturi = mb_trim(string: parse_url($_SERVER['REQUEST_URI'])['path'], characters: '/', encoding: 'UTF-8');
-    $postid = preg_match('#^post/(\d+)#', $requesturi, $matches) ? $matches[1] : null;
+    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $requestUri = mb_trim(string: $path, characters: '/', encoding: 'UTF-8');
+    $postId = preg_match('#^post/(\d+)#', $requestUri, $matches) ? $matches[1] : null;
     
-    getRoute($postcontroller, $requesturi, $postid);
+    getRoute($postController, $requestUri, $postId);
 } catch (\Throwable $err) {
-    $errorcontroller = new ExceptionController($err);
-    $errorcontroller->handle();
-    $errorcontroller->debug();
+    $errorController = new ExceptionController($err);
+    $errorController->handle();
+    $errorController->debug();
 }

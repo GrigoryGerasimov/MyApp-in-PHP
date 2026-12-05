@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates;
 
-$pagetitle = "My App - Editar la publicación $id";
+$pageTitle = 'My App - Editar la publicación' . isset ($id) ?: ''; 
 
 ?>
 

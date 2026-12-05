@@ -13,9 +13,9 @@ function renderView(string $view, int|string $code, array $params = []): string|
         extract($params, EXTR_OVERWRITE);
     }
     require TPL . $view;
-    $renderedview = ob_get_clean();
-    $validatedcode = isValidHttpResponseCode($code) ? $code : 500;
-    http_response_code($validatedcode);
+    $renderedView = ob_get_clean();
+    $validatedCode = isValidHttpResponseCode($code) ? $code : 500;
+    http_response_code($validatedCode);
     if (!headers_sent()) {
         header('Content-Type: text/html; charset=UTF-8');
     } else {
@@ -25,5 +25,5 @@ function renderView(string $view, int|string $code, array $params = []): string|
     }
     header('Content-type: text/html, charset=UTF-8');
     ob_end_flush();
-    return $renderedview;
+    return $renderedView;
 }

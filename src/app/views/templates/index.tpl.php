@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates;
 
-$pagetitle = 'My App - Publicaciones';
+$pageTitle = 'My App - Publicaciones';
 
 ?>
 

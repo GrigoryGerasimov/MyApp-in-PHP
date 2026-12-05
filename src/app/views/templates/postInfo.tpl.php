@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates;
 
-$pagetitle = 'My App - Publicación '.$post['id'].' - '.$post['title'];
+use function MyApp\Core\utils\isFieldPresent;
+
+$pageTitle = 'My App - Publicación ' . (isFieldPresent($post, 'id') ? $post['id'] : '') . ' - ' . (isFieldPresent($post, 'title') ? $post['title'] : '');
 
 ?>
 

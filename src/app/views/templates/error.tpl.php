@@ -8,7 +8,7 @@ if (!isset($error)) {
     exit();
 }
 
-$pagetitle = "{$error->getCode()} - {$error->getMessage()}";
+$pageTitle = "{$error->getCode()} - {$error->getMessage()}";
 
 ?>
 

@@ -13,11 +13,8 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     public function __construct(
         private string $query = '',
         private string $condition = '',
-        private string $dbname = ''
-        )
-    {
-        
-    }
+        private string $dbName = ''
+    ) {}
     
     private function combine(array $input, string $combinator, bool $quotes = false): string
     {
@@ -36,7 +33,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         }
         $input = arrToStr($input, $quotes);
         
-        $this->query .= 'SELECT ' . $input . ' FROM ' . $this->dbname;
+        $this->query .= 'SELECT ' . $input . ' FROM ' . $this->dbName;
 
         return $this;
     }
@@ -49,7 +46,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         $input = arrToStr($input, $quotes);
         $data = arrToStr($data, $quotes);
         
-        $this->query .= 'INSERT INTO ' . $this->dbname . ' (' . $input . ') VALUES (' . $data . ')';
+        $this->query .= 'INSERT INTO ' . $this->dbName . ' (' . $input . ') VALUES (' . $data . ')';
         
         return $this;
     }
@@ -59,9 +56,9 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
             $this->query = '';
         }
-        $combinationset = $this->combine($input, ',', $quotes);
+        $combinationSet = $this->combine($input, ',', $quotes);
         
-        $this->query .= 'UPDATE ' . $this->dbname . ' SET ' . $combinationset;
+        $this->query .= 'UPDATE ' . $this->dbName . ' SET ' . $combinationSet;
         
         return $this;
     }
@@ -72,7 +69,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
             $this->query = '';
         }
         
-        $this->query .= 'DELETE FROM ' . $this->dbname;
+        $this->query .= 'DELETE FROM ' . $this->dbName;
         
         return $this;
     }
@@ -157,10 +154,10 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function buildQuery(): string
     {
-        $sqlquery = $this->query . $this->condition;
+        $sqlQuery = $this->query . $this->condition;
         $this->query = '';
         $this->condition = '';
         
-        return trim($sqlquery);
+        return trim($sqlQuery);
     }
 }

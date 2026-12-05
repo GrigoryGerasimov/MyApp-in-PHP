@@ -9,8 +9,8 @@ final class PdoDsnBuilder
     private string $driver = '';
     private string $host = '';
     private string $port = '';
-    private string $dbname = '';
-    private string $sslmode = '';
+    private string $dbName = '';
+    private string $sslMode = '';
     private string $charset = '';
     
     public function setDriver(string $driver): self
@@ -34,22 +34,22 @@ final class PdoDsnBuilder
         return $this;
     }
     
-    public function setDbName(string $dbname): self
+    public function setDbName(string $dbName): self
     {
-        $this->dbname = mb_trim(string: $dbname, encoding: 'UTF-8');
+        $this->dbName = mb_trim(string: $dbName, encoding: 'UTF-8');
         
         return $this;
     }
     
-    public function setSslMode(string $sslmode): self
+    public function setSslMode(string $sslMode): self
     {
-        $this->sslmode = trim($sslmode);
+        $this->sslMode = trim($sslMode);
         
         return $this;
     }
     
     public function buildDsn(): string
     {
-        return "{$this->driver}:host={$this->host};port={$this->port};dbname={$this->dbname};sslmode={$this->sslmode}";
+        return "{$this->driver}:host={$this->host};port={$this->port};dbname={$this->dbName};sslmode={$this->sslMode}";
     }
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates\elements;
 
-$navfooter = array(
+$navFooter = array(
     [
         "title" => "Derechos de uso",
         "path" => ""
@@ -30,8 +30,8 @@ $navfooter = array(
     
       <?php
       
-      foreach($navfooter as $navitem){
-          if (!empty($navitem)) {
+      foreach($navFooter as $navItem){
+          if (!empty($navItem)) {
               include 'navItem.tpl.php';
           }
       }
