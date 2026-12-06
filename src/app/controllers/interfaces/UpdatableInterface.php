@@ -6,5 +6,5 @@ namespace MyApp\Controllers\interfaces;
 
 interface UpdatableInterface
 {
-    public function update(string $id, array $data): int|string;
+    public function update(string $id): void;
 }

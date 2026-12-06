@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Controllers\interfaces;
 
-interface AllReadableInterface
+interface IndexableInterface
 {
-    public function readAll(): array;
+    public function index(): void;
 }

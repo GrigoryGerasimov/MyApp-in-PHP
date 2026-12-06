@@ -31,7 +31,7 @@ class Post
         $postId = '';
         extract($queryData, EXTR_OVERWRITE);
         foreach($this->formFields as $formField) {
-            if (array_key_exists($formField, $postsCollection) && !empty($postsCollection[$formField])) {
+            if (array_key_exists($formField, $postsCollection)) {
                 if ($formField === 'id' && filter_var($formField, FILTER_VALIDATE_INT) !== false) {
                     $postsCollection[$formField] = (int) $postsCollection[$formField];
                 }
@@ -61,10 +61,10 @@ class Post
             if ($stmt->execute()) {
                 return true;
             } else {
-                throw new GenericServerException(ExceptionResponseEnum::POST_CREATION_FAILED);
+                throw new GenericServerException(ExceptionResponseEnum::POST_CREATION_FAILED->value);
             }
         } else {
-            throw new EmptyDataArrayException(ExceptionResponseEnum::DATA_ARRAY_EMPTY, 400);
+            throw new EmptyDataArrayException(ExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
         }
     }
     
@@ -74,11 +74,11 @@ class Post
         if ($stmt->execute()) {
             $result = $stmt->fetchAll();
             if (!$result) {
-                throw new DataNotFound(ExceptionResponseEnum::POSTS_MISSING);
+                throw new DataNotFound(ExceptionResponseEnum::POSTS_MISSING->value);
             }
             return $result;
         } else {
-            throw new GenericServerException(ExceptionResponseEnum::SERVER_CONNECTION_ERROR);
+            throw new GenericServerException(ExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
         }
     }
     
@@ -94,7 +94,7 @@ class Post
                 throw new DataNotFound(ExceptionResponseEnum::postNotFound($postId));
             }
         } else {
-            throw new GenericServerException(ExceptionResponseEnum::SERVER_CONNECTION_ERROR);
+            throw new GenericServerException(ExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
         }
     }
     
@@ -116,7 +116,7 @@ class Post
                 throw new GenericServerException(ExceptionResponseEnum::postNotUpdated($postId));
             }
         } else {
-            throw new EmptyDataArrayException(ExceptionResponseEnum::DATA_ARRAY_EMPTY, 400);
+            throw new EmptyDataArrayException(ExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
         }
     }
     

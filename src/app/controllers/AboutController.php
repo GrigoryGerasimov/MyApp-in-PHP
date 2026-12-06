@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace MyApp\Controllers;
 
-use MyApp\Controllers\interfaces\AllShowableInterface;
 use MyApp\Controllers\interfaces\ControllerInterface;
+use MyApp\Controllers\interfaces\IndexableInterface;
+
 use function MyApp\Core\utils\renderView;
 
-class AboutController implements AllShowableInterface, ControllerInterface
+class AboutController implements IndexableInterface, ControllerInterface
 {
     private \PDO $connection;
     
@@ -17,7 +18,7 @@ class AboutController implements AllShowableInterface, ControllerInterface
         $this->connection = $connection;
     }
     
-    public function showAll(): void
+    public function index(): void
     {
         echo renderView('about.tpl.php', 200);
         exit();

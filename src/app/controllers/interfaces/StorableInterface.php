@@ -6,5 +6,5 @@ namespace MyApp\Controllers\interfaces;
 
 interface StorableInterface
 {
-    public function store(array $data): bool;
+    public function store(): void;
 }
