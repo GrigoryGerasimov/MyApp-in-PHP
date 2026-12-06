@@ -6,14 +6,12 @@ namespace MyApp\Controllers;
 
 use MyApp\App\models\Post;
 use MyApp\Core\validation\Validator;
-use MyApp\Controllers\interfaces\AllReadableInterface;
-use MyApp\Controllers\interfaces\AllShowableInterface;
 use MyApp\Controllers\interfaces\ControllerInterface;
 use MyApp\Controllers\interfaces\CreatableInterface;
 use MyApp\Controllers\interfaces\DestroyableInterface;
 use MyApp\Controllers\interfaces\EditableInterface;
-use MyApp\Controllers\interfaces\OneReadableInterface;
-use MyApp\Controllers\interfaces\OneShowableInterface;
+use MyApp\Controllers\interfaces\IndexableInterface;
+use MyApp\Controllers\interfaces\ShowableInterface;
 use MyApp\Controllers\interfaces\StorableInterface;
 use MyApp\Controllers\interfaces\UpdatableInterface;
 
@@ -21,14 +19,12 @@ use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
 
 class PostController implements
-    AllReadableInterface,
-    AllShowableInterface,
     ControllerInterface,
     CreatableInterface,
     DestroyableInterface,
     EditableInterface,
-    OneReadableInterface,
-    OneShowableInterface,
+    IndexableInterface,
+    ShowableInterface,
     StorableInterface,
     UpdatableInterface
 {
@@ -45,14 +41,19 @@ class PostController implements
     
     public function create(): void
     {
+        echo renderView('createPost.tpl.php', 200);
+        exit();
+    }
+    
+    public function store(): void
+    {
         $errors = [];
-
         if (!empty($_POST)) {
             $this->validator->setData($_POST)->handle();
             $errors = $this->validator->getErrors();
         }
         if (!empty($_POST) && !$this->validator->hasErrors()) {
-            $result = $this->store($_POST);
+            $result = $this->post->store($this->connection, $_POST);
             if ($result) {
                 $_SESSION['success'] = $result;
                 redirect('/');
@@ -66,47 +67,38 @@ class PostController implements
         }
     }
     
-    public function store(array $posts): bool
+    public function index(): void
     {
-        return $this->post->store($this->connection, $posts);
-    }
-    
-    public function showAll(): void
-    {
-        $posts = $this->readAll();
+        $posts = $this->post->findAll($this->connection);
         echo renderView('index.tpl.php', 200, ['posts' => $posts]);
         exit();
     }
     
-    public function readAll(): array
+    public function show(string $id): void
     {
-        return $this->post->findAll($this->connection);
-    }
-    
-    public function showById(string $id): void
-    {
-        $post = $this->readById($id);
+        $post = $this->post->findOne($this->connection, $id);
         echo renderView('postInfo.tpl.php', 200, ['post' => $post]);
         exit();
     }
     
-    public function readById(string $id): array
+    public function edit(string $id): void
     {
-        return $this->post->findOne($this->connection, $id);
+        $post = $this->post->findOne($this->connection, $id);
+        echo renderView('updatePost.tpl.php', 200, ['id' => $id, 'post' => $post]);
+        exit();
     }
     
-    public function edit(string $id): void
+    public function update(string $id): void
     {
         $errors = [];
         $updateData = [];
-        $post = $this->readById($id);
-        if (empty($updateData) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (empty($updateData)) {
             parse_str(file_get_contents('php://input'), $updateData);
             $this->validator->setData($updateData)->handle();
             $errors = $this->validator->getErrors();
         }
         if (!empty($updateData) && !$this->validator->hasErrors()) {
-            $result = $this->update($id, $updateData);
+            $result = $this->post->update($this->connection, $id, $updateData);
             if ($result) {
                 $_SESSION['success'] = $result;
                 redirect('/');
@@ -115,17 +107,12 @@ class PostController implements
         }
         if (empty($updateData) || $this->validator->hasErrors()) {
             $responseCode = $this->validator->hasErrors() ? 400 : 200;
-            echo renderView('updatePost.tpl.php', $responseCode, ['id' => $id, 'post' => $post, 'updateData' => $updateData, 'errors' => $errors]);
+            echo renderView('updatePost.tpl.php', $responseCode, ['id' => $id, 'updateData' => $updateData, 'errors' => $errors]);
             exit();
         }
     }
     
-    public function update(string $id, array $posts): int|string
-    {
-        return $this->post->update($this->connection, $id, $posts);
-    }
-    
-    public function destroy(string $id): int|string
+    public function destroy(string $id): void
     {
         $result = $this->post->delete($this->connection, $id);
         if ($result) {

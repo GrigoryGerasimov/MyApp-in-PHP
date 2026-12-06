@@ -9,9 +9,8 @@ use MyApp\Http\interfaces\RouterInterface;
 
 abstract class AbstractRouter implements RouterInterface
 {
-    abstract static public function getAll(ControllerInterface $controller): void;
-    abstract static public function getOne(ControllerInterface $controller, ?string $id): void;
-    abstract static public function post(ControllerInterface $controller): void;
-    abstract static public function patch(ControllerInterface $controller, ?string $id): void;
-    abstract static public function delete(ControllerInterface $controller, ?string $id): void;
+    abstract public static function get(string $requestUri, ControllerInterface $controller, string $controllerMethod): void;
+    abstract public static function post(string $requestUri, ControllerInterface $controller, string $controllerMethod): void;
+    abstract public static function patch(string $requestUri, ControllerInterface $controller, string $controllerMethod): void;
+    abstract public static function delete(string $requestUri, ControllerInterface $controller, string $controllerMethod): void;
 }

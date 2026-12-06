@@ -6,5 +6,5 @@ namespace MyApp\Controllers\interfaces;
 
 interface DestroyableInterface
 {
-    public function destroy(string $id): int|string;
+    public function destroy(string $id): void;
 }

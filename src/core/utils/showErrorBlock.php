@@ -6,7 +6,7 @@ namespace MyApp\Core\utils;
 
 use function MyApp\Core\validation\getErrorNotifications;
 
-function showErrorBlock(array $errorData, string $fieldName): void
+function showErrorBlock(?array $errorData, string $fieldName): void
 {
     $notifications = getErrorNotifications();
     
