@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Core\services;
 
-use MyApp\Core\exceptions\ServiceProviderNotFound;
+use MyApp\Core\exceptions\ServiceProviderNotFoundException;
 
 use function MyApp\Core\utils\isFieldPresent;
 
@@ -15,7 +15,7 @@ class ServiceContainer
     public static function getService(string $serviceProviderClassName): mixed
     {
         if (!isFieldPresent(static::$services, $serviceProviderClassName)) {
-            throw new ServiceProviderNotFound('Proveedor del servicio no existe');
+            throw new ServiceProviderNotFoundException('Proveedor del servicio no existe');
         }
         return call_user_func(static::$services[$serviceProviderClassName]);
     }

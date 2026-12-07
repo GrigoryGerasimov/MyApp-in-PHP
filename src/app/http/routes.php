@@ -12,10 +12,10 @@ use MyApp\Core\validation\Validator;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\App\App;
 use MyApp\Core\services\DbServiceProvider;
+use MyApp\Controllers\AuthController;
 
 use function MyApp\Config\getDbConfig;
 use function MyApp\Core\validation\getValidationRules;
-use MyApp\Controllers\AuthController;
 
 function getRoutes(): void
 {

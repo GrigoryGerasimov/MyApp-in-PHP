@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Core\exceptions;
 
-class ServiceProviderNotFound extends AbstractCustomException
+class DataNotFoundException extends AbstractCustomException
 {
     public function __construct(string $message, int $code = 404)
     {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\App\models;
 
-use MyApp\Core\exceptions\DataNotFound;
+use MyApp\Core\exceptions\DataNotFoundException;
 use MyApp\Core\exceptions\EmptyDataArrayException;
 use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\UsersExceptionResponseEnum;
@@ -73,7 +73,7 @@ class User
         if ($stmt->execute()) {
             $result = $stmt->fetchAll();
             if (!$result) {
-                throw new DataNotFound(UsersExceptionResponseEnum::POSTS_MISSING->value);
+                throw new DataNotFoundException(UsersExceptionResponseEnum::POSTS_MISSING->value);
             }
             return $result;
         } else {
@@ -90,7 +90,7 @@ class User
             if ($result) {
                 return $result;
             } else {
-                throw new DataNotFound(UsersExceptionResponseEnum::postNotFound($postId));
+                throw new DataNotFoundException(UsersExceptionResponseEnum::postNotFound($postId));
             }
         } else {
             throw new GenericServerException(UsersExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);

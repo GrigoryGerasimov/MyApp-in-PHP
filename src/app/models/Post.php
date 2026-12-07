@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace MyApp\App\models;
 
-use MyApp\Core\exceptions\DataNotFound;
+use MyApp\Core\exceptions\DataNotFoundException;
 use MyApp\Core\exceptions\EmptyDataArrayException;
 use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\PostsExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
-use function MyApp\Core\utils\logg;
 
 class Post
 {
@@ -74,7 +73,7 @@ class Post
         if ($stmt->execute()) {
             $result = $stmt->fetchAll();
             if (!$result) {
-                throw new DataNotFound(PostsExceptionResponseEnum::POSTS_MISSING->value);
+                throw new DataNotFoundException(PostsExceptionResponseEnum::POSTS_MISSING->value);
             }
             return $result;
         } else {
@@ -91,7 +90,7 @@ class Post
             if ($result) {
                 return $result;
             } else {
-                throw new DataNotFound(PostsExceptionResponseEnum::postNotFound($postId));
+                throw new DataNotFoundException(PostsExceptionResponseEnum::postNotFound($postId));
             }
         } else {
             throw new GenericServerException(PostsExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);

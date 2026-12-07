@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates\auth;
 
-$pageTitle = 'My App - Neuva publicación';
+$pageTitle = 'My App - Iniciar sesión';
 
 ?>
 
@@ -33,7 +33,7 @@ include TPL . 'elements/header.tpl.php';
 
 <?php 
 
-require_once TPL . 'elements/authForm.tpl.php';
+require_once TPL . 'elements/forms/loginForm.tpl.php';
 
 ?>
 

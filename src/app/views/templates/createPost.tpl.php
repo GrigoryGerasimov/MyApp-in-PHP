@@ -33,7 +33,7 @@ include TPL . 'elements/header.tpl.php';
 
 <?php 
 
-require_once TPL . 'elements/postForm.tpl.php';
+require_once TPL . 'elements/forms/postForm.tpl.php';
 
 ?>
 
