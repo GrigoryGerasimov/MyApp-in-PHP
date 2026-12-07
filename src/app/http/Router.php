@@ -6,6 +6,7 @@ namespace MyApp\Http;
 
 use MyApp\Controllers\interfaces\ControllerInterface;
 use MyApp\Http\enums\HttpMethodsEnum;
+use function MyApp\Core\utils\logg;
 
 class Router extends AbstractRouter
 {
@@ -44,38 +45,38 @@ class Router extends AbstractRouter
         );
     }
     
-    public static function get(string $requestUri, ControllerInterface $controller, string $controllerMethod): void
+    public static function get(string $requestUri, callable $controllerMethod): void
     {
         $id = self::parseId(self::parseRequestUri());
         $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : self::matchRoutes($requestUri);
         if($routesMatched && self::matchRequestMethods()['GET']) {
-            !is_null($id) ? $controller->$controllerMethod($id) : $controller->$controllerMethod();
+            call_user_func($controllerMethod, $id ?? null);
         }
     }
     
-    public static function post(string $requestUri, ControllerInterface $controller, string $controllerMethod): void
+    public static function post(string $requestUri, callable $controllerMethod): void
     {
         $routesMatched = self::matchRoutes($requestUri);
         if($routesMatched && self::matchRequestMethods()['POST']) {
-            $controller->$controllerMethod();
+            call_user_func($controllerMethod);
         }
     }
     
-    public static function patch(string $requestUri, ControllerInterface $controller, string $controllerMethod): void
+    public static function patch(string $requestUri, callable $controllerMethod): void
     {
         $id = self::parseId(self::parseRequestUri());
         $routesMatched = self::matchRoutes(self::normalizeId($requestUri, $id));
         if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['PATCH'])) {
-            $controller->$controllerMethod($id);
+            call_user_func($controllerMethod, $id);
         }
     }
     
-    public static function delete(string $requestUri, ControllerInterface $controller, string $controllerMethod): void
+    public static function delete(string $requestUri, callable $controllerMethod): void
     {
         $id = self::parseId(self::parseRequestUri());
         $routesMatched = self::matchRoutes(self::normalizeId($requestUri, $id));
         if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['DELETE'])) {
-            $controller->$controllerMethod($id);
+            call_user_func($controllerMethod, $id);
         }
     }
 }

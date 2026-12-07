@@ -23,4 +23,9 @@ class App
     {
         static::$container = $container;
     }
+    
+    public static function make(string $serviceProviderClassName): mixed
+    {
+        return static::resolve()->getService($serviceProviderClassName);
+    }
 }

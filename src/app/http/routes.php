@@ -18,22 +18,21 @@ use function MyApp\Core\validation\getValidationRules;
 
 function getRoutes(): void
 {
-    $connection = App::resolve()->getService(DbServiceProvider::class);
-    
+    $connection = App::make(DbServiceProvider::class);
     $post = new Post(new DbQueryBuilder(dbName: 'posts'));
     $validationRules = getValidationRules();
     $validator = new Validator($validationRules, $post->fillable);
     $postController = new PostController($connection, $post, $validator);
     $aboutController = new AboutController($connection);
     try {
-        Router::get('', $postController, 'index');
-        Router::get('about', $aboutController, 'index');
-        Router::get('post/create', $postController, 'create');
-        Router::post('post/create', $postController, 'store');
-        Router::get("post/{post}", $postController, 'show');
-        Router::get("post/{post}/edit", $postController, 'edit');
-        Router::patch("post/{post}/edit", $postController, 'update');
-        Router::delete("post/{post}/delete", $postController, 'destroy');
+        Router::get('', [$postController, 'index']);
+        Router::get('about', [$aboutController, 'index']);
+        Router::get('post/create', [$postController, 'create']);
+        Router::post('post/create', [$postController, 'store']);
+        Router::get("post/{post}", [$postController, 'show']);
+        Router::get("post/{post}/edit", [$postController, 'edit']);
+        Router::patch("post/{post}/edit", [$postController, 'update']);
+        Router::delete("post/{post}/delete", [$postController, 'destroy']);
     } catch (\UnhandledMatchError $err) {
         throw new PageNotFoundException($err->getMessage());
     }
