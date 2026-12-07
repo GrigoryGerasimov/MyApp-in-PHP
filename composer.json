@@ -12,6 +12,7 @@
 			"MyApp\\Views\\": "src/app/views"
 		},
 		"files": [
+			"src/public/bootstrap.php",
 			"src/config/getDbConfig.php",
 			"src/app/http/routes.php",
 			"src/core/utils/logg.php",
