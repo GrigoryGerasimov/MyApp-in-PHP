@@ -7,7 +7,7 @@ namespace MyApp\App\models;
 use MyApp\Core\exceptions\DataNotFound;
 use MyApp\Core\exceptions\EmptyDataArrayException;
 use MyApp\Core\exceptions\GenericServerException;
-use MyApp\Core\exceptions\enums\ExceptionResponseEnum;
+use MyApp\Core\exceptions\enums\PostsExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
 use function MyApp\Core\utils\logg;
@@ -61,10 +61,10 @@ class Post
             if ($stmt->execute()) {
                 return true;
             } else {
-                throw new GenericServerException(ExceptionResponseEnum::POST_CREATION_FAILED->value);
+                throw new GenericServerException(PostsExceptionResponseEnum::POST_CREATION_FAILED->value);
             }
         } else {
-            throw new EmptyDataArrayException(ExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
+            throw new EmptyDataArrayException(PostsExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
         }
     }
     
@@ -74,11 +74,11 @@ class Post
         if ($stmt->execute()) {
             $result = $stmt->fetchAll();
             if (!$result) {
-                throw new DataNotFound(ExceptionResponseEnum::POSTS_MISSING->value);
+                throw new DataNotFound(PostsExceptionResponseEnum::POSTS_MISSING->value);
             }
             return $result;
         } else {
-            throw new GenericServerException(ExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
+            throw new GenericServerException(PostsExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
         }
     }
     
@@ -91,10 +91,10 @@ class Post
             if ($result) {
                 return $result;
             } else {
-                throw new DataNotFound(ExceptionResponseEnum::postNotFound($postId));
+                throw new DataNotFound(PostsExceptionResponseEnum::postNotFound($postId));
             }
         } else {
-            throw new GenericServerException(ExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
+            throw new GenericServerException(PostsExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
         }
     }
     
@@ -113,10 +113,10 @@ class Post
             if ($stmt->execute()) {
                 return $postId;
             } else {
-                throw new GenericServerException(ExceptionResponseEnum::postNotUpdated($postId));
+                throw new GenericServerException(PostsExceptionResponseEnum::postNotUpdated($postId));
             }
         } else {
-            throw new EmptyDataArrayException(ExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
+            throw new EmptyDataArrayException(PostsExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
         }
     }
     
@@ -129,7 +129,7 @@ class Post
             if ($stmt->execute()) {
                 return $postId;
             } else {
-                throw new GenericServerException(ExceptionResponseEnum::postNotDeleted($postId));
+                throw new GenericServerException(PostsExceptionResponseEnum::postNotDeleted($postId));
             }
         }
     }

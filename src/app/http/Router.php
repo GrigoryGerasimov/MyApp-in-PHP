@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyApp\Http;
 
-use MyApp\Controllers\interfaces\ControllerInterface;
 use MyApp\Http\enums\HttpMethodsEnum;
 use function MyApp\Core\utils\logg;
 
