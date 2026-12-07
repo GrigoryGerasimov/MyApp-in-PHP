@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyApp\Http;
 
 use MyApp\Http\enums\HttpMethodsEnum;
+use MyApp\Core\exceptions\IdNotFoundException;
 use function MyApp\Core\utils\logg;
 
 class Router extends AbstractRouter
@@ -64,7 +65,7 @@ class Router extends AbstractRouter
     public static function patch(string $requestUri, callable $controllerMethod): void
     {
         $id = self::parseId(self::parseRequestUri());
-        $routesMatched = self::matchRoutes(self::normalizeId($requestUri, $id));
+        $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : throw new IdNotFoundException('Identificador no existe');
         if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['PATCH'])) {
             call_user_func($controllerMethod, $id);
         }
@@ -73,7 +74,7 @@ class Router extends AbstractRouter
     public static function delete(string $requestUri, callable $controllerMethod): void
     {
         $id = self::parseId(self::parseRequestUri());
-        $routesMatched = self::matchRoutes(self::normalizeId($requestUri, $id));
+        $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : throw new IdNotFoundException('Identificador no existe');
         if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['DELETE'])) {
             call_user_func($controllerMethod, $id);
         }

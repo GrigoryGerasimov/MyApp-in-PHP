@@ -30,6 +30,7 @@ class AuthController implements
     
     public function register()
     {
-        
+        echo renderView('auth/register.tpl.php', 200);
+        exit();
     }
 }

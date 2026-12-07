@@ -12,10 +12,21 @@ $navHeader = array(
     [
         'title' => 'Neuva publicación',
         'path' => '/post/create'
+    ]
+);
+
+$authHeader = array(
+    [
+        'title' => 'Iniciar sesión',
+        'path' => '/login'
     ],
     [
-        'title' => 'Login',
-        'path' => '/login'
+        'title' => 'Cerrar sesión',
+        'path' => '/logout'
+    ],
+    [
+        'title' => 'Crear una cuenta',
+        'path' => '/register'
     ]
 );
 
@@ -26,7 +37,7 @@ $navHeader = array(
     <span class="font-semibold text-xl tracking-tight"><a href="<?php echo '/' ?>">MyApp</a></span>
   </div>
   <div class="block lg:hidden">
-    <button id='nav-btn' class="group inline-flex w-8 h-8 text-slate-800 bg-white text-center items-center justify-center rounded 
+    <button id="nav-btn" class="group inline-flex w-8 h-8 text-slate-800 bg-white text-center items-center justify-center rounded 
     hover:cursor-pointer shadow-[0_1px_0_theme(colors.slate.950/.04),0_1px_2px_theme(colors.slate.950/.12),inset_0_-2px_0_theme(colors.slate.950/.04)] hover:shadow-[0_1px_0_theme(colors.slate.950/.04),0_4px_8px_theme(colors.slate.950/.12),inset_0_-2px_0_theme(colors.slate.950/.04)] transition" 
     aria-pressed="false" onclick="this.setAttribute('aria-pressed', !(this.getAttribute('aria-pressed') === 'true'))">
     <span class="sr-only">Menu</span>
@@ -39,7 +50,7 @@ $navHeader = array(
     </svg>
 </button>
   </div>
-  <div id='nav-menu' class="w-full block hidden flex-grow lg:flex lg:items-center lg:w-auto">
+  <div id="nav-menu" class="w-full block hidden flex-grow lg:flex lg:items-center lg:w-auto">
     <div class="text-sm lg:flex-grow">
     
     <?php 
@@ -52,6 +63,19 @@ $navHeader = array(
     
     ?>
       
+    </div>
+    <div class="text-sm">
+    
+    <?php 
+    
+    foreach($authHeader as $authItem){
+        if (!empty($authItem)) {
+            include 'authItem.tpl.php';
+        }
+    }
+    
+    ?>
+    
     </div>
   </div>
 </nav>

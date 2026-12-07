@@ -46,7 +46,7 @@ if (session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'failur
 
 ?>
 
-<p class="text-7xl p-6 lg:py-16"><?php echo $error->getCode() . ' - ' . strtoupper($error->getMessage())?></p>
+<p class="text-7xl text-center p-6 lg:py-16"><?php echo $error->getCode() . ' - ' . strtoupper($error->getMessage())?></p>
 
 </main>
 

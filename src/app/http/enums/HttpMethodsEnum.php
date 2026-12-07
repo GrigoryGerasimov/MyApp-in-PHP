@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyApp\Http\enums;
 
-use MyApp\Core\exceptions\HttpMethodNotAllowed;
+use MyApp\Core\exceptions\HttpMethodNotAllowedException;
 use function MyApp\Core\utils\logg;
 
 enum HttpMethodsEnum: string
@@ -29,7 +29,7 @@ enum HttpMethodsEnum: string
             self::DELETE->value => self::DELETE,
             self::HEAD->value => self::HEAD,
             self::OPTIONS->value => self::OPTIONS,
-            default => throw new HttpMethodNotAllowed()
+            default => throw new HttpMethodNotAllowedException()
         };
     }
 }
