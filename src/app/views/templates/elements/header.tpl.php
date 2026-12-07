@@ -6,12 +6,16 @@ namespace MyApp\Views\templates\elements;
 
 $navHeader = array(
     [
-        "title" => "Acerca de nosotros",
-        "path" => "/about"
+        'title' => 'Acerca de nosotros',
+        'path' => '/about'
     ],
     [
-        "title" => "Neuva publicación",
-        "path" => "/post/create"
+        'title' => 'Neuva publicación',
+        'path' => '/post/create'
+    ],
+    [
+        'title' => 'Login',
+        'path' => '/login'
     ]
 );
 

@@ -15,6 +15,7 @@ use MyApp\Core\services\DbServiceProvider;
 
 use function MyApp\Config\getDbConfig;
 use function MyApp\Core\validation\getValidationRules;
+use MyApp\Controllers\AuthController;
 
 function getRoutes(): void
 {
@@ -24,8 +25,14 @@ function getRoutes(): void
     $validator = new Validator($validationRules, $post->fillable);
     $postController = new PostController($connection, $post, $validator);
     $aboutController = new AboutController($connection);
+    $authController = new AuthController($connection);
     try {
         Router::get('', [$postController, 'index']);
+        
+        Router::get('login', [$authController, 'login']);
+        Router::get('logout', [$authController, 'logout']);
+        Router::get('register', [$authController, 'register']);
+        
         Router::get('about', [$aboutController, 'index']);
         Router::get('post/create', [$postController, 'create']);
         Router::post('post/create', [$postController, 'store']);
