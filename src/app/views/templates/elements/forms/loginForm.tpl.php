@@ -22,26 +22,26 @@ use function MyApp\Core\utils\getFormValue;
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="title">
         Nombre de usuario
       </label>
-      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'title') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="title" name="title" type="text" placeholder="tu nombre de usuario" value="<?php echo isset($id) ? getFormValue('title', $updateData, $post['title']) : getFormValue('title', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'username') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="username" name="username" type="text" placeholder="tu nombre de usuario" value="<?php getFormValue('username', $_POST) ?>">
       <?php 
       
-      showErrorBlock($errors, 'title');
+      showErrorBlock($errors, 'username');
       
       ?>
     </div>
     <div class="w-full md:w-1/2 px-3">
-      <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="author">
+      <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="password">
         Contraseña
       </label>
-      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'author') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="author" name="author" type="text" placeholder="tu contraseña" value="<?php echo isset($id) ? getFormValue('author', $updateData, $post['author']) : getFormValue('author', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'password') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="password" name="password" type="password" placeholder="*******************" value="<?php echo getFormValue('password', $_POST) ?>">
       <?php 
       
-      showErrorBlock($errors, 'author');
+      showErrorBlock($errors, 'password');
       
       ?>
     </div>
   </div>
-  <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded-2xl py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="created_at" name="created_at" type="hidden" value="<?php echo isset($id) ? getFormValue('created_at', $updateData, $post['created_at']) : date('d.m.Y H:i:s', time())?>">
+  <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded-2xl py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="created_at" name="created_at" type="hidden" value="<?php echo date('d.m.Y H:i:s', time())?>">
   <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded-2xl py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="modified_at" name="modified_at" type="hidden" value="<?php echo date('d.m.Y H:i:s', time())?>">
   <div class="w-full flex flex-col justify-center mt-15 mb-4">
       <button class="w-full shadow bg-green-700 hover:bg-green-500 focus:shadow-outline focus:outline-none text-white uppercase text-xs font-bold py-3 mb-4 rounded-2xl hover:cursor-pointer" type="submit">
