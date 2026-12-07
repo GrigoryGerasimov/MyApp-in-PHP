@@ -9,24 +9,17 @@ use MyApp\Controllers\PostController;
 use MyApp\Controllers\AboutController;
 use MyApp\Core\exceptions\PageNotFoundException;
 use MyApp\Core\validation\Validator;
-use MyApp\Db\DbConnector;
 use MyApp\Db\DbQueryBuilder;
-use MyApp\Db\PdoDsnBuilder;
+use MyApp\App\App;
+use MyApp\Core\services\DbServiceProvider;
 
 use function MyApp\Config\getDbConfig;
 use function MyApp\Core\validation\getValidationRules;
 
 function getRoutes(): void
 {
-    $dsnBuilder = new PdoDsnBuilder();
-    $dsn = $dsnBuilder
-    ->setDriver(getDbConfig()['driver'])
-    ->setHost(getDbConfig()['host'])
-    ->setPort(getDbConfig()['port'])
-    ->setDbName(getDbConfig()['dbname'])
-    ->setSslMode(getDbConfig()['sslmode'])
-    ->buildDsn();
-    $connection = DbConnector::init($dsn, getDbConfig()['username'], getDbConfig()['password'], getDbConfig()['options'])::getConnection();
+    $connection = App::resolve()->getService(DbServiceProvider::class);
+    
     $post = new Post(new DbQueryBuilder(dbName: 'posts'));
     $validationRules = getValidationRules();
     $validator = new Validator($validationRules, $post->fillable);

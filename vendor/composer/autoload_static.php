@@ -7,6 +7,7 @@ namespace Composer\Autoload;
 class ComposerStaticInit038d175730fb860f3b025e07a1007509
 {
     public static $files = array (
+        'c1be4d8c99c78f3c98e9fd249f1a5180' => __DIR__ . '/../..' . '/src/public/bootstrap.php',
         'd58e7d49618b682f3929c18de4268c3e' => __DIR__ . '/../..' . '/src/config/getDbConfig.php',
         '34d291eeebec5f3d7860f2ce04135ea2' => __DIR__ . '/../..' . '/src/app/http/routes.php',
         'a0051687252d71fc3cad39f509b66d6e' => __DIR__ . '/../..' . '/src/core/utils/logg.php',
