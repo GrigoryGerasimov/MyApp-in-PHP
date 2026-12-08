@@ -6,10 +6,15 @@ namespace MyApp\Http;
 
 use MyApp\Http\enums\HttpMethodsEnum;
 use MyApp\Core\exceptions\IdNotFoundException;
+use MyApp\Controllers\interfaces\ControllerInterface;
+
+use function MyApp\Core\utils\redirect;
+use function MyApp\Core\middleware\checkAuth;
 use function MyApp\Core\utils\logg;
+use MyApp\Core\exceptions\UserNotFoundException;
 
 class Router extends AbstractRouter
-{
+{    
     protected static function matchRoutes(string $requestUri): bool
     {
         return $requestUri === self::parseRequestUri();
@@ -45,38 +50,60 @@ class Router extends AbstractRouter
         );
     }
     
-    public static function get(string $requestUri, callable $controllerMethod): void
+    public static function guard(ControllerInterface $roleController, array $userRoles): static
+    {
+        if (is_null(checkAuth())) {
+            throw new UserNotFoundException('Usuario no existe');
+        }
+        $roleTitle = $roleController->get(checkAuth()['role'])['title'];
+        foreach($userRoles as $userRole) {
+            logg($userRole, true);
+            if ($roleTitle !== $userRole) {
+                $_SESSION['failure'] = 'Desafortunadamente no estás autorizad@ para acceder a esta sección';
+                redirect('/');
+                exit;
+            }
+        }
+        return new static();
+    }
+    
+    public static function get(string $requestUri, callable $controllerMethod): static
     {
         $id = self::parseId(self::parseRequestUri());
         $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : self::matchRoutes($requestUri);
         if($routesMatched && self::matchRequestMethods()['GET']) {
             call_user_func($controllerMethod, $id ?? null);
         }
+        return new static();
     }
     
-    public static function post(string $requestUri, callable $controllerMethod): void
+    public static function post(string $requestUri, callable $controllerMethod): static
     {
         $routesMatched = self::matchRoutes($requestUri);
         if($routesMatched && self::matchRequestMethods()['POST']) {
             call_user_func($controllerMethod);
         }
+        return new static();
     }
     
-    public static function patch(string $requestUri, callable $controllerMethod): void
+    public static function patch(string $requestUri, callable $controllerMethod): static
     {
         $id = self::parseId(self::parseRequestUri());
         $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : throw new IdNotFoundException('Identificador no existe');
         if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['PATCH'])) {
             call_user_func($controllerMethod, $id);
         }
+        return new static();
     }
     
-    public static function delete(string $requestUri, callable $controllerMethod): void
+    public static function delete(string $requestUri, callable $controllerMethod): static
     {
+        logg($_SERVER['REQUEST_URI']);
         $id = self::parseId(self::parseRequestUri());
         $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : throw new IdNotFoundException('Identificador no existe');
         if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['DELETE'])) {
             call_user_func($controllerMethod, $id);
         }
+        return new static();
     }
 }

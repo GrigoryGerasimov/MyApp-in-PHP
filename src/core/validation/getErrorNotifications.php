@@ -15,6 +15,7 @@ function getErrorNotifications(): array
         'email' => 'Por favor ingresa tu correo electrónico en format correcto',
         'pattern' => 'Por favor ingresa los datos en format correcto',
         'checkPasswords' => 'Contraseñas no coinciden',
-        'age' => 'Sólo mayor de edad'
+        'age' => 'Sólo mayor de edad',
+        'login' => 'Algo es incorrecto: el nombre de usuario o la constraseña - inténtalo de nuevo'
     ];
 }

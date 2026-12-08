@@ -9,6 +9,7 @@ return array(
     'c1be4d8c99c78f3c98e9fd249f1a5180' => $baseDir . '/src/public/bootstrap.php',
     'd58e7d49618b682f3929c18de4268c3e' => $baseDir . '/src/config/getDbConfig.php',
     '34d291eeebec5f3d7860f2ce04135ea2' => $baseDir . '/src/app/http/routes.php',
+    '6d15f1b11369484c8baf960582286ae9' => $baseDir . '/src/core/middleware/checkAuth.php',
     'a0051687252d71fc3cad39f509b66d6e' => $baseDir . '/src/core/utils/logg.php',
     '323aa4a4166c4366f0029f445b0c7d0f' => $baseDir . '/src/core/utils/strNormalize.php',
     'e37246b5e912a33a78eb3ba491ee0e1d' => $baseDir . '/src/core/utils/arrToStr.php',

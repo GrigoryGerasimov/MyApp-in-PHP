@@ -7,6 +7,8 @@ namespace MyApp\Views\templates;
 use function MyApp\Core\utils\isFieldPresent;
 
 $pageTitle = 'My App - Acerca de nosotros';
+$actionSuccessful = session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'success');
+$actionFailed = session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'failure');
 
 $pageText = <<<HTML
 
@@ -89,9 +91,12 @@ include_once TPL . 'elements/header.tpl.php';
 
 <?php 
 
-if (session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'success')) {
+if ($actionSuccessful) {
     include TPL . 'elements/alerts/successAlert.tpl.php';
     unset($_SESSION['success']);
+} elseif ($actionFailed) {
+    include TPL . 'elements/alerts/failureAlert.tpl.php';
+    unset($_SESSION['failure']);
 }
 
 foreach($about as $textItem){
