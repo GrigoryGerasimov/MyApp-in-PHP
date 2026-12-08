@@ -11,6 +11,10 @@ function getErrorNotifications(): array
         'required' => 'Este campo es obligatorio',
         'min' => 'Este campo es demasiado corto',
         'max' => 'Este campo es demasiado largo',
-        'uri' => 'Por favor ingrese un URI correcto'
+        'uri' => 'Por favor ingresa un URI correcto',
+        'email' => 'Por favor ingresa tu correo electrónico en format correcto',
+        'pattern' => 'Por favor ingresa los datos en format correcto',
+        'checkPasswords' => 'Contraseñas no coinciden',
+        'age' => 'Sólo mayor de edad'
     ];
 }

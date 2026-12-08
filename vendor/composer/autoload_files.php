@@ -18,6 +18,7 @@ return array(
     'f9984d7631e2dd42415d07d3fbf1a945' => $baseDir . '/src/core/utils/isFieldPresent.php',
     'e2787ada2a2c0e402f17307d52a92025' => $baseDir . '/src/core/utils/renderView.php',
     'f21121d70c0acb2d4438d5d4979797a2' => $baseDir . '/src/core/utils/redirect.php',
+    'a04374d2e7daf2c33665fa7353211575' => $baseDir . '/src/core/utils/truncateNumber.php',
     '095cba018b31d5dba5c95c9612b15c13' => $baseDir . '/src/core/utils/isValidHttpResponseCode.php',
     '758bef5df85132d9563bfce1ad8b77d7' => $baseDir . '/src/core/validation/getErrorNotifications.php',
     '44d835a5de7ea953fa470abff18c9848' => $baseDir . '/src/core/validation/getValidationRules.php',

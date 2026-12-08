@@ -101,7 +101,7 @@ class PostController implements
             $result = $this->post->update($this->connection, $id, $updateData);
             if ($result) {
                 $_SESSION['success'] = $result;
-                redirect('/');
+                redirect("/post/$id");
                 exit();
             }
         }

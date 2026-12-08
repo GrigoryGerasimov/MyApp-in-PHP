@@ -20,7 +20,7 @@ use function MyApp\Core\utils\getFormValue;
     <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="id" name="id" type="hidden" value="<?php echo isset($id) ? $id : mb_substr(string: uniqid('id_', true), start: strpos(uniqid('id_', true), '.') + 1, encoding: 'UTF-8')?>">
     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="title">
-        Título de la publicación
+        Título de la publicación <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'title') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="title" name="title" type="text" placeholder="título de tu post" value="<?php echo isset($id) ? getFormValue('title', $updateData, $post['title']) : getFormValue('title', $_POST) ?>">
       <?php 
@@ -31,7 +31,7 @@ use function MyApp\Core\utils\getFormValue;
     </div>
     <div class="w-full md:w-1/2 px-3">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="author">
-        Nombre del Autor
+        Nombre del Autor <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'author') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="author" name="author" type="text" placeholder="tu nombre completo" value="<?php echo isset($id) ? getFormValue('author', $updateData, $post['author']) : getFormValue('author', $_POST) ?>">
       <?php 
@@ -44,7 +44,7 @@ use function MyApp\Core\utils\getFormValue;
   <div class="flex flex-wrap -mx-3 mb-6">
     <div class="w-full px-3">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="content">
-        Contenido
+        Contenido <span class="text-red-500">*</span>
       </label>
       <textarea class="appearance-none block w-full h-full min-h-[100px] bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'content') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="content" name="content" placeholder="tu nueva publicación"><?php echo isset($id) ? getFormValue('content', $updateData, $post['content']) : getFormValue('content', $_POST) ?></textarea>
       <?php 
@@ -57,7 +57,7 @@ use function MyApp\Core\utils\getFormValue;
   <div class="flex flex-wrap -mx-3 my-20">
     <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="slug">
-        Slug
+        Slug <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'slug') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="slug" name="slug" type="text" placeholder="slug" value="<?php echo isset($id) ? getFormValue('slug', $updateData, $post['slug']) : getFormValue('slug', $_POST) ?>">
       <?php 

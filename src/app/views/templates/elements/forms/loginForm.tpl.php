@@ -20,7 +20,7 @@ use function MyApp\Core\utils\getFormValue;
     <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="id" name="id" type="hidden" value="<?php echo isset($id) ? $id : mb_substr(string: uniqid('id_', true), start: strpos(uniqid('id_', true), '.') + 1, encoding: 'UTF-8')?>">
     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="title">
-        Nombre de usuario
+        Nombre de usuario <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'username') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="username" name="username" type="text" placeholder="tu nombre de usuario" value="<?php getFormValue('username', $_POST) ?>">
       <?php 
@@ -31,7 +31,7 @@ use function MyApp\Core\utils\getFormValue;
     </div>
     <div class="w-full md:w-1/2 px-3">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="password">
-        Contraseña
+        Contraseña <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'password') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="password" name="password" type="password" placeholder="*******************" value="<?php echo getFormValue('password', $_POST) ?>">
       <?php 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates;
 
+use function MyApp\Core\utils\isFieldPresent;
+
 $pageTitle = 'My App - Acerca de nosotros';
 
 $pageText = <<<HTML
@@ -83,9 +85,14 @@ include_once TPL . 'elements/header.tpl.php';
 
 </header>
 
-<main class="grid justify-items-center p-6">
+<main class="grid content-start p-6">
 
 <?php 
+
+if (session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'success')) {
+    include TPL . 'elements/alerts/successAlert.tpl.php';
+    unset($_SESSION['success']);
+}
 
 foreach($about as $textItem){
     if (!empty($textItem)) {

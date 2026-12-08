@@ -11,6 +11,6 @@ namespace MyApp\Views\templates\elements\alerts;
     Éxito
   </div>
   <div class="border border-t-0 border-green-500 rounded-b bg-green-200 px-4 py-3 text-green-700">
-    <p>Su operación fue procesada exitosamente</p>
+    <p>La operación fue procesada exitosamente</p>
   </div>
 </div>
