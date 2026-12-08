@@ -10,20 +10,20 @@ enum UsersExceptionResponseEnum: string
     case SERVER_CONNECTION_ERROR = 'Problemas con conexión, inténtelo de nuevo más tarde';
     case USERS_MISSING = 'No hay usuarios';
     case USER_CREATION_FAILED = 'Usuario no fue creado';
-    case USER_ACTION_FAILED = 'Usuario con ID :postId: no fue :postAction:';
+    case USER_ACTION_FAILED = 'Usuario con ID :userId: no fue :userAction:';
     
     public static function userNotFound(string $userid): string
     {
-        return str_replace([':postId:', ':postAction:'], [$userid, 'encontrado'], self::USER_ACTION_FAILED->value);
+        return str_replace([':userId:', ':userAction:'], [$userid, 'encontrado'], self::USER_ACTION_FAILED->value);
     }
     
     public static function userNotUpdated(string $userid): string
     {
-        return str_replace([':postId:', ':postAction:'], [$userid, 'actualizado'], self::USER_ACTION_FAILED->value);
+        return str_replace([':userId:', ':userAction:'], [$userid, 'actualizado'], self::USER_ACTION_FAILED->value);
     }
     
     public static function userNotDeleted(string $userid): string
     {
-        return str_replace([':postId:', ':postAction:'], [$userid, 'eliminado'], self::USER_ACTION_FAILED->value);
+        return str_replace([':userId:', ':userAction:'], [$userid, 'eliminado'], self::USER_ACTION_FAILED->value);
     }
 }

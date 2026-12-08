@@ -27,19 +27,25 @@ class User
     private function prepareQueryParams(string $actionType, array $queryData): array
     {
         $queryFields = $formValues = $usersCollection = [];
-        $postId = '';
+        $userId = '';
         extract($queryData, EXTR_OVERWRITE);
         foreach($this->formFields as $formField) {
             if (array_key_exists($formField, $usersCollection)) {
                 if ($formField === 'id' && filter_var($formField, FILTER_VALIDATE_INT) !== false) {
                     $usersCollection[$formField] = (int) $usersCollection[$formField];
                 }
+                if ($formField === 'password') {
+                    $usersCollection[$formField] = password_hash($usersCollection[$formField], PASSWORD_BCRYPT, ['cost' => 13]);
+                }
+                if ($formField === 'password_repeat') {
+                    unset($usersCollection[$formField]);
+                }
                 array_push($queryFields, $formField);
                 array_push($formValues, $usersCollection[$formField]);
             }
         }
         if ($actionType === 'update') {
-            array_push($formValues, $postId);
+            array_push($formValues, $userId);
         }
         
         return [$queryFields, $formValues];
@@ -90,7 +96,7 @@ class User
             if ($result) {
                 return $result;
             } else {
-                throw new DataNotFoundException(UsersExceptionResponseEnum::postNotFound($userId));
+                throw new DataNotFoundException(UsersExceptionResponseEnum::userNotFound($userId));
             }
         } else {
             throw new GenericServerException(UsersExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
@@ -112,7 +118,7 @@ class User
             if ($stmt->execute()) {
                 return $userId;
             } else {
-                throw new GenericServerException(UsersExceptionResponseEnum::postNotUpdated($userId));
+                throw new GenericServerException(UsersExceptionResponseEnum::userNotUpdated($userId));
             }
         } else {
             throw new EmptyDataArrayException(UsersExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
@@ -128,7 +134,7 @@ class User
             if ($stmt->execute()) {
                 return $userId;
             } else {
-                throw new GenericServerException(UsersExceptionResponseEnum::postNotDeleted($userId));
+                throw new GenericServerException(UsersExceptionResponseEnum::userNotDeleted($userId));
             }
         }
     }

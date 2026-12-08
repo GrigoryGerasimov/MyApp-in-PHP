@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates\auth;
 
+use function MyApp\Core\utils\isFieldPresent;
+
 $pageTitle = 'My App - Iniciar sesión';
+$actionSuccessful = session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'success');
+$actionFailed = session_status() === PHP_SESSION_ACTIVE && isFieldPresent($_SESSION, 'failure');
 
 ?>
 
@@ -29,9 +33,17 @@ include TPL . 'elements/header.tpl.php';
 
 </header>
 
-<main class="grid justify-items-center p-6">
+<main class="grid content-start p-6">
 
 <?php 
+
+if ($actionSuccessful) {
+    include TPL . 'elements/alerts/successAlert.tpl.php';
+    unset($_SESSION['success']);
+} elseif ($actionFailed) {
+    include TPL . 'elements/alerts/failureAlert.tpl.php';
+    unset($_SESSION['failure']);
+}
 
 require_once TPL . 'elements/forms/loginForm.tpl.php';
 

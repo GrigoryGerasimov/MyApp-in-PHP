@@ -18,15 +18,15 @@ $navHeader = array(
 $authHeader = array(
     [
         'title' => 'Iniciar sesión',
-        'path' => '/login'
+        'path' => '/auth/login'
     ],
     [
         'title' => 'Cerrar sesión',
-        'path' => '/logout'
+        'path' => '/auth/logout'
     ],
     [
         'title' => 'Crear una cuenta',
-        'path' => '/register'
+        'path' => '/auth/register'
     ]
 );
 
