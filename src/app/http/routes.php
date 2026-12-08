@@ -16,14 +16,23 @@ use MyApp\Controllers\AuthController;
 
 use function MyApp\Config\getDbConfig;
 use function MyApp\Core\validation\getValidationRules;
+use MyApp\Controllers\UserController;
+use MyApp\App\models\User;
 
 function getRoutes(): void
 {
     $connection = App::make(DbServiceProvider::class);
+    
     $post = new Post(new DbQueryBuilder(dbName: 'posts'));
-    $validationRules = getValidationRules();
-    $validator = new Validator($validationRules, $post->fillable);
-    $postController = new PostController($connection, $post, $validator);
+    $postsValidationRules = getValidationRules()['posts'];
+    $postsValidator = new Validator($postsValidationRules, $post->fillable);
+    $postController = new PostController($connection, $post, $postsValidator);
+    
+    $user = new User(new DbQueryBuilder(dbName: 'users'));
+    $usersValidationRules = getValidationRules()['users'];
+    $usersValidator = new Validator($usersValidationRules, $user->fillable);
+    $userController = new UserController($connection, $user, $usersValidator);
+    
     $aboutController = new AboutController($connection);
     $authController = new AuthController($connection);
     try {
@@ -32,6 +41,7 @@ function getRoutes(): void
         Router::get('login', [$authController, 'login']);
         Router::get('logout', [$authController, 'logout']);
         Router::get('register', [$authController, 'register']);
+        Router::post('register', [$userController, 'store']);
         
         Router::get('about', [$aboutController, 'index']);
         Router::get('post/create', [$postController, 'create']);

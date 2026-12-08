@@ -11,6 +11,6 @@ namespace MyApp\Views\templates\elements\alerts;
     Fallo
   </div>
   <div class="border border-t-0 border-red-500 rounded-b bg-red-200 px-4 py-3 text-red-700">
-    <p>Desafortunadamente su operación ha fallado</p>
+    <p>Desafortunadamente la operación ha fallado</p>
   </div>
 </div>

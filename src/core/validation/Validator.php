@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace MyApp\Core\validation;
 
-use MyApp\Core\exceptions\DataNotFound;
+use MyApp\Core\exceptions\DataNotFoundException;
+use function MyApp\Core\utils\logg;
+use function MyApp\Core\utils\truncateNumber;
 
 class Validator
 {
@@ -12,6 +14,7 @@ class Validator
     private array $data;
     private array $fillable;
     private array $errors = [];
+    private const YEAR_IN_SECONDS = 3.154e+7;
     
     public function __construct(array $rules, array $fillable)
     {
@@ -32,7 +35,10 @@ class Validator
         if (isset($this->data)) {
             foreach($this->data as $dataKey => $dataValue) {
                 if (($dataKey === 'url' || $dataKey === 'avatar') && !empty($dataValue)) {
-                    $this->rules[$dataKey]['uri'] = true;
+                    $this->rules[$dataKey]['uri'] = 'verify';
+                }
+                if ($dataKey === 'password_repeat') {
+                    $this->rules[$dataKey]['checkPasswords'] = $this->data['password'];
                 }
                 if (!empty($this->rules) && array_key_exists($dataKey, $this->rules)) {
                     if (in_array($dataKey, $this->fillable, true) && !array_key_exists('required', $this->rules[$dataKey])) {
@@ -41,7 +47,7 @@ class Validator
                     $this->checkErrors($dataValue, $dataKey, $this->rules[$dataKey]);
                 }
             }
-        } else throw new DataNotFound('No hay datos para validar');
+        } else throw new DataNotFoundException('No hay datos para validar');
         
     }
     
@@ -82,6 +88,28 @@ class Validator
     
     private function uri(string $value): bool
     {
-        return filter_var($value, FILTER_VALIDATE_URL, FILTER_FLAG_PATH_REQUIRED) !== false;
+        $sanitizedUrl = filter_var($value, FILTER_SANITIZE_URL);
+        return filter_var($sanitizedUrl, FILTER_VALIDATE_URL, FILTER_FLAG_PATH_REQUIRED) !== false;
+    }
+    
+    private function email(string $value): bool
+    {
+        $sanitizedEmail = filter_var($value, FILTER_SANITIZE_EMAIL);
+        return filter_var($sanitizedEmail, FILTER_VALIDATE_EMAIL) !== false;
+    }
+    
+    private function pattern(string $value, string $pattern): bool
+    {
+        return preg_match($pattern, $value) === 1;
+    }
+    
+    private function checkPasswords(string $passwordCheck, string $password): bool
+    {
+        return $passwordCheck === $password;
+    }
+    
+    private function age(mixed $value, int $valMin): bool
+    {
+        return truncateNumber(((new \DateTime(date('Y-m-d')))->getTimestamp() - (new \DateTime($value))->getTimestamp()) /  self::YEAR_IN_SECONDS) >= $valMin;
     }
 }

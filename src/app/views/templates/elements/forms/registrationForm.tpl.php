@@ -16,10 +16,11 @@ use function MyApp\Core\utils\getFormValue;
     <div class="flex mb-6 text-gray-700 text-xl font-bold mb-2">
     <h1><?php echo 'Crear una cuenta' ?></h1>
     </div>
+    <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="id" name="id" type="hidden" value="<?php echo mb_substr(string: uniqid('id_', true), start: strpos(uniqid('id_', true), '.') + 1, encoding: 'UTF-8')?>">
     <div class="flex flex-wrap -mx-3 mb-6">
-    <div class="w-full px-3 mb-6 md:mb-0">
+ <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="username">
-        Nombre de usuario
+        Nombre de usuario <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'username') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="username" name="username" type="text" placeholder="tu nombre de usuario" value="<?php echo getFormValue('username', $_POST) ?>">
       <?php 
@@ -28,26 +29,38 @@ use function MyApp\Core\utils\getFormValue;
       
       ?>
     </div>
+    <div class="w-full md:w-1/2 px-3">
+      <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="role">
+        Rol de usuario <span class="text-red-500">*</span>
+      </label>
+      <select class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'role') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="role" name="role">
+      <option value="2">Moderador</option>
+      <option selected value="3">Usuario</option>
+      </select>
+      <?php 
+      
+      showErrorBlock($errors, 'role');
+      
+      ?>
+    </div>
   </div>
   <div class="flex flex-wrap -mx-3 mb-6">
-    <div class="w-full px-3">
+  <div class="w-full md:w-1/2 px-3">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="password">
-        Contraseña
+        Contraseña <span class="text-[9px]">(Mín. 8 caracteres, al menos una minúscula, una mayúscula, un dígito, un carácter especial)</span> <span class="text-red-500">*</span>
       </label>
-      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'password') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="password" name="password" type="password" placeholder="*******************" value="<?php echo getFormValue('password', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'password') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="password" name="password" type="password" placeholder="***********************" value="<?php echo getFormValue('password', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'password');
       
       ?>
     </div>
-  </div>
-  <div class="flex flex-wrap -mx-3 mb-6">
-    <div class="w-full px-3">
+    <div class="w-full md:w-1/2 px-3">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="password_repeat">
-        Repetir Contraseña
+        Repetir Contraseña <span class="text-red-500">*</span>
       </label>
-      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'password_repeat') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="password_repeat" name="password_repeat" type="password" placeholder="*******************" value="<?php echo getFormValue('password_repeat', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'password_repeat') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="password_repeat" name="password_repeat" type="password" placeholder="***********************" value="<?php echo getFormValue('password_repeat', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'password_repeat');
@@ -56,10 +69,10 @@ use function MyApp\Core\utils\getFormValue;
     </div>
   </div>
     <div class="flex flex-wrap -mx-3 mb-6">
-    <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-red-500 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="id" name="id" type="hidden" value="<?php echo mb_substr(string: uniqid('id_', true), start: strpos(uniqid('id_', true), '.') + 1, encoding: 'UTF-8')?>">
+    
     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="firstname">
-        Primer nombre
+        Primer nombre <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'firstname') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="firstname" name="firstname" type="text" placeholder="tu primer nombre" value="<?php echo getFormValue('firstname', $_POST) ?>">
       <?php 
@@ -83,7 +96,7 @@ use function MyApp\Core\utils\getFormValue;
   <div class="flex flex-wrap -mx-3 mb-6">
     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="lastname">
-        Primer apellido (paterno)
+        Primer apellido (paterno) <span class="text-red-500">*</span>
       </label>
       <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'lastname') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="lastname" name="lastname" type="text" placeholder="tu primer apellido" value="<?php echo getFormValue('lastname', $_POST) ?>">
       <?php 
@@ -107,9 +120,9 @@ use function MyApp\Core\utils\getFormValue;
   <div class="flex flex-wrap -mx-3 mb-6">
     <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
       <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="email">
-        Correo electrónico
+        Correo electrónico <span class="text-red-500">*</span>
       </label>
-      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'email') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="email" name="email" type="email" placeholder="@" value="<?php echo getFormValue('email', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'email') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="email" name="email" type="email" placeholder="tu@correo.com" value="<?php echo getFormValue('email', $_POST) ?>">
       <?php 
       
       showErrorBlock($errors, 'email');
@@ -117,13 +130,13 @@ use function MyApp\Core\utils\getFormValue;
       ?>
     </div>
     <div class="w-full md:w-1/2 px-3">
-      <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="tel">
-        Teléfono
+      <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="phone">
+        Teléfono (sin código del país) <span class="text-red-500">*</span>
       </label>
-      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'tel') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="tel" name="tel" type="tel" placeholder="+52" value="<?php echo getFormValue('tel', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'phone') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="phone" name="phone" type="tel" placeholder="+52 XXX-XXX-XX-XX" value="<?php echo getFormValue('phone', $_POST) ?>">
       <?php 
       
-      showErrorBlock($errors, 'tel');
+      showErrorBlock($errors, 'phone');
       
       ?>
     </div>
@@ -146,13 +159,13 @@ use function MyApp\Core\utils\getFormValue;
       ?>
     </div>
     <div class="w-full md:w-1/2 px-3">
-      <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="birthday">
-        Fecha de nacimiento
+      <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="birthdate">
+        Fecha de nacimiento <span class="text-red-500">*</span>
       </label>
-      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'birthday') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="birthday" name="birthday" type="date" placeholder="tu fecha de nacimiento" value="<?php echo getFormValue('birthday', $_POST) ?>">
+      <input class="appearance-none block w-full bg-white text-gray-700 border <?php echo isFieldPresent($errors, 'birthdate') ? ' border-red-500' : 'border-gray-200' ?> rounded-2xl py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" id="birthdate" name="birthdate" type="date" placeholder="tu fecha de nacimiento" value="<?php echo getFormValue('birthdate', $_POST) ?>">
       <?php 
       
-      showErrorBlock($errors, 'birthday');
+      showErrorBlock($errors, 'birthdate');
       
       ?>
     </div>
