@@ -9,21 +9,25 @@ enum PostsExceptionResponseEnum: string
     case DATA_ARRAY_EMPTY = 'Colección de datos vacía';
     case SERVER_CONNECTION_ERROR = 'Problemas con conexión, inténtelo de nuevo más tarde';
     case POSTS_MISSING = 'No hay publicaciones';
-    case POST_CREATION_FAILED = 'Publicación no fue creada';
-    case POST_ACTION_FAILED = 'Publicación con ID :postId: no fue :postAction:';
+    case POST_ACTION_FAILED = 'Publicación no fue :postAction:';
+    
+    public static function postNotCreated(): string
+    {
+        return str_replace(':postAction:', 'encontrada', self::POST_ACTION_FAILED->value);
+    }
 
-    public static function postNotFound(string $postid): string
+    public static function postNotFound(): string
     {
-        return str_replace([':postId:', ':postAction:'], [$postid, 'encontrada'], self::POST_ACTION_FAILED->value);
+        return str_replace(':postAction:', 'encontrada', self::POST_ACTION_FAILED->value);
     }
     
-    public static function postNotUpdated(string $postid): string
+    public static function postNotUpdated(): string
     {
-        return str_replace([':postId:', ':postAction:'], [$postid, 'actualizada'], self::POST_ACTION_FAILED->value);
+        return str_replace(':postAction:', 'actualizada', self::POST_ACTION_FAILED->value);
     }
     
-    public static function postNotDeleted(string $postid): string
+    public static function postNotDeleted(): string
     {
-        return str_replace([':postId:', ':postAction:'], [$postid, 'eliminada'], self::POST_ACTION_FAILED->value);
+        return str_replace(':postAction:', 'eliminada', self::POST_ACTION_FAILED->value);
     }
 }

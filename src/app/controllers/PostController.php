@@ -57,7 +57,6 @@ class PostController implements
             if ($result) {
                 $_SESSION['success'] = $result;
                 redirect('/');
-                exit();
             }
         }
         if (empty($_POST) || $this->validator->hasErrors()) {
@@ -102,7 +101,6 @@ class PostController implements
             if ($result) {
                 $_SESSION['success'] = $result;
                 redirect("/post/$id");
-                exit();
             }
         }
         if (empty($updateData) || $this->validator->hasErrors()) {
@@ -119,6 +117,5 @@ class PostController implements
             $_SESSION['success'] = $result;
         }
         redirect('/');
-        exit();
     }
 }

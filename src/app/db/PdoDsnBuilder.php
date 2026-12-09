@@ -16,35 +16,30 @@ final class PdoDsnBuilder
     public function setDriver(string $driver): self
     {
         $this->driver = trim($driver);
-        
         return $this;
     }
     
     public function setHost(string $host): self
     {
         $this->host = trim($host);
-        
         return $this;
     }
     
     public function setPort(string $port): self
     {
         $this->port = trim($port);
-        
         return $this;
     }
     
     public function setDbName(string $dbName): self
     {
         $this->dbName = mb_trim(string: $dbName, encoding: 'UTF-8');
-        
         return $this;
     }
     
     public function setSslMode(string $sslMode): self
     {
         $this->sslMode = trim($sslMode);
-        
         return $this;
     }
     

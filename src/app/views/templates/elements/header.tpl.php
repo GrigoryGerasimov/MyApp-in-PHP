@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace MyApp\Views\templates\elements;
 
+use function MyApp\Core\middleware\checkAuth;
+
+$authUser = checkAuth();
+
 $navHeader = array(
     [
         'title' => 'Acerca de nosotros',
@@ -15,18 +19,23 @@ $navHeader = array(
     ]
 );
 
-$authHeader = array(
+$authHeader = is_null($authUser) ? array(
     [
         'title' => 'Iniciar sesión',
         'path' => '/auth/login'
     ],
     [
-        'title' => 'Cerrar sesión',
-        'path' => '/auth/logout'
-    ],
-    [
         'title' => 'Crear una cuenta',
         'path' => '/auth/register'
+    ]
+) : array(
+    [
+        'title' => 'Bienvenidos, ' . $authUser['firstname'] . ' ' . $authUser['secondname'] . ' ' . $authUser['lastname'] . ' ' . $authUser['second_lastname'],
+        'path' => '/user/profile'
+    ],
+    [
+        'title' => 'Cerrar sesión',
+        'path' => '/auth/logout'
     ]
 );
 

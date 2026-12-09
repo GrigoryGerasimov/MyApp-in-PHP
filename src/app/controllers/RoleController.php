@@ -28,7 +28,7 @@ class RoleController implements
         return $this->role->findAll($this->connection);
     }
     
-    public function get($id): ?array
+    public function get(string|int $id): ?array
     {
         return $this->role->findOne($this->connection, $id);
     }

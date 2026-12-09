@@ -28,7 +28,6 @@ final class DbConnector
         if (!isset(static::$instance)) {
             static::$instance = new static($args);
         }
-        
         return static::$instance;
         
     }

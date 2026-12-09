@@ -22,7 +22,6 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         foreach($input as $key => $value) {
             $combination .= $key . ' = ' . ($quotes ? "'$value'" : "$value") . " $combinator ";
         }
-        
         return mb_trim(string: $combination, characters: " $combinator ", encoding: 'UTF-8');
     }
     
@@ -32,9 +31,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
             $this->query = '';
         }
         $input = arrToStr($input, $quotes);
-        
         $this->query .= 'SELECT ' . $input . ' FROM ' . $this->dbName;
-
         return $this;
     }
     
@@ -45,9 +42,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         }
         $input = arrToStr($input, $quotes);
         $data = arrToStr($data, $quotes);
-        
         $this->query .= 'INSERT INTO ' . $this->dbName . ' (' . $input . ') VALUES (' . $data . ')';
-        
         return $this;
     }
     
@@ -57,9 +52,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
             $this->query = '';
         }
         $combinationSet = $this->combine($input, ',', $quotes);
-        
         $this->query .= 'UPDATE ' . $this->dbName . ' SET ' . $combinationSet;
-        
         return $this;
     }
     
@@ -68,9 +61,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
             $this->query = '';
         }
-        
         $this->query .= 'DELETE FROM ' . $this->dbName;
-        
         return $this;
     }
     
@@ -79,9 +70,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
-        
         $this->condition .= ' WHERE ' . $this->combine($input, '', $quotes);
-        
         return $this;
     }
     
@@ -90,9 +79,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
-        
         $this->condition .= ' WHERE ' . $this->combine($input, 'AND', $quotes);
-        
         return $this;
     }
     
@@ -101,9 +88,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
-        
         $this->condition .= ' WHERE ' . $this->combine($input, 'OR', $quotes);
-        
         return $this;
     }
     
@@ -113,9 +98,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
             $this->condition = '';
         }
         $range = arrToStr($range);
-        
         $this->condition .= ' WHERE ' . $input . ' IN (' . $range . ')';
-        
         return $this;
     }
     
@@ -124,9 +107,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
-        
         $this->condition .= ' WHERE ' . $input . ' BETWEEN ' . $rangeStart . ' AND ' . $rangeEnd;
-        
         return $this;
     }
     
@@ -135,9 +116,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
-        
         $this->condition .= ' GROUP BY ' . $input;
-        
         return $this;
     }
     
@@ -146,9 +125,7 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
             $this->condition = '';
         }
-        
         $this->condition .= ' ORDER BY ' . $input . ' ' . $flag->value;
-        
         return $this;
     }
     
@@ -157,7 +134,6 @@ class DbQueryBuilder implements DbQueryBuilderInterface
         $sqlQuery = $this->query . $this->condition;
         $this->query = '';
         $this->condition = '';
-        
         return trim($sqlQuery);
     }
 }

@@ -41,7 +41,6 @@ class Post
         if ($actionType === 'update') {
             array_push($formValues, $postId);
         }
-
         return [$queryFields, $formValues];
     }
     
@@ -60,7 +59,7 @@ class Post
             if ($stmt->execute()) {
                 return true;
             } else {
-                throw new GenericServerException(PostsExceptionResponseEnum::POST_CREATION_FAILED->value);
+                throw new GenericServerException(PostsExceptionResponseEnum::postNotCreated());
             }
         } else {
             throw new EmptyDataArrayException(PostsExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
@@ -90,7 +89,7 @@ class Post
             if ($result) {
                 return $result;
             } else {
-                throw new DataNotFoundException(PostsExceptionResponseEnum::postNotFound($postId));
+                throw new DataNotFoundException(PostsExceptionResponseEnum::postNotFound());
             }
         } else {
             throw new GenericServerException(PostsExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
@@ -112,7 +111,7 @@ class Post
             if ($stmt->execute()) {
                 return $postId;
             } else {
-                throw new GenericServerException(PostsExceptionResponseEnum::postNotUpdated($postId));
+                throw new GenericServerException(PostsExceptionResponseEnum::postNotUpdated());
             }
         } else {
             throw new EmptyDataArrayException(PostsExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
@@ -128,7 +127,7 @@ class Post
             if ($stmt->execute()) {
                 return $postId;
             } else {
-                throw new GenericServerException(PostsExceptionResponseEnum::postNotDeleted($postId));
+                throw new GenericServerException(PostsExceptionResponseEnum::postNotDeleted());
             }
         }
     }

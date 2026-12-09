@@ -10,6 +10,7 @@ use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\UsersExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
+use function MyApp\Core\utils\logg;
 
 class User
 {
@@ -47,11 +48,10 @@ class User
         if ($actionType === 'update') {
             array_push($formValues, $userId);
         }
-        
         return [$queryFields, $formValues];
     }
     
-    public function store(\PDO $connection, array $usersCollection): bool
+    public function store(\PDO $connection, array $usersCollection): string
     {
         if (!empty($usersCollection)) {
             list($queryFields, $formValues) = $this->prepareQueryParams('store', ['usersCollection' => $usersCollection]);
@@ -64,9 +64,9 @@ class User
             }
             
             if ($stmt->execute()) {
-                return true;
+                return $usersCollection['username'];
             } else {
-                throw new GenericServerException(UsersExceptionResponseEnum::USER_CREATION_FAILED->value);
+                throw new GenericServerException(UsersExceptionResponseEnum::userNotCreated());
             }
         } else {
             throw new EmptyDataArrayException(UsersExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
@@ -87,16 +87,16 @@ class User
         }
     }
     
-    public function findOne(\PDO $connection, string $userId): array
+    public function findOne(\PDO $connection, string $userName): array
     {
-        $stmt = $connection->prepare($this->dbQueryBuilder->select('*')->where(['id'=>'?'])->buildQuery());
-        $stmt->bindParam(1, $userId, \PDO::PARAM_STR);
+        $stmt = $connection->prepare($this->dbQueryBuilder->select('*')->where(['username'=>'?'])->buildQuery());
+        $stmt->bindParam(1, $userName, \PDO::PARAM_STR);
         if ($stmt->execute()) {
             $result = $stmt->fetch(\PDO::FETCH_ASSOC);
             if ($result) {
                 return $result;
             } else {
-                throw new DataNotFoundException(UsersExceptionResponseEnum::userNotFound($userId));
+                throw new DataNotFoundException(UsersExceptionResponseEnum::userNotFound());
             }
         } else {
             throw new GenericServerException(UsersExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
@@ -118,7 +118,7 @@ class User
             if ($stmt->execute()) {
                 return $userId;
             } else {
-                throw new GenericServerException(UsersExceptionResponseEnum::userNotUpdated($userId));
+                throw new GenericServerException(UsersExceptionResponseEnum::userNotUpdated());
             }
         } else {
             throw new EmptyDataArrayException(UsersExceptionResponseEnum::DATA_ARRAY_EMPTY->value, 400);
@@ -134,7 +134,7 @@ class User
             if ($stmt->execute()) {
                 return $userId;
             } else {
-                throw new GenericServerException(UsersExceptionResponseEnum::userNotDeleted($userId));
+                throw new GenericServerException(UsersExceptionResponseEnum::userNotDeleted());
             }
         }
     }
