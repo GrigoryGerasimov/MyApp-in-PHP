@@ -6,5 +6,5 @@ namespace MyApp\Core\middleware;
 
 function checkAuth(): ?array
 {
-    return array_key_exists('signedInUser', $_SESSION) ? $_SESSION['signedInUser'] : null;
+    return session_status() === PHP_SESSION_ACTIVE && array_key_exists('signedInUser', $_SESSION) ? $_SESSION['signedInUser'] : null;
 }

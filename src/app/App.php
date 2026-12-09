@@ -14,7 +14,7 @@ class App
     public static function resolve(): ServiceContainer
     {
         if (!isset(static::$container)) {
-            throw new ServiceContainerNotFoundException('Contenedor del servicio no existe');
+            throw new ServiceContainerNotFoundException();
         }
         return static::$container;
     }

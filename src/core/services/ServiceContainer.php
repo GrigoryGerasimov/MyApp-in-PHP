@@ -15,7 +15,7 @@ class ServiceContainer
     public static function getService(string $serviceProviderClassName): mixed
     {
         if (!isFieldPresent(static::$services, $serviceProviderClassName)) {
-            throw new ServiceProviderNotFoundException('Proveedor del servicio no existe');
+            throw new ServiceProviderNotFoundException();
         }
         return call_user_func(static::$services[$serviceProviderClassName]);
     }

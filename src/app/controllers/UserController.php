@@ -9,7 +9,6 @@ use MyApp\Controllers\interfaces\ControllerInterface;
 use MyApp\Controllers\interfaces\StorableInterface;
 use MyApp\Core\validation\Validator;
 
-use function MyApp\Core\utils\logg;
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
 
@@ -38,9 +37,9 @@ class UserController implements
         if (!empty($_POST) && !$this->validator->hasErrors()) {
             $result = $this->user->store($this->connection, $_POST);
             if ($result) {
-                $_SESSION['success'] = $result;
+                $newUser = $this->user->findOne($this->connection, $result);
+                $_SESSION['signedInUser'] = $_SESSION['success'] = $newUser;
                 redirect('/');
-                exit();
             }
         }
         if (empty($_POST) || $this->validator->hasErrors()) {

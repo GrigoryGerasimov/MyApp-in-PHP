@@ -5,19 +5,20 @@ declare(strict_types=1);
 namespace MyApp\Http;
 
 use MyApp\Http\enums\HttpMethodsEnum;
-use MyApp\Core\exceptions\IdNotFoundException;
+use MyApp\Core\exceptions\PageNotFoundException;
 use MyApp\Controllers\interfaces\ControllerInterface;
-
-use function MyApp\Core\utils\redirect;
-use function MyApp\Core\middleware\checkAuth;
-use function MyApp\Core\utils\logg;
-use MyApp\Core\exceptions\UserNotFoundException;
+use MyApp\Core\middleware\traits\GuardTrait;
+use MyApp\Core\middleware\traits\ProtectTrait;
 
 class Router extends AbstractRouter
 {    
+    use GuardTrait, ProtectTrait;
+    
+    private static array $routes = [];
+    
     protected static function matchRoutes(string $requestUri): bool
     {
-        return $requestUri === self::parseRequestUri();
+        return $requestUri === static::parseRequestUri();
     }
     
     protected static function parseRequestUri(): string
@@ -32,16 +33,21 @@ class Router extends AbstractRouter
         return preg_match('#(\d+)#', $requestUri, $matches) ? $matches[1] : null;
     }
     
-    protected static function normalizeId(string $requestUri, string $id)
+    protected static function normalizeId(string $requestUri, ?string $id)
     {
-        $pattern = '#\{[a-zA-Z_][a-zA-Z0-9_]*\}#D';
+        $pattern = '#{[a-zA-Z_][a-zA-Z0-9_]*\}#D';
         return preg_match($pattern, $requestUri) === 1 ? preg_replace($pattern, $id, $requestUri) : $requestUri;
+    }
+    
+    protected static function getHttpRequestMethod(): HttpMethodsEnum
+    {
+        $serverRequestMethod = array_key_exists('REQUEST_METHOD', $_SERVER) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+        return HttpMethodsEnum::getHttpRequestMethod($serverRequestMethod);
     }
     
     protected static function matchRequestMethods(): array
     {
-        $serverRequestMethod = array_key_exists('REQUEST_METHOD', $_SERVER) ? $_SERVER['REQUEST_METHOD'] : 'GET';
-        $httpRequestMethod = HttpMethodsEnum::getHttpRequestMethod($serverRequestMethod);
+        $httpRequestMethod = static::getHttpRequestMethod();
         return array(
             'GET' => $httpRequestMethod === HttpMethodsEnum::GET,
             'POST' => $httpRequestMethod === HttpMethodsEnum::POST,
@@ -50,60 +56,89 @@ class Router extends AbstractRouter
         );
     }
     
-    public static function guard(ControllerInterface $roleController, array $userRoles): static
-    {
-        if (is_null(checkAuth())) {
-            throw new UserNotFoundException('Usuario no existe');
-        }
-        $roleTitle = $roleController->get(checkAuth()['role'])['title'];
-        foreach($userRoles as $userRole) {
-            logg($userRole, true);
-            if ($roleTitle !== $userRole) {
-                $_SESSION['failure'] = 'Desafortunadamente no estás autorizad@ para acceder a esta sección';
-                redirect('/');
-                exit;
-            }
-        }
-        return new static();
-    }
-    
-    public static function get(string $requestUri, callable $controllerMethod): static
+    protected static function getMatchedRoutes(string $requestUri)
     {
         $id = self::parseId(self::parseRequestUri());
         $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : self::matchRoutes($requestUri);
-        if($routesMatched && self::matchRequestMethods()['GET']) {
-            call_user_func($controllerMethod, $id ?? null);
-        }
-        return new static();
+        return [$id, $routesMatched];
     }
     
-    public static function post(string $requestUri, callable $controllerMethod): static
+    protected static function catalogize(string $routeId, string $requestUri, bool $routesMatched, array $requestMethods, callable $controllerMethod, ?string $id = null): void
+    {
+        static::$routes[$routeId] = array(
+            'requestUri' => $requestUri,
+            'routesMatched' => $routesMatched,
+            'requestMethods' => $requestMethods,
+            'controllerMethod' => $controllerMethod,
+            'id' => $id
+        );
+    }
+    
+    public static function only(ControllerInterface $controller, array $userRoles): void
+    {
+        if (static::$routes[array_key_last(static::$routes)]['routesMatched']) {
+            static::guard($controller, $userRoles);
+        } else {
+            static::dispatch();
+        }
+    }
+    
+    public static function never(ControllerInterface $controller, array $userRoles): void
+    {
+        if (static::$routes[array_key_last(static::$routes)]['routesMatched']) {
+            static::protect($controller, $userRoles);
+        } else {
+            static::dispatch();
+        }
+    }
+    
+    public static function get(string $requestUri, callable $controllerMethod): string
+    {
+        list($id, $routesMatched) = static::getMatchedRoutes($requestUri);
+        $routeId = $requestUri . '-' . HttpMethodsEnum::GET->value;
+        static::catalogize($routeId, $requestUri, $routesMatched, [HttpMethodsEnum::GET], $controllerMethod, $id);
+        return static::class;
+    }
+    
+    public static function post(string $requestUri, callable $controllerMethod): string
     {
         $routesMatched = self::matchRoutes($requestUri);
-        if($routesMatched && self::matchRequestMethods()['POST']) {
-            call_user_func($controllerMethod);
-        }
-        return new static();
+        $routeId = $requestUri . '-' . HttpMethodsEnum::POST->value;
+        static::catalogize($routeId, $requestUri, $routesMatched, [HttpMethodsEnum::POST], $controllerMethod);
+        return static::class;
     }
     
-    public static function patch(string $requestUri, callable $controllerMethod): static
+    public static function patch(string $requestUri, callable $controllerMethod): string
     {
-        $id = self::parseId(self::parseRequestUri());
-        $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : throw new IdNotFoundException('Identificador no existe');
-        if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['PATCH'])) {
-            call_user_func($controllerMethod, $id);
-        }
-        return new static();
+        list($id, $routesMatched) = static::getMatchedRoutes($requestUri);
+        $routeId = $requestUri . '-' . HttpMethodsEnum::PATCH->value;
+        static::catalogize($routeId, $requestUri, $routesMatched, [HttpMethodsEnum::POST, HttpMethodsEnum::PATCH], $controllerMethod, $id);
+        return static::class;
     }
     
-    public static function delete(string $requestUri, callable $controllerMethod): static
+    public static function delete(string $requestUri, callable $controllerMethod): string
     {
-        logg($_SERVER['REQUEST_URI']);
-        $id = self::parseId(self::parseRequestUri());
-        $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : throw new IdNotFoundException('Identificador no existe');
-        if($routesMatched && (self::matchRequestMethods()['POST'] || self::matchRequestMethods()['DELETE'])) {
-            call_user_func($controllerMethod, $id);
+        list($id, $routesMatched) = static::getMatchedRoutes($requestUri);
+        $routeId = $requestUri . '-' . HttpMethodsEnum::DELETE->value;
+        static::catalogize($routeId, $requestUri, $routesMatched, [HttpMethodsEnum::POST, HttpMethodsEnum::DELETE], $controllerMethod, $id);
+        return static::class;
+    }
+    
+    public static function dispatch()
+    {
+        foreach(static::$routes as $route) {
+            if ($route['routesMatched'] && in_array(static::getHttpRequestMethod(), $route['requestMethods'])) {
+                call_user_func($route['controllerMethod'], $route['id']);
+            }
         }
-        return new static();
+    }
+    
+    public static function error()
+    {
+        foreach(array_keys(static::$routes) as $routePath) {
+            if (!str_contains($routePath, static::parseRequestUri())) {
+                throw new PageNotFoundException();
+            }
+        }
     }
 }

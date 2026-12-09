@@ -9,21 +9,25 @@ enum UsersExceptionResponseEnum: string
     case DATA_ARRAY_EMPTY = 'Colección de datos vacía';
     case SERVER_CONNECTION_ERROR = 'Problemas con conexión, inténtelo de nuevo más tarde';
     case USERS_MISSING = 'No hay usuarios';
-    case USER_CREATION_FAILED = 'Usuario no fue creado';
-    case USER_ACTION_FAILED = 'Usuario con ID :userId: no fue :userAction:';
+    case USER_ACTION_FAILED = 'Usuario no fue :userAction:';
     
-    public static function userNotFound(string $userid): string
+    public static function userNotCreated(): string
     {
-        return str_replace([':userId:', ':userAction:'], [$userid, 'encontrado'], self::USER_ACTION_FAILED->value);
+        return str_replace(':userAction:', 'creado', self::USER_ACTION_FAILED->value);
     }
     
-    public static function userNotUpdated(string $userid): string
+    public static function userNotFound(): string
     {
-        return str_replace([':userId:', ':userAction:'], [$userid, 'actualizado'], self::USER_ACTION_FAILED->value);
+        return str_replace(':userAction:', 'encontrado', self::USER_ACTION_FAILED->value);
     }
     
-    public static function userNotDeleted(string $userid): string
+    public static function userNotUpdated(): string
     {
-        return str_replace([':userId:', ':userAction:'], [$userid, 'eliminado'], self::USER_ACTION_FAILED->value);
+        return str_replace(':userAction:', 'actualizado', self::USER_ACTION_FAILED->value);
+    }
+    
+    public static function userNotDeleted(): string
+    {
+        return str_replace(':userAction:', 'eliminado', self::USER_ACTION_FAILED->value);
     }
 }

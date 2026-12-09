@@ -21,7 +21,7 @@ function renderView(string $view, int|string $code, array $params = []): string|
     if (!headers_sent()) {
         header('Content-Type: text/html; charset=UTF-8');
     } else {
-        throw new HeadersSentException('Headers already sent', 500);
+        throw new HeadersSentException();
     }
     header('Content-type: text/html, charset=UTF-8');
     ob_end_flush();

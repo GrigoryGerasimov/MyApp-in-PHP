@@ -47,7 +47,7 @@ class Validator
                     $this->checkErrors($dataValue, $dataKey, $this->rules[$dataKey]);
                 }
             }
-        } else throw new DataNotFoundException('No hay datos para validar');
+        } else throw new DataNotFoundException('no hay datos para validar');
         
     }
     

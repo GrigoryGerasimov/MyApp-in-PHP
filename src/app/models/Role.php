@@ -46,7 +46,7 @@ class Role
             if ($result) {
                 return $result;
             } else {
-                throw new DataNotFoundException(RolesExceptionResponseEnum::roleNotFound($userRoleId));
+                throw new DataNotFoundException(RolesExceptionResponseEnum::roleNotFound());
             }
         } else {
             throw new GenericServerException(RolesExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyApp\Http\enums;
 
 use MyApp\Core\exceptions\HttpMethodNotAllowedException;
-use function MyApp\Core\utils\logg;
 
 enum HttpMethodsEnum: string
 {
@@ -20,7 +19,6 @@ enum HttpMethodsEnum: string
     public static function getHttpRequestMethod(string $serverRequestMethod): self
     {
         $serverRequestMethod = !empty($serverRequestMethod) ? strtoupper($serverRequestMethod) : 'GET';
-
         return match($serverRequestMethod) {
             self::GET->value => self::GET,
             self::POST->value => self::POST,

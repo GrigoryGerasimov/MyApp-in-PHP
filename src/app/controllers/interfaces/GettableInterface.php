@@ -6,5 +6,5 @@ namespace MyApp\Controllers\interfaces;
 
 interface GettableInterface
 {
-    public function get($id): ?array;
+    public function get(string|int $id): ?array;
 }
