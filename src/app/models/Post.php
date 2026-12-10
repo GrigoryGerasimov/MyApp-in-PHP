@@ -9,11 +9,24 @@ use MyApp\Core\exceptions\EmptyDataArrayException;
 use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\PostsExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
-use MyApp\Db\enums\SortOrderEnum;
 use MyApp\App\models\interfaces\ModelInterface;
-use function MyApp\Core\utils\logg;
+use MyApp\App\models\interfaces\AllFindableInterface;
+use MyApp\App\models\interfaces\StorableInterface;
+use MyApp\App\models\interfaces\CountableInterface;
+use MyApp\App\models\interfaces\OffsettableInterface;
+use MyApp\App\models\interfaces\OneFindableInterface;
+use MyApp\App\models\interfaces\UpdatableInterface;
+use MyApp\App\models\interfaces\DeletableInterface;
 
-class Post implements ModelInterface
+class Post implements 
+    AllFindableInterface,
+    CountableInterface,
+    DeletableInterface,
+    ModelInterface,
+    OffsettableInterface,
+    OneFindableInterface,
+    StorableInterface,
+    UpdatableInterface
 {
     private DbQueryBuilder $dbQueryBuilder;
     private array $formFields;
@@ -46,7 +59,7 @@ class Post implements ModelInterface
         return [$queryFields, $formValues];
     }
     
-    public function store(\PDO $connection, array $postsCollection): bool
+    public function store(\PDO $connection, array $postsCollection): string
     {
         if (!empty($postsCollection)) {
             list($queryFields, $formValues) = $this->prepareQueryParams('store', ['postsCollection' => $postsCollection]);
@@ -59,7 +72,7 @@ class Post implements ModelInterface
             }
             
             if ($stmt->execute()) {
-                return true;
+                return $postsCollection['id'];
             } else {
                 throw new GenericServerException(PostsExceptionResponseEnum::postNotCreated());
             }

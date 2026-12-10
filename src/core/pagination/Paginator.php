@@ -6,21 +6,20 @@ namespace MyApp\Core\pagination;
 
 use MyApp\Http\traits\UriTrait;
 use MyApp\App\models\interfaces\ModelInterface;
-
-use function MyApp\Core\utils\logg;
+use MyApp\App\models\interfaces\CountableInterface;
 
 class Paginator
 {
     use UriTrait;
     
     private static self $instance;
-    private static ModelInterface $model;
+    private static ModelInterface&CountableInterface $model;
     private static \PDO $connection;
     private static int $totalItemsCount;
     private static int $totalPagesCount;
     private const ITEMS_PER_PAGE = 4;
     
-    public function __construct(ModelInterface $model, \PDO $connection)
+    public function __construct(ModelInterface&CountableInterface $model, \PDO $connection)
     {
         static::$model = $model;
         static::$connection = $connection;
@@ -28,7 +27,7 @@ class Paginator
         static::$totalPagesCount = static::getTotalPagesCount();
     }
     
-    public static function init(ModelInterface $model, \PDO $connection): static
+    public static function init(ModelInterface&CountableInterface $model, \PDO $connection): static
     {
         if (!isset(static::$instance)) {
             return new static($model, $connection);
