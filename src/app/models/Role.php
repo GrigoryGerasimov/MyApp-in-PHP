@@ -10,8 +10,13 @@ use MyApp\Core\exceptions\enums\RolesExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
 use MyApp\App\models\interfaces\ModelInterface;
+use MyApp\App\models\interfaces\AllFindableInterface;
+use MyApp\App\models\interfaces\OneFindableInterface;
 
-class Role implements ModelInterface
+class Role implements 
+    AllFindableInterface, 
+    ModelInterface, 
+    OneFindableInterface
 {
     private DbQueryBuilder $dbQueryBuilder;
     private array $formFields;

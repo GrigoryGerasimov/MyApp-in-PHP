@@ -11,8 +11,19 @@ use MyApp\Core\exceptions\enums\UsersExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
 use MyApp\App\models\interfaces\ModelInterface;
+use MyApp\App\models\interfaces\StorableInterface;
+use MyApp\App\models\interfaces\AllFindableInterface;
+use MyApp\App\models\interfaces\OneFindableInterface;
+use MyApp\App\models\interfaces\UpdatableInterface;
+use MyApp\App\models\interfaces\DeletableInterface;
 
-class User implements ModelInterface
+class User implements 
+    AllFindableInterface, 
+    DeletableInterface,
+    ModelInterface, 
+    OneFindableInterface, 
+    StorableInterface,
+    UpdatableInterface
 {
     private DbQueryBuilder $dbQueryBuilder;
     private array $formFields;
