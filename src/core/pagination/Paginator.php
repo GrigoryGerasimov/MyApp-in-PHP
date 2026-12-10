@@ -64,6 +64,16 @@ class Paginator
         return $currentPage < 1 ? 1 : ($currentPage > static::$totalPagesCount ? static::$totalPagesCount : $currentPage);
     }
     
+    public static function isFirstPage(): bool
+    {
+        return static::getCurrentPage() === 1;
+    }
+    
+    public static function isLastPage(): bool
+    {
+        return static::getCurrentPage() === static::$totalPagesCount;
+    }
+    
     public static function getBackwardScrolling(): int
     {
         return (static::getCurrentPage() - 1) > 0 ? (static::getCurrentPage() - 1) : 1;

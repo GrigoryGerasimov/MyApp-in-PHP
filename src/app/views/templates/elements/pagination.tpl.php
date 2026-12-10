@@ -11,7 +11,7 @@ use MyApp\Core\pagination\Paginator;
 <nav aria-label="Page navigation">
   <ul class="flex justify-center -space-x-px text-sm">
     <li>
-      <a href="<?php echo '?page=' . Paginator::getBackwardScrolling() ?>" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-gray-600 hover:text-white hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-s-base text-sm w-9 h-9 focus:outline-none">
+      <a href="<?php echo '?page=' . Paginator::getBackwardScrolling() ?>" class="flex items-center <?php echo Paginator::isFirstPage() ? 'hidden' : '' ?> justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-gray-600 hover:text-white hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-s-base text-sm w-9 h-9 focus:outline-none">
         <span class="sr-only">Previous</span>
         <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
       </a>
@@ -32,7 +32,7 @@ use MyApp\Core\pagination\Paginator;
     
     ?>
     <li>
-      <a href="<?php echo '?page=' . Paginator::getForwardScrolling() ?>" class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-gray-600 hover:text-white hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-e-base text-sm w-9 h-9 focus:outline-none">
+      <a href="<?php echo '?page=' . Paginator::getForwardScrolling() ?>" class="flex items-center <?php echo Paginator::isLastPage() ? 'hidden' : '' ?> justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-gray-600 hover:text-white hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-e-base text-sm w-9 h-9 focus:outline-none">
         <span class="sr-only">Next</span>
         <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
       </a>
