@@ -14,16 +14,21 @@ use MyApp\Controllers\interfaces\IndexableInterface;
 use MyApp\Controllers\interfaces\ShowableInterface;
 use MyApp\Controllers\interfaces\StorableInterface;
 use MyApp\Controllers\interfaces\UpdatableInterface;
+use MyApp\Controllers\interfaces\CountableInterface;
+use MyApp\Controllers\interfaces\OffsetGettableInterface;
 
+use MyApp\Core\pagination\Paginator;
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
 
 class PostController implements
     ControllerInterface,
+    CountableInterface,
     CreatableInterface,
     DestroyableInterface,
     EditableInterface,
     IndexableInterface,
+    OffsetGettableInterface,
     ShowableInterface,
     StorableInterface,
     UpdatableInterface
@@ -68,7 +73,7 @@ class PostController implements
     
     public function index(): void
     {
-        $posts = $this->post->findAll($this->connection);
+        $posts = $this->getOffset(Paginator::getItemsPerPage(), Paginator::getCurrentPageStart());
         echo renderView('index.tpl.php', 200, ['posts' => $posts]);
         exit();
     }
@@ -78,6 +83,16 @@ class PostController implements
         $post = $this->post->findOne($this->connection, $id);
         echo renderView('postInfo.tpl.php', 200, ['post' => $post]);
         exit();
+    }
+    
+    public function count(): array
+    {
+        return $this->post->count($this->connection);
+    }
+    
+    public function getOffset(string|int $limit, string|int $offset): array
+    {
+        return $this->post->offset($this->connection, $limit, $offset);
     }
     
     public function edit(string $id): void

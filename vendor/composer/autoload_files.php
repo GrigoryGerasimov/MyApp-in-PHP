@@ -8,6 +8,7 @@ $baseDir = dirname($vendorDir);
 return array(
     'c1be4d8c99c78f3c98e9fd249f1a5180' => $baseDir . '/src/public/bootstrap.php',
     'd58e7d49618b682f3929c18de4268c3e' => $baseDir . '/src/config/getDbConfig.php',
+    '41ea4276cf2495605153eee2c6484708' => $baseDir . '/src/app/controllers/getControllers.php',
     '34d291eeebec5f3d7860f2ce04135ea2' => $baseDir . '/src/app/http/routes.php',
     '6d15f1b11369484c8baf960582286ae9' => $baseDir . '/src/core/middleware/checkAuth.php',
     'a0051687252d71fc3cad39f509b66d6e' => $baseDir . '/src/core/utils/logg.php',

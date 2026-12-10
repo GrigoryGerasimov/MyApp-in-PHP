@@ -9,22 +9,17 @@ use MyApp\Core\exceptions\PageNotFoundException;
 use MyApp\Controllers\interfaces\ControllerInterface;
 use MyApp\Core\middleware\traits\GuardTrait;
 use MyApp\Core\middleware\traits\ProtectTrait;
+use MyApp\Http\traits\UriTrait;
 
 class Router extends AbstractRouter
 {    
-    use GuardTrait, ProtectTrait;
+    use UriTrait, GuardTrait, ProtectTrait;
     
     private static array $routes = [];
     
     protected static function matchRoutes(string $requestUri): bool
     {
-        return $requestUri === static::parseRequestUri();
-    }
-    
-    protected static function parseRequestUri(): string
-    {
-        $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-        return mb_trim(string: $path, characters: '/', encoding: 'UTF-8');
+        return $requestUri === static::parseRequestUri(PHP_URL_PATH);
     }
     
     protected static function parseId(string $requestUri): ?string
@@ -58,7 +53,7 @@ class Router extends AbstractRouter
     
     protected static function getMatchedRoutes(string $requestUri)
     {
-        $id = self::parseId(self::parseRequestUri());
+        $id = self::parseId(self::parseRequestUri(PHP_URL_PATH));
         $routesMatched = !is_null($id) ? self::matchRoutes(self::normalizeId($requestUri, $id)) : self::matchRoutes($requestUri);
         return [$id, $routesMatched];
     }
@@ -136,7 +131,7 @@ class Router extends AbstractRouter
     public static function error()
     {
         foreach(array_keys(static::$routes) as $routePath) {
-            if (!str_contains($routePath, static::parseRequestUri())) {
+            if (!str_contains($routePath, static::parseRequestUri(PHP_URL_PATH))) {
                 throw new PageNotFoundException();
             }
         }

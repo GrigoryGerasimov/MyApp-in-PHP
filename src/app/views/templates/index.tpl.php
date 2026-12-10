@@ -61,6 +61,16 @@ if (isset($posts) && !empty($posts)) {
 
 </div>
 
+<div>
+
+<?php 
+
+include TPL . 'elements/pagination.tpl.php';
+
+?>
+
+</div>
+
 </main>
 
 <footer>

@@ -9,7 +9,7 @@ use MyApp\Core\exceptions\GenericServerException;
 final class DbConnector
 {
     private static \PDO $connection;
-    private static $instance;
+    private static self $instance;
     
     private function __construct(array $data)
     {

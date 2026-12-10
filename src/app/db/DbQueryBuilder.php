@@ -27,19 +27,20 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function select(array|string $input, bool $quotes = false): self
     {
-        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
-            $this->query = '';
-        }
         $input = arrToStr($input, $quotes);
         $this->query .= 'SELECT ' . $input . ' FROM ' . $this->dbName;
         return $this;
     }
     
+    public function count(array|string $input, bool $quotes = false): self
+    {
+        $input = arrToStr($input, $quotes);
+        $this->query .= 'SELECT COUNT(' . $input . ') FROM ' . $this->dbName;
+        return $this;
+    }
+    
     public function insert(array|string $input, array|string $data, bool $quotes = false): self
     {
-        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
-            $this->query = '';
-        }
         $input = arrToStr($input, $quotes);
         $data = arrToStr($data, $quotes);
         $this->query .= 'INSERT INTO ' . $this->dbName . ' (' . $input . ') VALUES (' . $data . ')';
@@ -48,9 +49,6 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function update(array $input, bool $quotes = false): self
     {
-        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
-            $this->query = '';
-        }
         $combinationSet = $this->combine($input, ',', $quotes);
         $this->query .= 'UPDATE ' . $this->dbName . ' SET ' . $combinationSet;
         return $this;
@@ -58,74 +56,62 @@ class DbQueryBuilder implements DbQueryBuilderInterface
     
     public function delete(): self
     {
-        if (mb_strlen(string: $this->query, encoding: 'UTF-8') > 0) {
-            $this->query = '';
-        }
         $this->query .= 'DELETE FROM ' . $this->dbName;
         return $this;
     }
     
     public function where(array $input, bool $quotes = false): self
     {
-        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
-            $this->condition = '';
-        }
         $this->condition .= ' WHERE ' . $this->combine($input, '', $quotes);
         return $this;
     }
     
     public function whereAnd(array $input, bool $quotes = false): self
     {
-        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
-            $this->condition = '';
-        }
         $this->condition .= ' WHERE ' . $this->combine($input, 'AND', $quotes);
         return $this;
     }
     
     public function whereOr(array $input, bool $quotes = false): self
     {
-        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
-            $this->condition = '';
-        }
         $this->condition .= ' WHERE ' . $this->combine($input, 'OR', $quotes);
         return $this;
     }
     
     public function whereIn(string $input, array $range): self
     {
-        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
-            $this->condition = '';
-        }
         $range = arrToStr($range);
         $this->condition .= ' WHERE ' . $input . ' IN (' . $range . ')';
         return $this;
     }
     
-    public function whereBetween(string $input, mixed $rangeStart, mixed $rangeEnd): self
+    public function whereBetween(string $input, string|int $rangeStart, string|int $rangeEnd): self
     {
-        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
-            $this->condition = '';
-        }
         $this->condition .= ' WHERE ' . $input . ' BETWEEN ' . $rangeStart . ' AND ' . $rangeEnd;
         return $this;
     }
     
     public function groupBy(string $input): self
     {
-        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
-            $this->condition = '';
-        }
         $this->condition .= ' GROUP BY ' . $input;
         return $this;
     }
     
     public function orderBy(string $input, SortOrderEnum $flag = SortOrderEnum::DESC): self
     {
-        if (mb_strlen(string: $this->condition, encoding: 'UTF-8') > 0) {
-            $this->condition = '';
-        }
         $this->condition .= ' ORDER BY ' . $input . ' ' . $flag->value;
+        return $this;
+    }
+    
+    public function limit(string|int $limit): self
+    {
+        $this->condition .= ' LIMIT ' . $limit;
+        return $this;
+    }
+    
+    public function offset(string|int $offset): self
+    {
+        $this->condition .= ' OFFSET ' . $offset;
         return $this;
     }
     

@@ -10,8 +10,10 @@ use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\PostsExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
+use MyApp\App\models\interfaces\ModelInterface;
+use function MyApp\Core\utils\logg;
 
-class Post
+class Post implements ModelInterface
 {
     private DbQueryBuilder $dbQueryBuilder;
     private array $formFields;
@@ -68,9 +70,37 @@ class Post
     
     public function findAll(\PDO $connection): array
     {
-        $stmt = $connection->prepare($this->dbQueryBuilder->select('*')->orderBy('created_at', SortOrderEnum::DESC)->buildQuery());
+        $stmt = $connection->prepare($this->dbQueryBuilder->select('*')->orderBy('created_at')->buildQuery());
         if ($stmt->execute()) {
             $result = $stmt->fetchAll();
+            if (!$result) {
+                throw new DataNotFoundException(PostsExceptionResponseEnum::POSTS_MISSING->value);
+            }
+            return $result;
+        } else {
+            throw new GenericServerException(PostsExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
+        }
+    }
+    
+    public function count(\PDO $connection): array
+    {
+        $stmt = $connection->prepare($this->dbQueryBuilder->count('*')->buildQuery());
+        if ($stmt->execute()) {
+            $result = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if (!$result) {
+                throw new DataNotFoundException(PostsExceptionResponseEnum::POSTS_MISSING->value);
+            }
+            return $result;
+        } else {
+            throw new GenericServerException(PostsExceptionResponseEnum::SERVER_CONNECTION_ERROR->value);
+        }
+    }
+    
+    public function offset(\PDO $connection, string|int $limit, string|int $offset): array
+    {
+        $stmt = $connection->prepare($this->dbQueryBuilder->select('*')->orderBy('created_at')->limit($limit)->offset($offset)->buildQuery());
+        if ($stmt->execute()) {
+            $result = $stmt->fetchAll(\PDO::FETCH_ASSOC);
             if (!$result) {
                 throw new DataNotFoundException(PostsExceptionResponseEnum::POSTS_MISSING->value);
             }
