@@ -4,41 +4,13 @@ declare(strict_types=1);
 
 namespace MyApp\Http;
 
-use MyApp\App\models\Post;
-use MyApp\App\models\Role;
-use MyApp\Controllers\PostController;
-use MyApp\Controllers\AboutController;
-use MyApp\Controllers\RoleController;
-use MyApp\Core\validation\Validator;
-use MyApp\Db\DbQueryBuilder;
-use MyApp\App\App;
-use MyApp\Core\services\DbServiceProvider;
-use MyApp\Controllers\AuthController;
-use MyApp\Controllers\UserController;
-use MyApp\App\models\User;
-
 use function MyApp\Config\getDbConfig;
 use function MyApp\Core\validation\getValidationRules;
+use function MyApp\Controllers\getControllers;
 
 function getRoutes(): void
 {
-    $connection = App::make(DbServiceProvider::class);
-    
-    $post = new Post(new DbQueryBuilder(dbName: 'posts'));
-    $postsValidationRules = getValidationRules()['posts'];
-    $postsValidator = new Validator($postsValidationRules, $post->fillable);
-    $postController = new PostController($connection, $post, $postsValidator);
-    
-    $user = new User(new DbQueryBuilder(dbName: 'users'));
-    $usersValidationRules = getValidationRules()['users'];
-    $usersValidator = new Validator($usersValidationRules, $user->fillable);
-    $userController = new UserController($connection, $user, $usersValidator);
-    
-    $role = new Role(new DbQueryBuilder(dbName: 'roles'));
-    $roleController = new RoleController($connection, $role);
-    
-    $aboutController = new AboutController($connection);
-    $authController = new AuthController($connection, $user, $usersValidator);
+    extract(getControllers(), EXTR_SKIP);
     
     Router::get('', [$postController, 'index']);
     

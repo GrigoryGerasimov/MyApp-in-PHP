@@ -10,9 +10,9 @@ use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\UsersExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
-use function MyApp\Core\utils\logg;
+use MyApp\App\models\interfaces\ModelInterface;
 
-class User
+class User implements ModelInterface
 {
     private DbQueryBuilder $dbQueryBuilder;
     private array $formFields;

@@ -14,6 +14,7 @@
 		"files": [
 			"src/public/bootstrap.php",
 			"src/config/getDbConfig.php",
+			"src/app/controllers/getControllers.php",
 			"src/app/http/routes.php",
 			"src/core/middleware/checkAuth.php",
 			"src/core/utils/logg.php",

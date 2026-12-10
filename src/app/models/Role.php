@@ -9,8 +9,9 @@ use MyApp\Core\exceptions\GenericServerException;
 use MyApp\Core\exceptions\enums\RolesExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 use MyApp\Db\enums\SortOrderEnum;
+use MyApp\App\models\interfaces\ModelInterface;
 
-class Role
+class Role implements ModelInterface
 {
     private DbQueryBuilder $dbQueryBuilder;
     private array $formFields;
