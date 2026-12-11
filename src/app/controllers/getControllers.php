@@ -19,22 +19,28 @@ function getControllers(): array
 {
     $connection = App::make(DbServiceProvider::class);
     
-    $post = new Post(new DbQueryBuilder(dbName: 'posts'));
+    $postQueryBuilder = new DbQueryBuilder(dbName: 'posts');
+    $post = new Post($postQueryBuilder);
     $postsValidationRules = getValidationRules()['posts'];
     $postsValidator = new Validator($postsValidationRules, $post->fillable);
     $postController = new PostController($connection, $post, $postsValidator);
     new Paginator($post, $connection);
     
-    $user = new User(new DbQueryBuilder(dbName: 'users'));
+    $userQueryBuilder = new DbQueryBuilder(dbName: 'users');
+    $user = new User($userQueryBuilder);
     $usersValidationRules = getValidationRules()['users'];
-    $usersValidator = new Validator($usersValidationRules, $user->fillable);
+    $usersValidator = new Validator($usersValidationRules, $user->fillable, $connection, $userQueryBuilder);
     $userController = new UserController($connection, $user, $usersValidator);
     
-    $role = new Role(new DbQueryBuilder(dbName: 'roles'));
+    $roleQueryBuilder = new DbQueryBuilder(dbName: 'roles');
+    $role = new Role($roleQueryBuilder);
     $roleController = new RoleController($connection, $role);
     
     $aboutController = new AboutController($connection);
-    $authController = new AuthController($connection, $user, $usersValidator);
+    
+    $authValidationRules = getValidationRules()['auth'];
+    $authValidator = new Validator($authValidationRules, $user->fillable);
+    $authController = new AuthController($connection, $user, $authValidator);
     
     return [
         'postController' => $postController, 

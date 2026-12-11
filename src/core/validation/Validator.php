@@ -5,21 +5,30 @@ declare(strict_types=1);
 namespace MyApp\Core\validation;
 
 use MyApp\Core\exceptions\DataNotFoundException;
-use function MyApp\Core\utils\logg;
+use MyApp\Core\exceptions\GenericServerException;
+use MyApp\Core\exceptions\enums\UsersExceptionResponseEnum;
+use MyApp\Db\DbQueryBuilder;
+
 use function MyApp\Core\utils\truncateNumber;
+use function MyApp\Core\utils\logg;
 
 class Validator
 {
     private array $rules;
     private array $data;
     private array $fillable;
+    private \PDO $connection;
+    private DbQueryBuilder $dbQueryBuilder;
     private array $errors = [];
     private const YEAR_IN_SECONDS = 3.154e+7;
     
-    public function __construct(array $rules, array $fillable)
+    public function __construct(array $rules, array $fillable, mixed ...$args)
     {
         $this->rules = $rules;
         $this->fillable = $fillable;
+        if (!empty($args)) {
+            list($this->connection, $this->dbQueryBuilder) = $args;
+        }
     }
     
     public function setData(array $data)
@@ -35,7 +44,7 @@ class Validator
         if (isset($this->data)) {
             foreach($this->data as $dataKey => $dataValue) {
                 if (($dataKey === 'url' || $dataKey === 'avatar') && !empty($dataValue)) {
-                    $this->rules[$dataKey]['uri'] = 'verify';
+                    $this->rules[$dataKey]['uri'] = FILTER_VALIDATE_URL;
                 }
                 if ($dataKey === 'password_repeat') {
                     $this->rules[$dataKey]['checkPasswords'] = $this->data['password'];
@@ -86,16 +95,28 @@ class Validator
         return mb_strlen(string: $value, encoding: 'UTF-8') <= $valMax;
     }
     
-    private function uri(string $value): bool
+    private function uri(string $value, int $filterValidateFlag): bool
     {
         $sanitizedUrl = filter_var($value, FILTER_SANITIZE_URL);
-        return filter_var($sanitizedUrl, FILTER_VALIDATE_URL, FILTER_FLAG_PATH_REQUIRED) !== false;
+        return filter_var($sanitizedUrl, $filterValidateFlag, FILTER_FLAG_PATH_REQUIRED) !== false;
     }
     
-    private function email(string $value): bool
+    private function email(string $value, int $filterValidateFlag): bool
     {
         $sanitizedEmail = filter_var($value, FILTER_SANITIZE_EMAIL);
-        return filter_var($sanitizedEmail, FILTER_VALIDATE_EMAIL) !== false;
+        return filter_var($sanitizedEmail, $filterValidateFlag) !== false;
+    }
+    
+    private function unique(string $value, string $dbColumn): bool
+    {
+        if (!isset($this->connection) || !isset($this->dbQueryBuilder)) {
+            throw new GenericServerException('surgieron problemas de conexión');
+        }
+        $stmt = $this->connection->prepare($this->dbQueryBuilder->select($dbColumn)->buildQuery());
+        if ($stmt->execute()) {
+            $result = $stmt->fetchAll(\PDO::FETCH_COLUMN);
+            return !in_array($value, $result);
+        }
     }
     
     private function pattern(string $value, string $pattern): bool
