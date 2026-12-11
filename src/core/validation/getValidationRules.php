@@ -28,6 +28,43 @@ function getValidationRules()
             'role' => [],
             'username' => [
                 'min' => 1,
+                'max' => 255,
+                'unique' => 'username'
+            ],
+            'password' => [
+                'min' => 8,
+                'max' => 50,
+                'pattern' => '#^\S*(?=\S{8,})(?=\S*[a-z])(?=\S*[A-Z])(?=\S*[\d])(?=\S*[\W])\S*$#'
+            ],
+            'password_repeat' => [
+                'min' => 8,
+                'max' => 50,
+                'pattern' => '#^\S*(?=\S{8,})(?=\S*[a-z])(?=\S*[A-Z])(?=\S*[\d])(?=\S*[\W])\S*$#',
+            ],
+            'firstname' => [
+                'min' => 1,
+                'max' => 255
+            ],
+            'lastname' => [
+                'min' => 1,
+                'max' => 255
+            ],
+            'email' => [
+                'email' => FILTER_VALIDATE_EMAIL,
+                'unique' => 'email'
+            ],
+            'phone' => [
+                'pattern' => '#^[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}$#',
+                'unique' => 'phone'
+            ],
+            'birthdate' => [
+                'age' => 18
+            ]
+        ],
+        'auth' => [
+            'role' => [],
+            'username' => [
+                'min' => 1,
                 'max' => 255
             ],
             'password' => [
@@ -49,7 +86,7 @@ function getValidationRules()
                 'max' => 255
             ],
             'email' => [
-                'email' => true
+                'email' => FILTER_VALIDATE_EMAIL
             ],
             'phone' => [
                 'pattern' => '#^[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}$#'
