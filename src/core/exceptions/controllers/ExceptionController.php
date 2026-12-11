@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyApp\Core\exceptions\controllers;
 
 use function \MyApp\Core\utils\renderView;
+use function MyApp\Core\utils\logg;
 
 final class ExceptionController
 {
@@ -23,6 +24,12 @@ final class ExceptionController
     
     public function debug(): void
     {
-        logg($this->error->getMessage());
+        logg([
+            'issue_timestamp' => date('Y-m-d H:i:s'), 
+            'issue_description' => $this->error->getMessage(), 
+            'issue_location_file' => $this->error->getFile(),
+            'issue_location_line' => $this->error->getLine(),
+            'issue_trace' => $this->error->getTraceAsString()
+        ], true);
     }
 }
