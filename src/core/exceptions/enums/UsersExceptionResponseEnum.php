@@ -6,10 +6,10 @@ namespace MyApp\Core\exceptions\enums;
 
 enum UsersExceptionResponseEnum: string
 {
-    case DATA_ARRAY_EMPTY = 'Colección de datos vacía';
-    case SERVER_CONNECTION_ERROR = 'Problemas con conexión, inténtelo de nuevo más tarde';
-    case USERS_MISSING = 'No hay usuarios';
-    case USER_ACTION_FAILED = 'Usuario no fue :userAction:';
+    case DATA_ARRAY_EMPTY = 'colección de datos vacía';
+    case SERVER_CONNECTION_ERROR = 'problemas con conexión, inténtelo de nuevo más tarde';
+    case USERS_MISSING = 'no hay usuarios';
+    case USER_ACTION_FAILED = 'el usuario no fue :userAction:';
     
     public static function userNotCreated(): string
     {

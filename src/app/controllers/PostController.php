@@ -16,8 +16,9 @@ use MyApp\Controllers\interfaces\StorableInterface;
 use MyApp\Controllers\interfaces\UpdatableInterface;
 use MyApp\Controllers\interfaces\CountableInterface;
 use MyApp\Controllers\interfaces\OffsetGettableInterface;
-
 use MyApp\Core\pagination\Paginator;
+use MyApp\Core\alerting\enums\SuccessAlertEnum;
+
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
 
@@ -60,7 +61,7 @@ class PostController implements
         if (!empty($_POST) && !$this->validator->hasErrors()) {
             $result = $this->post->store($this->connection, $_POST);
             if ($result) {
-                $_SESSION['success'] = $result;
+                $_SESSION['success'] = SuccessAlertEnum::postCreated();
                 redirect('/');
             }
         }
@@ -114,7 +115,7 @@ class PostController implements
         if (!empty($updateData) && !$this->validator->hasErrors()) {
             $result = $this->post->update($this->connection, $id, $updateData);
             if ($result) {
-                $_SESSION['success'] = $result;
+                $_SESSION['success'] = SuccessAlertEnum::postUpdated();
                 redirect("/post/$id");
             }
         }
@@ -129,7 +130,7 @@ class PostController implements
     {
         $result = $this->post->delete($this->connection, $id);
         if ($result) {
-            $_SESSION['success'] = $result;
+            $_SESSION['success'] = SuccessAlertEnum::postDeleted();
         }
         redirect('/');
     }

@@ -6,10 +6,10 @@ namespace MyApp\Core\exceptions\enums;
 
 enum PostsExceptionResponseEnum: string
 {
-    case DATA_ARRAY_EMPTY = 'Colección de datos vacía';
-    case SERVER_CONNECTION_ERROR = 'Problemas con conexión, inténtelo de nuevo más tarde';
-    case POSTS_MISSING = 'No hay publicaciones';
-    case POST_ACTION_FAILED = 'Publicación no fue :postAction:';
+    case DATA_ARRAY_EMPTY = 'colección de datos vacía';
+    case SERVER_CONNECTION_ERROR = 'problemas con conexión, inténtelo de nuevo más tarde';
+    case POSTS_MISSING = 'no hay publicaciones';
+    case POST_ACTION_FAILED = 'la publicación no fue :postAction:';
     
     public static function postNotCreated(): string
     {

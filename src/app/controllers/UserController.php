@@ -11,6 +11,7 @@ use MyApp\Core\validation\Validator;
 
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
+use MyApp\Core\alerting\enums\SuccessAlertEnum;
 
 class UserController implements 
     ControllerInterface,
@@ -38,7 +39,8 @@ class UserController implements
             $result = $this->user->store($this->connection, $_POST);
             if ($result) {
                 $newUser = $this->user->findOne($this->connection, $result);
-                $_SESSION['signedInUser'] = $_SESSION['success'] = $newUser;
+                $_SESSION['signedInUser'] = $newUser;
+                $_SESSION['success'] = SuccessAlertEnum::userRegistered();
                 redirect('/');
             }
         }

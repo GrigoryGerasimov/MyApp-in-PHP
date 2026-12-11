@@ -6,7 +6,6 @@ namespace MyApp\Core\validation;
 
 use MyApp\Core\exceptions\DataNotFoundException;
 use MyApp\Core\exceptions\GenericServerException;
-use MyApp\Core\exceptions\enums\UsersExceptionResponseEnum;
 use MyApp\Db\DbQueryBuilder;
 
 use function MyApp\Core\utils\truncateNumber;

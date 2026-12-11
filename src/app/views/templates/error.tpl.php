@@ -9,8 +9,7 @@ use function MyApp\Core\utils\isFieldPresent;
 if (!isset($error)) {
     exit();
 }
-
-$pageTitle = "{$error->getCode()} - {$error->getMessage()}";
+$pageTitle = "{$error->getCode()} - " . mb_ucfirst(string: $error->getMessage(), encoding: 'UTF-8');
 
 ?>
 

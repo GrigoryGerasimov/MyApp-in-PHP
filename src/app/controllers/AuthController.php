@@ -12,6 +12,7 @@ use MyApp\Controllers\interfaces\RegistrableInterface;
 use MyApp\Core\validation\Validator;
 use MyApp\Core\exceptions\DataNotFoundException;
 use MyApp\Core\exceptions\UserNotFoundException;
+use MyApp\Core\alerting\enums\SuccessAlertEnum;
 
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\isFieldPresent;
@@ -50,7 +51,8 @@ class AuthController implements
                     $usernameVerified = $_POST['username'] === $user['username'];
                     $passwordVerified = password_verify($_POST['password'], $user['password']);
                     if ($usernameVerified && $passwordVerified) {
-                        $_SESSION['signedInUser'] = $_SESSION['success'] = $user;
+                        $_SESSION['signedInUser'] = $user;
+                        $_SESSION['success'] = SuccessAlertEnum::LOGIN->value;
                         redirect('/');
                     } else {
                         $errors = array(
