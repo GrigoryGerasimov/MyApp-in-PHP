@@ -42,7 +42,7 @@ class Validator
     {
         if (isset($this->data)) {
             foreach($this->data as $dataKey => $dataValue) {
-                if (($dataKey === 'url' || $dataKey === 'avatar') && !empty($dataValue)) {
+                if (($dataKey === 'url') && !empty($dataValue)) {
                     $this->rules[$dataKey]['uri'] = FILTER_VALIDATE_URL;
                 }
                 if ($dataKey === 'password_repeat') {
@@ -131,5 +131,21 @@ class Validator
     private function age(mixed $value, int $valMin): bool
     {
         return truncateNumber(((new \DateTime(date('Y-m-d')))->getTimestamp() - (new \DateTime($value))->getTimestamp()) /  self::YEAR_IN_SECONDS) >= $valMin;
+    }
+    
+    private function ext(string $value, string $valExt): bool
+    {
+        $valExtArr = explode('|', $valExt);
+        return in_array($value, $valExtArr);
+    }
+    
+    private function type(string $value, array $valTypes): bool
+    {
+        return in_array($value, $valTypes);
+    }
+    
+    private function size(int $value, int $valSize): bool
+    {
+        return $value <= $valSize;
     }
 }

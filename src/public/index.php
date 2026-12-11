@@ -17,6 +17,7 @@ use MyApp\Core\exceptions\controllers\ExceptionController;
 use function MyApp\Http\getRoutes;
 
 define('TPL', __DIR__ . '/../app/views/templates/');
+define('WEB', __DIR__ . '/upload/');
 
 try {
     getRoutes();

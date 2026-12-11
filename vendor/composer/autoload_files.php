@@ -16,6 +16,7 @@ return array(
     'e37246b5e912a33a78eb3ba491ee0e1d' => $baseDir . '/src/core/utils/arrToStr.php',
     'e48cac8ee3ae5e99c124aedccb754f6c' => $baseDir . '/src/core/utils/protectData.php',
     '96ff546f84a64c6ed42f151ad973cf9a' => $baseDir . '/src/core/utils/getFormValue.php',
+    '7f10808145f9973be797c734eb9afdb6' => $baseDir . '/src/core/utils/getUniqueId.php',
     '0655eae04896af9060cd2c60545bd43d' => $baseDir . '/src/core/utils/showErrorBlock.php',
     'f9984d7631e2dd42415d07d3fbf1a945' => $baseDir . '/src/core/utils/isFieldPresent.php',
     'e2787ada2a2c0e402f17307d52a92025' => $baseDir . '/src/core/utils/renderView.php',

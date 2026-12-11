@@ -21,6 +21,9 @@ use MyApp\Core\alerting\enums\SuccessAlertEnum;
 
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
+use function MyApp\Core\utils\logg;
+use function MyApp\Core\utils\isFieldPresent;
+use function MyApp\Core\utils\getUniqueId;
 
 class PostController implements
     ControllerInterface,
@@ -54,12 +57,37 @@ class PostController implements
     public function store(): void
     {
         $errors = [];
+        $uploadedFiles = [];
         if (!empty($_POST)) {
             $this->validator->setData($_POST)->handle();
+            if (!empty($_FILES)) {
+                foreach($_FILES as $fileKey => $fileValues) {
+                    $uploadedFiles[$fileKey] = $fileValues;
+                    if (array_key_exists('name', $fileValues)) {
+                        $uploadedFiles[$fileKey]['ext'] = (new \SplFileInfo($fileValues['name']))->getExtension();
+                    }
+                    $this->validator->setData($uploadedFiles[$fileKey])->handle();
+                }
+            }
             $errors = $this->validator->getErrors();
         }
-        if (!empty($_POST) && !$this->validator->hasErrors()) {
-            $result = $this->post->store($this->connection, $_POST);
+        if ((!empty($_POST) || !empty($_FILES)) && !$this->validator->hasErrors()) {
+            
+            $uploadedFilesDir = WEB . 'avatars/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . date('His');
+            if (!is_dir($uploadedFilesDir)) {
+                    mkdir($uploadedFilesDir, 0755, true);
+                }
+            foreach($uploadedFiles as $uploadedFile) {
+                if ($uploadedFile['error'] === UPLOAD_ERR_OK) {
+                    $uploadedFileTmpName = $uploadedFile['tmp_name'];
+                    $uploadedFileId = isFieldPresent($_POST, 'id') ? $_POST['id'] : getUniqueId();
+                    $uploadedFileName = $uploadedFileId . '_' . basename($uploadedFile['name']);
+                    move_uploaded_file($uploadedFileTmpName, $uploadedFilesDir . '/' . $uploadedFileName);
+                }
+            }
+
+            
+            //$result = $this->post->store($this->connection, $_POST);
             if ($result) {
                 $_SESSION['success'] = SuccessAlertEnum::postCreated();
                 redirect('/');

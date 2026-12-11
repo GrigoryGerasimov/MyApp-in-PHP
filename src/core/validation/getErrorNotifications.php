@@ -17,6 +17,9 @@ function getErrorNotifications(): array
         'pattern' => 'Por favor ingresa los datos en format correcto',
         'checkPasswords' => 'Contraseñas no coinciden',
         'age' => 'Admitidos sólo mayores de edad',
-        'login' => 'Algo es incorrecto: el nombre de usuario o la constraseña - inténtalo de nuevo'
+        'login' => 'Algo es incorrecto: el nombre de usuario o la constraseña - inténtalo de nuevo',
+        'ext' => 'Por favor suba el archivo con una de las tres extensiones permitidas',
+        'type' => 'Por favor suba el archivo con el correcto tipo MIME',
+        'size' => 'El tamaño del archivo demasiado grande'
     ];
 }

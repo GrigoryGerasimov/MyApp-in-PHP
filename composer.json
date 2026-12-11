@@ -22,6 +22,7 @@
 			"src/core/utils/arrToStr.php",
 			"src/core/utils/protectData.php",
 			"src/core/utils/getFormValue.php",
+			"src/core/utils/getUniqueId.php",
 			"src/core/utils/showErrorBlock.php",
 			"src/core/utils/isFieldPresent.php",
 			"src/core/utils/renderView.php",

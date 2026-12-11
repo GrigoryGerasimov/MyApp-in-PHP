@@ -6,6 +6,8 @@ namespace MyApp\Core\validation;
 
 function getValidationRules()
 {
+    define('MAX_FILE_SIZE', 3_145_728);
+    
     return [
         'posts' => [
             'title' => [
@@ -22,6 +24,11 @@ function getValidationRules()
             'slug' => [
                 'min' => 1,
                 'max' => 50
+            ],
+            'avatar' => [
+                'ext' => 'png|jpg|jpeg|gif',
+                'type' => ['image/png', 'image/jpeg', 'image/gif'],
+                'size' => MAX_FILE_SIZE
             ]
         ],
         'users' => [
