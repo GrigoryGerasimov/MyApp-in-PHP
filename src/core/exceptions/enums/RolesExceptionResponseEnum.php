@@ -6,10 +6,10 @@ namespace MyApp\Core\exceptions\enums;
 
 enum RolesExceptionResponseEnum: string
 {
-    case DATA_ARRAY_EMPTY = 'Colección de datos vacía';
-    case SERVER_CONNECTION_ERROR = 'Problemas con conexión, inténtelo de nuevo más tarde';
-    case ROLES_MISSING = 'No hay roles';
-    case ROLE_ACTION_FAILED = 'Rol no fue :roleAction:';
+    case DATA_ARRAY_EMPTY = 'colección de datos vacía';
+    case SERVER_CONNECTION_ERROR = 'problemas con conexión, inténtelo de nuevo más tarde';
+    case ROLES_MISSING = 'no hay roles';
+    case ROLE_ACTION_FAILED = 'el rol no fue :roleAction:';
     
     public static function roleNotCreated(): string
     {
