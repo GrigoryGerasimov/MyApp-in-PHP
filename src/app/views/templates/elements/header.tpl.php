@@ -7,18 +7,20 @@ namespace MyApp\Views\templates\elements;
 use function MyApp\Core\middleware\checkAuth;
 
 $authUser = checkAuth();
-
-$navHeader = array(
+$aboutUs = array(
     [
         'title' => 'Acerca de nosotros',
         'path' => '/about'
-    ],
-    [
-        'title' => 'Neuva publicación',
-        'path' => '/post/create'
     ]
 );
-
+$newPost = array(
+    [
+    'title' => 'Neuva publicación',
+    'path' => '/post/create'
+        
+    ]
+);
+$navHeader = !is_null($authUser) ? array_merge($aboutUs, $newPost) : $aboutUs;
 $authHeader = is_null($authUser) ? array(
     [
         'title' => 'Iniciar sesión',
