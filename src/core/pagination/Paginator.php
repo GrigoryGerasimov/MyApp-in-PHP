@@ -42,7 +42,7 @@ class Paginator
     
     public static function getTotalItemsCount(): int
     {
-        $countResult = static::$model->count(static::$connection);
+        $countResult = static::$model->count(static::$connection) ?? [];
         static::$totalItemsCount = array_key_exists('count', $countResult) ? $countResult['count'] : 0;
         return static::$totalItemsCount;
     }
