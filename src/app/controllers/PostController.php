@@ -18,6 +18,7 @@ use MyApp\Controllers\interfaces\CountableInterface;
 use MyApp\Controllers\interfaces\OffsetGettableInterface;
 use MyApp\Core\pagination\Paginator;
 use MyApp\Core\alerting\enums\SuccessAlertEnum;
+use MyApp\Core\exceptions\FileMaxSizeLimitException;
 use MyApp\Core\uploading\FileUploader;
 
 use function MyApp\Core\utils\renderView;
@@ -43,6 +44,7 @@ class PostController implements
     private \PDO $connection;
     private Post $post;
     private Validator $validator;
+    private const MAX_FILE_SIZE = 50_331_000;
 
     public function __construct(\PDO $connection, Post $post, Validator $validator)
     {
@@ -54,18 +56,31 @@ class PostController implements
     private function getData(): array
     {
         $errors = $data = [];
+        if (!$this->checkContentLength()) {
+            throw new FileMaxSizeLimitException();
+        }
         if (!isDataArrEmpty($_POST)) {
             $data = $_POST;
             $this->validator->setData($data)->handle();
             if (!isDataArrEmpty($_FILES)) {
                 $uploadedFiles = FileUploader::getUploadedFiles($_FILES);
                 $this->validator->setData([...$data, ...$uploadedFiles])->handle();
-                $savedFiles = FileUploader::getSavedFiles('avatars');
-                $data = [...$data, ...$savedFiles];
             }
             $errors = $this->validator->getErrors();
         }
         return [$data, $errors];
+    }
+    
+    private function getDataWithSavedFiles(array $input): array
+    {
+        $savedFiles = FileUploader::getSavedFiles('avatars');
+        $data = [...$input, ...$savedFiles];
+        return $data;
+    }
+    
+    private function checkContentLength(): bool
+    {
+        return $_SERVER['CONTENT_LENGTH'] < MAX_FILE_SIZE;
     }
     
     public function create(): void
@@ -78,6 +93,7 @@ class PostController implements
     {
         list($uploadedData, $errors) = $this->getData();
         if (!$this->validator->hasErrors()) {
+            $uploadedData = $this->getDataWithSavedFiles($uploadedData);
             $result = $this->post->store($this->connection, $uploadedData);
             if ($result) {
                 $_SESSION['success'] = SuccessAlertEnum::postCreated();
@@ -125,6 +141,7 @@ class PostController implements
     {
         list($updateData, $errors) = $this->getData();
         if (!$this->validator->hasErrors()) {
+            $updateData = $this->getDataWithSavedFiles($updateData);
             $result = $this->post->update($this->connection, $id, $updateData);
             if ($result) {
                 $_SESSION['success'] = SuccessAlertEnum::postUpdated();
