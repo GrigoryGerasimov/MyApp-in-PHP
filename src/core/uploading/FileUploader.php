@@ -10,6 +10,7 @@ use MyApp\Core\exceptions\FileNotUploadedException;
 use function MyApp\Core\utils\isFieldPresent;
 use function MyApp\Core\utils\getUniqueId;
 use function MyApp\Core\utils\convertFileEncoding;
+use MyApp\Core\exceptions\FileMaxSizeLimitException;
 
 class FileUploader
 {
@@ -34,7 +35,8 @@ class FileUploader
                 $fileName = convertFileEncoding($fileValues['name'], 'UTF-8');
                 $fileFullPath = convertFileEncoding($fileValues['full_path'], 'UTF-8');
                 $fileExtension = (new \SplFileInfo($fileValues['name']))->getExtension();
-                self::$uploadedFiles[$fileKey] = [...$fileValues, 'name' => $fileName, 'full_path' => $fileFullPath, 'ext' => $fileExtension];
+                $fileType = mime_content_type($fileValues['tmp_name']);
+                self::$uploadedFiles[$fileKey] = [...$fileValues, 'name' => $fileName, 'full_path' => $fileFullPath, 'type' => $fileType, 'ext' => $fileExtension];
             }
         }
         return self::$uploadedFiles;
@@ -52,6 +54,8 @@ class FileUploader
                 throw new FileNotSavedException();
             }
             return $uploadedFileName;
+        } elseif ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+            throw new FileMaxSizeLimitException();
         } else {
             throw new FileNotUploadedException();
         }

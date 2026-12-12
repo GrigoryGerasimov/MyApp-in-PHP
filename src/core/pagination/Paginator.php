@@ -32,7 +32,7 @@ class Paginator
         if (!isset(static::$instance)) {
             return new static($model, $connection);
         }
-        return new static::$instance;
+        return static::$instance;
     }
     
     public static function getItemsPerPage(): int

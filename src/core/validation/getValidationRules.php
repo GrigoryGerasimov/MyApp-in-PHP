@@ -27,7 +27,7 @@ function getValidationRules()
             ],
             'avatar' => [
                 'ext' => 'png|jpg|jpeg|gif',
-                'type' => ['image/png', 'image/jpeg', 'image/gif'],
+                'type' => ['image/png', 'image/jpeg', 'image/gif', 'image/avif', 'image/apng'],
                 'size' => MAX_FILE_SIZE
             ]
         ],
