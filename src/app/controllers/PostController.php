@@ -18,12 +18,15 @@ use MyApp\Controllers\interfaces\CountableInterface;
 use MyApp\Controllers\interfaces\OffsetGettableInterface;
 use MyApp\Core\pagination\Paginator;
 use MyApp\Core\alerting\enums\SuccessAlertEnum;
+use MyApp\Core\uploading\FileUploader;
 
 use function MyApp\Core\utils\renderView;
 use function MyApp\Core\utils\redirect;
 use function MyApp\Core\utils\logg;
 use function MyApp\Core\utils\isFieldPresent;
 use function MyApp\Core\utils\getUniqueId;
+use function MyApp\Core\utils\convertFileEncoding;
+use function MyApp\Core\utils\isDataArrEmpty;
 
 class PostController implements
     ControllerInterface,
@@ -48,6 +51,23 @@ class PostController implements
         $this->validator = $validator;
     }
     
+    private function getData(): array
+    {
+        $errors = $data = [];
+        if (!isDataArrEmpty($_POST)) {
+            $data = $_POST;
+            $this->validator->setData($data)->handle();
+            if (!isDataArrEmpty($_FILES)) {
+                $uploadedFiles = FileUploader::getUploadedFiles($_FILES);
+                $this->validator->setData([...$data, ...$uploadedFiles])->handle();
+                $savedFiles = FileUploader::getSavedFiles('avatars');
+                $data = [...$data, ...$savedFiles];
+            }
+            $errors = $this->validator->getErrors();
+        }
+        return [$data, $errors];
+    }
+    
     public function create(): void
     {
         echo renderView('createPost.tpl.php', 200);
@@ -56,44 +76,14 @@ class PostController implements
     
     public function store(): void
     {
-        $errors = [];
-        $uploadedFiles = [];
-        if (!empty($_POST)) {
-            $this->validator->setData($_POST)->handle();
-            if (!empty($_FILES)) {
-                foreach($_FILES as $fileKey => $fileValues) {
-                    $uploadedFiles[$fileKey] = $fileValues;
-                    if (array_key_exists('name', $fileValues)) {
-                        $uploadedFiles[$fileKey]['ext'] = (new \SplFileInfo($fileValues['name']))->getExtension();
-                    }
-                    $this->validator->setData($uploadedFiles[$fileKey])->handle();
-                }
-            }
-            $errors = $this->validator->getErrors();
-        }
-        if ((!empty($_POST) || !empty($_FILES)) && !$this->validator->hasErrors()) {
-            
-            $uploadedFilesDir = WEB . 'avatars/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . date('His');
-            if (!is_dir($uploadedFilesDir)) {
-                    mkdir($uploadedFilesDir, 0755, true);
-                }
-            foreach($uploadedFiles as $uploadedFile) {
-                if ($uploadedFile['error'] === UPLOAD_ERR_OK) {
-                    $uploadedFileTmpName = $uploadedFile['tmp_name'];
-                    $uploadedFileId = isFieldPresent($_POST, 'id') ? $_POST['id'] : getUniqueId();
-                    $uploadedFileName = $uploadedFileId . '_' . basename($uploadedFile['name']);
-                    move_uploaded_file($uploadedFileTmpName, $uploadedFilesDir . '/' . $uploadedFileName);
-                }
-            }
-
-            
-            //$result = $this->post->store($this->connection, $_POST);
+        list($uploadedData, $errors) = $this->getData();
+        if (!$this->validator->hasErrors()) {
+            $result = $this->post->store($this->connection, $uploadedData);
             if ($result) {
                 $_SESSION['success'] = SuccessAlertEnum::postCreated();
                 redirect('/');
             }
-        }
-        if (empty($_POST) || $this->validator->hasErrors()) {
+        } else {
             $responseCode = $this->validator->hasErrors() ? 400 : 200;
             echo renderView('createPost.tpl.php', $responseCode, ['errors' => $errors]);
             exit();
@@ -133,21 +123,14 @@ class PostController implements
     
     public function update(string $id): void
     {
-        $errors = [];
-        $updateData = [];
-        if (empty($updateData)) {
-            parse_str(file_get_contents('php://input'), $updateData);
-            $this->validator->setData($updateData)->handle();
-            $errors = $this->validator->getErrors();
-        }
-        if (!empty($updateData) && !$this->validator->hasErrors()) {
+        list($updateData, $errors) = $this->getData();
+        if (!$this->validator->hasErrors()) {
             $result = $this->post->update($this->connection, $id, $updateData);
             if ($result) {
                 $_SESSION['success'] = SuccessAlertEnum::postUpdated();
                 redirect("/post/$id");
             }
-        }
-        if (empty($updateData) || $this->validator->hasErrors()) {
+        } else {
             $responseCode = $this->validator->hasErrors() ? 400 : 200;
             echo renderView('updatePost.tpl.php', $responseCode, ['id' => $id, 'updateData' => $updateData, 'errors' => $errors]);
             exit();
