@@ -23,11 +23,13 @@
 			"src/core/utils/protectData.php",
 			"src/core/utils/getFormValue.php",
 			"src/core/utils/getUniqueId.php",
+			"src/core/utils/convertFileEncoding.php",
 			"src/core/utils/showErrorBlock.php",
 			"src/core/utils/isFieldPresent.php",
 			"src/core/utils/renderView.php",
 			"src/core/utils/redirect.php",
 			"src/core/utils/truncateNumber.php",
+			"src/core/utils/isDataArrEmpty.php",
 			"src/core/utils/isValidHttpResponseCode.php",
 			"src/core/validation/getErrorNotifications.php",
 			"src/core/validation/getValidationRules.php"

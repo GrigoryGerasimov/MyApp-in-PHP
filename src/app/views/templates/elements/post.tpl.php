@@ -34,7 +34,7 @@ use function MyApp\Core\utils\isFieldPresent;
     
     ?>
     
-    <img class="w-10 h-10 rounded-full mr-4" src="<?php echo isFieldPresent($post, 'avatar') ? $post['avatar'] : '' ?>" alt="Avatar <?php echo isFieldPresent($post, 'id') ? $post['id'] : '' ?>">
+    <img class="w-10 h-10 rounded-full mr-4" src="<?php echo '/upload/' . $post['avatar'] ?>" alt="Avatar <?php echo isFieldPresent($post, 'id') ? $post['id'] : '' ?>">
     
     <?php 
     
